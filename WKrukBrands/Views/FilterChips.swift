@@ -7,7 +7,7 @@ struct FilterChips: View {
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                ForEach(BrandFilter.ordered) { filter in
+                ForEach(store.visibleFilters) { filter in
                     chip(filter)
                 }
             }

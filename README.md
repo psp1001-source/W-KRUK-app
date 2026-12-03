@@ -18,7 +18,7 @@ Folder `windows/` zawiera aplikację na komputer z gotowym instalatorem **`windo
 
 ## Funkcje
 - Wyszukiwanie po nazwie marki, kolekcji (np. „Submariner”, „PRX”), kraju lub kategorii
-- Filtry: Wszystkie · Premium · Ulubione · Zegarki · Biżuteria · Akcesoria
+- Filtry: Wszystkie · Premium · Ulubione · Zegarki · Biżuteria (filtr Akcesoria pojawi się, gdy któraś marka będzie miała tę kategorię)
 - Sortowanie: alfabetycznie, wg prestiżu, wg roku założenia
 - Karta marki: salony z adresami, opis, pochodzenie, rok założenia, kolekcje, przycisk „Zobacz ofertę w W.KRUK” (otwiera stronę marki na wkruk.pl), udostępnianie
 - Ulubione zapisywane na urządzeniu
@@ -26,6 +26,7 @@ Folder `windows/` zawiera aplikację na komputer z gotowym instalatorem **`windo
 
 ## Dane marek
 Lista marek: `WKrukBrands/Data/brands.json` (wersja natywna) oraz `docs/brands.js` (wersja na iPhone'a, te same dane). Można je edytować bez zmian w kodzie. Po zmianie w `docs/` podbij `VERSION` w `docs/sw.js`, żeby telefony pobrały nową wersję.
+Marki i ich kategorie odpowiadają ofercie wkruk.pl (menu i mapa strony, stan na 3 grudnia 2026): np. spośród marek w aplikacji biżuterię W.KRUK sprzedaje tylko od Chopard (nie od Cartier ani marek modowych). Usunięte zostały Breitling i Guess, bo W.KRUK nie ma ich już w ofercie (brak strony marki i produktów na wkruk.pl).
 Pole `tier`: `luxury` / `premium` (liczone jako Premium), `standard`, `fashion`.
 Pole `verified: false` oznacza markę, której obecności w ofercie W.KRUK nie udało się potwierdzić w publicznych źródłach – warto ją sprawdzić z aktualną ofertą.
 Pole `wkrukPage`: adres strony marki na wkruk.pl (np. `https://wkruk.pl/zegarki/boss`), używany przez przycisk oferty i do sprawdzania dostępności w salonach. Mają je wszystkie marki (adresy sprawdzone z mapą strony wkruk.pl). Marka bez niego otwiera dział zegarków, bo wyniki wyszukiwarki wkruk.pl nie mają własnego adresu.

@@ -45,13 +45,12 @@ window.BRANDS = [
   "name": "Cartier",
   "tier": "luxury",
   "categories": [
-   "watches",
-   "jewelry"
+   "watches"
   ],
   "country": "Francja",
   "founded": 1847,
   "tagline": "Jubiler królów, król jubilerów",
-  "description": "Francuski dom jubilerski i zegarmistrzowski o paryskim rodowodzie. W.KRUK jest oficjalnym partnerem Cartier w Polsce.",
+  "description": "Francuski dom jubilerski i zegarmistrzowski o paryskim rodowodzie. W.KRUK oferuje zegarki Cartier w wybranych salonach luksusowych.",
   "collections": [
    "Santos",
    "Tank",
@@ -571,13 +570,12 @@ window.BRANDS = [
   "name": "BOSS",
   "tier": "fashion",
   "categories": [
-   "watches",
-   "accessories"
+   "watches"
   ],
   "country": "Niemcy",
   "founded": 1924,
   "tagline": "Be Your Own BOSS",
-  "description": "Niemiecki dom mody — zegarki i akcesoria o eleganckiej, biznesowej stylistyce.",
+  "description": "Niemiecki dom mody — zegarki o eleganckiej, biznesowej stylistyce.",
   "collections": [
    "Skytraveller",
    "Troper",
@@ -593,13 +591,12 @@ window.BRANDS = [
   "name": "Michael Kors",
   "tier": "fashion",
   "categories": [
-   "watches",
-   "jewelry"
+   "watches"
   ],
   "country": "USA",
   "founded": 1981,
   "tagline": "Jet-set glamour",
-  "description": "Amerykańska marka modowa — błyszczące zegarki i biżuteria w duchu nowojorskiego glamour.",
+  "description": "Amerykańska marka modowa — błyszczące zegarki w duchu nowojorskiego glamour.",
   "collections": [
    "Parker",
    "Runway",
@@ -611,39 +608,16 @@ window.BRANDS = [
   "wkrukPage": "https://wkruk.pl/zegarki/michael-kors"
  },
  {
-  "id": "guess",
-  "name": "Guess",
-  "tier": "fashion",
-  "categories": [
-   "watches",
-   "jewelry"
-  ],
-  "country": "USA",
-  "founded": 1981,
-  "tagline": "Kalifornijski styl",
-  "description": "Modowe zegarki i biżuteria o wyrazistym, kobiecym i odważnym charakterze.",
-  "collections": [
-   "Headline",
-   "Continental",
-   "Front-Runner",
-   "Crystal",
-   "Queen",
-   "Duchess"
-  ],
-  "wkrukPage": "https://wkruk.pl/zegarki/guess/damskie"
- },
- {
   "id": "tommy-hilfiger",
   "name": "Tommy Hilfiger",
   "tier": "fashion",
   "categories": [
-   "watches",
-   "jewelry"
+   "watches"
   ],
   "country": "USA",
   "founded": 1985,
   "tagline": "Classic American Cool",
-  "description": "Klasyczny amerykański styl preppy w zegarkach i biżuterii.",
+  "description": "Klasyczny amerykański styl preppy w zegarkach damskich i męskich.",
   "collections": [
    "Herald",
    "Remy",

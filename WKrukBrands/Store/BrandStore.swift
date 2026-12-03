@@ -101,8 +101,16 @@ final class BrandStore {
         switch filter {
         case .all: brands.count
         case .premium: brands.filter { $0.tier.isPremium }.count
-        case .favorites: favoriteIDs.count
+        case .favorites: brands.filter { favoriteIDs.contains($0.id) }.count
         case .category(let c): brands.filter { $0.categories.contains(c) }.count
+        }
+    }
+
+    /// Filter chips to show: a category chip only when some brand is in that category.
+    var visibleFilters: [BrandFilter] {
+        BrandFilter.ordered.filter { filter in
+            if case .category = filter { return count(for: filter) > 0 }
+            return true
         }
     }
 

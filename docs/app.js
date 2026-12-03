@@ -186,9 +186,11 @@
   }
 
   // ---------- Chips ----------
+  // Category chips appear only when some brand is in that category.
+  const shownFilters = FILTERS.filter(f => !(f.id in CATEGORIES) || countFor(f.id) > 0);
   const chipsEl = $('#chips');
   const chipEls = new Map();
-  FILTERS.forEach(f => {
+  shownFilters.forEach(f => {
     const chip = el('button', 'chip');
     chip.type = 'button';
     chip.setAttribute('role', 'tab');
@@ -205,7 +207,7 @@
   });
 
   function renderChips() {
-    FILTERS.forEach(f => {
+    shownFilters.forEach(f => {
       const chip = chipEls.get(f.id);
       const sel = state.filter === f.id;
       const ic = sel && (f.icon === 'crown' || f.icon === 'heart') ? `${f.icon}-fill` : f.icon;
