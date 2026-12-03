@@ -2,8 +2,8 @@
 // Źródła: wyszukiwarki salonów na stronach marek (Longines, Tissot, Certina, Rado, Seiko, Grand Seiko,
 // Frédérique Constant, TAG Heuer, Omega, Tudor, IWC, Hublot, Zenith, Rolex, Chopard, Patek Philippe,
 // Bulgari, Oris, Swatch, Franck Muller), listy autoryzowanych punktów sprzedaży dystrybutorów (Citizen — citizen.pl,
-// Orient — Poljot Euro), komunikaty importera G-Shock (Grupa Zibi), strony salonów W.KRUK i komunikaty
-// prasowe W.KRUK. Stan: grudzień 2026.
+// Orient — Poljot Euro), komunikaty importera G-Shock (Grupa Zibi), dostępność modeli w salonach widoczna
+// w sklepie wkruk.pl, strony salonów W.KRUK i komunikaty prasowe W.KRUK. Stan: grudzień 2026.
 // Pole "brands" zawiera identyfikatory marek z brands.js.
 window.SALONS = [
  {
@@ -355,7 +355,8 @@ window.SALONS = [
   "postal": "34-400",
   "city": "Nowy Targ",
   "brands": [
-   "orient"
+   "orient",
+   "g-shock"
   ]
  },
  {
@@ -689,7 +690,8 @@ window.SALONS = [
   "brands": [
    "seiko",
    "certina",
-   "orient"
+   "orient",
+   "g-shock"
   ]
  },
  {
@@ -771,6 +773,17 @@ window.SALONS = [
   "city": "Lublin",
   "brands": [
    "certina"
+  ]
+ },
+ {
+  "id": "lub-vivo",
+  "name": "W.KRUK",
+  "place": "Vivo! Lublin",
+  "address": "al. Unii Lubelskiej 2",
+  "postal": "20-108",
+  "city": "Lublin",
+  "brands": [
+   "g-shock"
   ]
  },
  {

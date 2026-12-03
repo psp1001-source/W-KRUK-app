@@ -348,7 +348,8 @@
     "postal": "34-400",
     "city": "Nowy Targ",
     "brands": [
-      "orient"
+      "orient",
+      "g-shock"
     ]
   },
   {
@@ -682,7 +683,8 @@
     "brands": [
       "seiko",
       "certina",
-      "orient"
+      "orient",
+      "g-shock"
     ]
   },
   {
@@ -764,6 +766,17 @@
     "city": "Lublin",
     "brands": [
       "certina"
+    ]
+  },
+  {
+    "id": "lub-vivo",
+    "name": "W.KRUK",
+    "place": "Vivo! Lublin",
+    "address": "al. Unii Lubelskiej 2",
+    "postal": "20-108",
+    "city": "Lublin",
+    "brands": [
+      "g-shock"
     ]
   },
   {
