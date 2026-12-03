@@ -1,6 +1,17 @@
-# W.KRUK Marki — iOS
+# W.KRUK Marki
 
-Aplikacja iOS (SwiftUI) – elegancka wyszukiwarka zewnętrznych marek zegarków i biżuterii dostępnych w W.KRUK, łącznie z markami premium i luksusowymi.
+Elegancka wyszukiwarka zewnętrznych marek zegarków i biżuterii dostępnych w W.KRUK, łącznie z markami premium i luksusowymi.
+
+## Instalacja na iPhonie (bez Maca)
+Aplikacja w folderze `docs/` to aplikacja webowa (PWA). Po dodaniu do ekranu początkowego działa jak zwykła aplikacja: ma własną ikonę, otwiera się na pełnym ekranie i działa offline.
+
+1. Włącz GitHub Pages: **Settings → Pages → Build and deployment → Deploy from a branch**, wybierz gałąź z aplikacją i folder **`/docs`**, a potem **Save**.
+   Repozytorium prywatne wymaga do tego planu GitHub Pro. Bez niego trzeba zmienić widoczność na publiczną (**Settings → General → Danger Zone**).
+2. Po około minucie otwórz na iPhonie w **Safari** adres: `https://psp1001-source.github.io/W-KRUK-app/`
+3. Stuknij **Udostępnij** (kwadrat ze strzałką), potem **„Do ekranu początkowego”**, potem **Dodaj**.
+
+## Wersja natywna (opcjonalnie)
+`WKrukBrands.xcodeproj` to ta sama aplikacja w SwiftUI. Do zbudowania potrzebny jest Mac z Xcode 16+ (iOS 17+).
 
 ## Funkcje
 - Wyszukiwanie po nazwie marki, kolekcji (np. „Submariner”, „PRX”), kraju lub kategorii
@@ -10,22 +21,14 @@ Aplikacja iOS (SwiftUI) – elegancka wyszukiwarka zewnętrznych marek zegarków
 - Ulubione zapisywane na urządzeniu
 - Ciemny, luksusowy design (czerń + złoto, typografia szeryfowa), iPhone i iPad
 
-## Uruchomienie
-Wymagania: Mac z **Xcode 16+**, iOS 17+.
-
-1. Otwórz `WKrukBrands.xcodeproj` w Xcode.
-2. W *Signing & Capabilities* wybierz swój zespół (Team).
-3. Wybierz symulator lub podłączony iPhone i naciśnij ▶︎ Run.
-
-Publikacja w App Store: *Product → Archive* → *Distribute App* (wymaga konta Apple Developer).
-
 ## Dane marek
-Lista marek znajduje się w `WKrukBrands/Data/brands.json` – można ją edytować bez zmian w kodzie.
+Lista marek: `WKrukBrands/Data/brands.json` (wersja natywna) oraz `docs/brands.js` (wersja na iPhone'a, te same dane). Można je edytować bez zmian w kodzie. Po zmianie w `docs/` podbij `VERSION` w `docs/sw.js`, żeby telefony pobrały nową wersję.
 Pole `tier`: `luxury` / `premium` (liczone jako Premium), `standard`, `fashion`.
 Pole `verified: false` oznacza markę, której obecności w ofercie W.KRUK nie udało się potwierdzić w publicznych źródłach – warto ją sprawdzić z aktualną ofertą.
 
 ## Struktura
 ```
+docs/         aplikacja na iPhone'a (PWA): index.html, styles.css, app.js, brands.js, sw.js
 WKrukBrands/
   App/        punkt wejścia aplikacji
   Models/     model Brand, kategorie, poziomy marek

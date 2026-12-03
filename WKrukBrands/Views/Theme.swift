@@ -76,7 +76,7 @@ struct Monogram: View {
                 .strokeBorder(Theme.gold.opacity(0.15), lineWidth: 0.6)
                 .padding(size * 0.08)
             Text(brand.monogram)
-                .font(Theme.display(size * 0.36, weight: .medium))
+                .font(Theme.display(size * (brand.monogram.count > 2 ? 0.27 : 0.36), weight: .medium))
                 .foregroundStyle(brand.tier.isPremium ? AnyShapeStyle(Theme.goldGradient)
                                                       : AnyShapeStyle(Theme.cream))
         }

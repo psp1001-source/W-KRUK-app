@@ -63,13 +63,12 @@ struct Brand: Codable, Identifiable, Hashable {
     let verified: Bool
 
     var monogram: String {
-        let words = name.split(separator: " ")
-        if words.count >= 2 {
-            return words.prefix(2).compactMap { $0.first.map(String.init) }.joined().uppercased()
-        }
-        return String(name.prefix(2)).uppercased()
+        let words = name.split(separator: " ").map(String.init)
+        guard let first = words.first else { return "" }
+        if first.count <= 3, first == first.uppercased() { return first }   // e.g. IWC, TAG
+        if words.count >= 2 { return (String(words[0].prefix(1)) + String(words[1].prefix(1))).uppercased() }
+        return String(first.prefix(1)).uppercased()
     }
-
 
     /// Search results for this brand on wkruk.pl.
     var shopURL: URL? {
