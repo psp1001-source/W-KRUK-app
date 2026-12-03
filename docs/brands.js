@@ -17,7 +17,8 @@ window.BRANDS = [
    "GMT-Master II",
    "Cosmograph Daytona",
    "Oyster Perpetual"
-  ]
+  ],
+  "wkrukPage": "https://wkruk.pl/rolex"
  },
  {
   "id": "patek-philippe",
@@ -36,7 +37,8 @@ window.BRANDS = [
    "Aquanaut",
    "Twenty~4",
    "Grand Complications"
-  ]
+  ],
+  "wkrukPage": "https://wkruk.pl/1840/zegarki-luksusowe-patek-philippe"
  },
  {
   "id": "cartier",
@@ -56,7 +58,8 @@ window.BRANDS = [
    "Ballon Bleu",
    "Panthère",
    "Pasha"
-  ]
+  ],
+  "wkrukPage": "https://wkruk.pl/zegarki/cartier"
  },
  {
   "id": "chopard",
@@ -76,7 +79,8 @@ window.BRANDS = [
    "Happy Diamonds",
    "Mille Miglia",
    "L.U.C"
-  ]
+  ],
+  "wkrukPage": "https://wkruk.pl/zegarki/chopard"
  },
  {
   "id": "jaeger-lecoultre",
@@ -94,7 +98,8 @@ window.BRANDS = [
    "Master Ultra Thin",
    "Polaris",
    "Rendez-Vous"
-  ]
+  ],
+  "wkrukPage": "https://wkruk.pl/zegarki/jaeger-lecoultre"
  },
  {
   "id": "tudor",
@@ -113,7 +118,8 @@ window.BRANDS = [
    "Royal",
    "1926",
    "Ranger"
-  ]
+  ],
+  "wkrukPage": "https://wkruk.pl/zegarki/tudor"
  },
  {
   "id": "hublot",
@@ -131,7 +137,8 @@ window.BRANDS = [
    "Classic Fusion",
    "Spirit of Big Bang",
    "Square Bang"
-  ]
+  ],
+  "wkrukPage": "https://wkruk.pl/zegarki/hublot"
  },
  {
   "id": "omega",
@@ -170,7 +177,8 @@ window.BRANDS = [
    "Portofino",
    "Ingenieur",
    "Aquatimer"
-  ]
+  ],
+  "wkrukPage": "https://wkruk.pl/zegarki/iwc-schaffhausen"
  },
  {
   "id": "panerai",
@@ -188,7 +196,8 @@ window.BRANDS = [
    "Radiomir",
    "Submersible",
    "Luminor Due"
-  ]
+  ],
+  "wkrukPage": "https://wkruk.pl/zegarki/panerai"
  },
  {
   "id": "zenith",
@@ -206,7 +215,8 @@ window.BRANDS = [
    "Defy",
    "Pilot",
    "Elite"
-  ]
+  ],
+  "wkrukPage": "https://wkruk.pl/zegarki/zenith"
  },
  {
   "id": "grand-seiko",
@@ -224,25 +234,8 @@ window.BRANDS = [
    "Evolution 9",
    "Elegance",
    "Sport"
-  ]
- },
- {
-  "id": "breitling",
-  "name": "Breitling",
-  "tier": "luxury",
-  "categories": [
-   "watches"
   ],
-  "country": "Szwajcaria",
-  "founded": 1884,
-  "tagline": "Instruments for Professionals",
-  "description": "Szwajcarska marka kojarzona z lotnictwem i chronografami o wyrazistym designie.",
-  "collections": [
-   "Navitimer",
-   "Chronomat",
-   "Superocean",
-   "Premier"
-  ]
+  "wkrukPage": "https://wkruk.pl/zegarki/grand-seiko"
  },
  {
   "id": "bulgari",
@@ -299,7 +292,8 @@ window.BRANDS = [
    "Présence",
    "Master Collection",
    "HydroConquest"
-  ]
+  ],
+  "wkrukPage": "https://wkruk.pl/zegarki/longines"
  },
  {
   "id": "tag-heuer",
@@ -318,7 +312,8 @@ window.BRANDS = [
    "Aquaracer",
    "Formula 1",
    "Connected"
-  ]
+  ],
+  "wkrukPage": "https://wkruk.pl/zegarki/tag-heuer"
  },
  {
   "id": "rado",
@@ -356,7 +351,8 @@ window.BRANDS = [
    "Slimline",
    "Highlife",
    "Manufacture"
-  ]
+  ],
+  "wkrukPage": "https://wkruk.pl/zegarki/frederique-constant"
  },
  {
   "id": "maurice-lacroix",
@@ -454,7 +450,8 @@ window.BRANDS = [
    "Seastar",
    "Gentleman",
    "Le Locle"
-  ]
+  ],
+  "wkrukPage": "https://wkruk.pl/zegarki/tissot"
  },
  {
   "id": "certina",
@@ -472,7 +469,8 @@ window.BRANDS = [
    "DS-1",
    "DS PH200M",
    "DS Caimano"
-  ]
+  ],
+  "wkrukPage": "https://wkruk.pl/zegarki/certina"
  },
  {
   "id": "seiko",
@@ -565,7 +563,8 @@ window.BRANDS = [
   "collections": [
    "Standard Chronograph",
    "3-Hand Analog"
-  ]
+  ],
+  "wkrukPage": "https://wkruk.pl/zegarki/casio-edifice"
  },
  {
   "id": "hugo-boss",
@@ -631,7 +630,7 @@ window.BRANDS = [
    "Queen",
    "Duchess"
   ],
-  "wkrukPage": "https://wkruk.pl/zegarki/guess"
+  "wkrukPage": "https://wkruk.pl/zegarki/guess/damskie"
  },
  {
   "id": "tommy-hilfiger",
@@ -671,7 +670,8 @@ window.BRANDS = [
    "Sistem51",
    "Irony",
    "Bioceramic"
-  ]
+  ],
+  "wkrukPage": "https://wkruk.pl/zegarki/swatch"
  },
  {
   "id": "fossil",
@@ -711,7 +711,7 @@ window.BRANDS = [
    "Renato",
    "Diver"
   ],
-  "wkrukPage": "https://wkruk.pl/emporio-armani"
+  "wkrukPage": "https://wkruk.pl/zegarki/emporio-armani"
  },
  {
   "id": "armani-exchange",
@@ -748,7 +748,8 @@ window.BRANDS = [
    "Signatur",
    "Kuppel",
    "Riis"
-  ]
+  ],
+  "wkrukPage": "https://wkruk.pl/zegarki/skagen"
  },
  {
   "id": "calvin-klein",

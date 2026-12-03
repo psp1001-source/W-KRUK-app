@@ -18,6 +18,7 @@
       "Cosmograph Daytona",
       "Oyster Perpetual"
     ],
+    "wkrukPage": "https://wkruk.pl/rolex",
     "verified": true
   },
   {
@@ -38,6 +39,7 @@
       "Twenty~4",
       "Grand Complications"
     ],
+    "wkrukPage": "https://wkruk.pl/1840/zegarki-luksusowe-patek-philippe",
     "verified": true
   },
   {
@@ -59,6 +61,7 @@
       "Panthère",
       "Pasha"
     ],
+    "wkrukPage": "https://wkruk.pl/zegarki/cartier",
     "verified": true
   },
   {
@@ -80,6 +83,7 @@
       "Mille Miglia",
       "L.U.C"
     ],
+    "wkrukPage": "https://wkruk.pl/zegarki/chopard",
     "verified": true
   },
   {
@@ -99,6 +103,7 @@
       "Polaris",
       "Rendez-Vous"
     ],
+    "wkrukPage": "https://wkruk.pl/zegarki/jaeger-lecoultre",
     "verified": true
   },
   {
@@ -119,6 +124,7 @@
       "1926",
       "Ranger"
     ],
+    "wkrukPage": "https://wkruk.pl/zegarki/tudor",
     "verified": true
   },
   {
@@ -138,6 +144,7 @@
       "Spirit of Big Bang",
       "Square Bang"
     ],
+    "wkrukPage": "https://wkruk.pl/zegarki/hublot",
     "verified": true
   },
   {
@@ -179,6 +186,7 @@
       "Ingenieur",
       "Aquatimer"
     ],
+    "wkrukPage": "https://wkruk.pl/zegarki/iwc-schaffhausen",
     "verified": true
   },
   {
@@ -198,6 +206,7 @@
       "Submersible",
       "Luminor Due"
     ],
+    "wkrukPage": "https://wkruk.pl/zegarki/panerai",
     "verified": true
   },
   {
@@ -217,6 +226,7 @@
       "Pilot",
       "Elite"
     ],
+    "wkrukPage": "https://wkruk.pl/zegarki/zenith",
     "verified": true
   },
   {
@@ -236,26 +246,8 @@
       "Elegance",
       "Sport"
     ],
+    "wkrukPage": "https://wkruk.pl/zegarki/grand-seiko",
     "verified": true
-  },
-  {
-    "id": "breitling",
-    "name": "Breitling",
-    "tier": "luxury",
-    "categories": [
-      "watches"
-    ],
-    "country": "Szwajcaria",
-    "founded": 1884,
-    "tagline": "Instruments for Professionals",
-    "description": "Szwajcarska marka kojarzona z lotnictwem i chronografami o wyrazistym designie.",
-    "collections": [
-      "Navitimer",
-      "Chronomat",
-      "Superocean",
-      "Premier"
-    ],
-    "verified": false
   },
   {
     "id": "bulgari",
@@ -315,6 +307,7 @@
       "Master Collection",
       "HydroConquest"
     ],
+    "wkrukPage": "https://wkruk.pl/zegarki/longines",
     "verified": true
   },
   {
@@ -335,6 +328,7 @@
       "Formula 1",
       "Connected"
     ],
+    "wkrukPage": "https://wkruk.pl/zegarki/tag-heuer",
     "verified": true
   },
   {
@@ -375,6 +369,7 @@
       "Highlife",
       "Manufacture"
     ],
+    "wkrukPage": "https://wkruk.pl/zegarki/frederique-constant",
     "verified": true
   },
   {
@@ -478,6 +473,7 @@
       "Gentleman",
       "Le Locle"
     ],
+    "wkrukPage": "https://wkruk.pl/zegarki/tissot",
     "verified": true
   },
   {
@@ -497,6 +493,7 @@
       "DS PH200M",
       "DS Caimano"
     ],
+    "wkrukPage": "https://wkruk.pl/zegarki/certina",
     "verified": true
   },
   {
@@ -595,6 +592,7 @@
       "Standard Chronograph",
       "3-Hand Analog"
     ],
+    "wkrukPage": "https://wkruk.pl/zegarki/casio-edifice",
     "verified": true
   },
   {
@@ -663,7 +661,7 @@
       "Queen",
       "Duchess"
     ],
-    "wkrukPage": "https://wkruk.pl/zegarki/guess",
+    "wkrukPage": "https://wkruk.pl/zegarki/guess/damskie",
     "verified": true
   },
   {
@@ -706,6 +704,7 @@
       "Irony",
       "Bioceramic"
     ],
+    "wkrukPage": "https://wkruk.pl/zegarki/swatch",
     "verified": true
   },
   {
@@ -747,7 +746,7 @@
       "Renato",
       "Diver"
     ],
-    "wkrukPage": "https://wkruk.pl/emporio-armani",
+    "wkrukPage": "https://wkruk.pl/zegarki/emporio-armani",
     "verified": true
   },
   {
@@ -787,6 +786,7 @@
       "Kuppel",
       "Riis"
     ],
+    "wkrukPage": "https://wkruk.pl/zegarki/skagen",
     "verified": true
   },
   {

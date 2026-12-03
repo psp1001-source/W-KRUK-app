@@ -72,15 +72,11 @@ struct Brand: Codable, Identifiable, Hashable {
         return String(first.prefix(1)).uppercased()
     }
 
-    /// The brand's category on wkruk.pl when known, otherwise search results for the brand.
+    /// The brand's page on wkruk.pl, or the watch department when the brand has none
+    /// (wkruk.pl search has no linkable results page).
     var shopURL: URL? {
         if let wkrukPage, let url = URL(string: wkrukPage) { return url }
-        var components = URLComponents(string: "https://wkruk.pl/product/search_products")
-        components?.queryItems = [
-            URLQueryItem(name: "query", value: name),
-            URLQueryItem(name: "category_id", value: "0"),
-        ]
-        return components?.url
+        return URL(string: "https://wkruk.pl/zegarki")
     }
 
     func matches(_ query: String) -> Bool {

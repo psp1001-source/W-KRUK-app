@@ -1,9 +1,10 @@
 // Salony W.KRUK i dostępne w nich marki.
-// Źródła: wyszukiwarki salonów na stronach marek (Longines, Tissot, Certina, Rado, Seiko, Grand Seiko,
-// Frédérique Constant, TAG Heuer, Omega, Tudor, IWC, Hublot, Zenith, Rolex, Chopard, Patek Philippe,
-// Bulgari, Oris, Swatch, Franck Muller), listy autoryzowanych punktów sprzedaży dystrybutorów (Citizen — citizen.pl,
-// Orient — Poljot Euro), komunikaty importera G-Shock (Grupa Zibi), dostępność modeli w salonach widoczna
-// w sklepie wkruk.pl, strony salonów W.KRUK i komunikaty prasowe W.KRUK. Stan: grudzień 2026.
+// Źródła: Rolex, Patek Philippe, Cartier, Chopard, Bvlgari, Jaeger-LeCoultre, IWC, Hublot, Panerai, Zenith, Franck Muller,
+// Omega, Tudor, Grand Seiko i TAG Heuer — oficjalne listy salonów na wkruk.pl (strony marek, wkruk.pl/rolex/kontakt);
+// pozostałe marki — wyszukiwarki salonów na stronach marek (Longines, Tissot, Certina, Rado, Seiko, Frédérique Constant,
+// Oris, Swatch), listy autoryzowanych punktów sprzedaży dystrybutorów (Citizen — citizen.pl, Orient — Poljot Euro),
+// komunikaty importera G-Shock (Grupa Zibi) i dostępność modeli w salonach widoczna w sklepie wkruk.pl.
+// Nazwy, adresy i kody pocztowe salonów: katalog salonów W.KRUK (wkruk.pl/1840/salony). Stan: 3 grudnia 2026.
 // Pole "brands" zawiera identyfikatory marek z brands.js.
 window.SALONS = [
  {
@@ -16,17 +17,15 @@ window.SALONS = [
   "brands": [
    "rolex",
    "chopard",
-   "hublot",
-   "tudor",
-   "iwc"
+   "hublot"
   ]
  },
  {
   "id": "waw-trzech-krzyzy-18",
-  "name": "W.KRUK Multibrand",
-  "place": "Plac Trzech Krzyży",
+  "name": "W.KRUK",
+  "place": "Plac Trzech Krzyży II",
   "address": "Plac Trzech Krzyży 18",
-  "postal": "00-507",
+  "postal": "00-499",
   "city": "Warszawa",
   "brands": [
    "tudor",
@@ -37,9 +36,9 @@ window.SALONS = [
  {
   "id": "waw-iwc",
   "name": "Butik IWC Schaffhausen",
-  "place": "Plac Trzech Krzyży",
+  "place": "Plac Trzech Krzyży II",
   "address": "Plac Trzech Krzyży 18",
-  "postal": "00-507",
+  "postal": "00-499",
   "city": "Warszawa",
   "brands": [
    "iwc"
@@ -56,9 +55,7 @@ window.SALONS = [
    "rolex",
    "cartier",
    "jaeger-lecoultre",
-   "panerai",
-   "zenith",
-   "breitling"
+   "panerai"
   ]
  },
  {
@@ -76,7 +73,7 @@ window.SALONS = [
  },
  {
   "id": "waw-konstytucji",
-  "name": "W.KRUK",
+  "name": "W.KRUK Rolex",
   "place": "Plac Konstytucji",
   "address": "Plac Konstytucji 6",
   "postal": "00-550",
@@ -114,7 +111,6 @@ window.SALONS = [
   "city": "Warszawa",
   "brands": [
    "tissot",
-   "tag-heuer",
    "rado"
   ]
  },
@@ -149,7 +145,7 @@ window.SALONS = [
   "name": "W.KRUK",
   "place": "Sadyba Best Mall",
   "address": "ul. Powsińska 31",
-  "postal": "02-903",
+  "postal": "02-909",
   "city": "Warszawa",
   "brands": [
    "seiko",
@@ -223,23 +219,11 @@ window.SALONS = [
   ]
  },
  {
-  "id": "waw-lotnisko",
-  "name": "W.KRUK",
-  "place": "Lotnisko Chopina",
-  "address": "ul. Żwirki i Wigury 1",
-  "postal": "02-143",
-  "city": "Warszawa",
-  "brands": [
-   "omega"
-  ],
-  "note": "Strefa po kontroli bezpieczeństwa"
- },
- {
   "id": "marki-m1",
   "name": "W.KRUK",
   "place": "M1 Marki",
   "address": "al. Piłsudskiego 1",
-  "postal": "05-090",
+  "postal": "05-260",
   "city": "Marki",
   "brands": [
    "certina"
@@ -277,20 +261,28 @@ window.SALONS = [
   "brands": [
    "rolex",
    "iwc",
-   "zenith",
-   "cartier",
+   "zenith"
+  ]
+ },
+ {
+  "id": "krk-bonarka-salon",
+  "name": "W.KRUK",
+  "place": "Bonarka City Center",
+  "address": "ul. Henryka Kamieńskiego 11",
+  "postal": "30-644",
+  "city": "Kraków",
+  "brands": [
    "longines"
   ]
  },
  {
   "id": "krk-galeria-krakowska",
-  "name": "W.KRUK",
+  "name": "W.KRUK Zegarki",
   "place": "Galeria Krakowska",
   "address": "ul. Pawia 5",
   "postal": "31-154",
   "city": "Kraków",
   "brands": [
-   "rolex",
    "tudor",
    "tag-heuer",
    "longines"
@@ -371,7 +363,17 @@ window.SALONS = [
    "cartier",
    "chopard",
    "tudor",
-   "tag-heuer",
+   "tag-heuer"
+  ]
+ },
+ {
+  "id": "kat-silesia-salon",
+  "name": "W.KRUK",
+  "place": "Silesia City Center",
+  "address": "ul. Chorzowska 107",
+  "postal": "40-101",
+  "city": "Katowice",
+  "brands": [
    "longines"
   ]
  },
@@ -404,7 +406,7 @@ window.SALONS = [
   "name": "W.KRUK",
   "place": "Galeria Jurajska",
   "address": "al. Wojska Polskiego 207",
-  "postal": "42-202",
+  "postal": "42-200",
   "city": "Częstochowa",
   "brands": [
    "swatch"
@@ -430,10 +432,7 @@ window.SALONS = [
   "city": "Poznań",
   "brands": [
    "rolex",
-   "tudor",
-   "cartier",
-   "chopard",
-   "omega"
+   "tudor"
   ]
  },
  {
@@ -444,8 +443,9 @@ window.SALONS = [
   "postal": "61-888",
   "city": "Poznań",
   "brands": [
-   "omega",
    "hublot",
+   "omega",
+   "grand-seiko",
    "tag-heuer",
    "longines",
    "rado"
@@ -456,13 +456,23 @@ window.SALONS = [
   "name": "W.KRUK",
   "place": "Posnania",
   "address": "ul. Pleszewska 1",
-  "postal": "61-136",
+  "postal": "61-139",
   "city": "Poznań",
   "brands": [
-   "rolex",
    "rado",
    "certina",
    "citizen"
+  ]
+ },
+ {
+  "id": "poz-posnania-rolex",
+  "name": "W.KRUK Rolex",
+  "place": "Posnania",
+  "address": "ul. Pleszewska 1",
+  "postal": "61-136",
+  "city": "Poznań",
+  "brands": [
+   "rolex"
   ]
  },
  {
@@ -470,7 +480,7 @@ window.SALONS = [
   "name": "W.KRUK",
   "place": "Avenida",
   "address": "ul. Stanisława Matyi 2",
-  "postal": "61-586",
+  "postal": "61-581",
   "city": "Poznań",
   "brands": [
    "longines",
@@ -496,21 +506,10 @@ window.SALONS = [
   "name": "W.KRUK",
   "place": "King Cross Marcelin",
   "address": "ul. Bukowska 156",
-  "postal": "60-197",
+  "postal": "60-198",
   "city": "Poznań",
   "brands": [
    "tissot",
-   "certina"
-  ]
- },
- {
-  "id": "poz-paderek",
-  "name": "W.KRUK",
-  "place": "Paderek",
-  "address": "ul. Paderewskiego 2",
-  "postal": "60-607",
-  "city": "Poznań",
-  "brands": [
    "certina"
   ]
  },
@@ -522,8 +521,9 @@ window.SALONS = [
   "postal": "91-071",
   "city": "Łódź",
   "brands": [
-   "tag-heuer",
+   "franck-muller",
    "omega",
+   "tag-heuer",
    "longines",
    "seiko",
    "tissot"
@@ -560,9 +560,9 @@ window.SALONS = [
   "postal": "50-086",
   "city": "Wrocław",
   "brands": [
-   "omega",
    "iwc",
    "zenith",
+   "omega",
    "certina"
   ]
  },
@@ -593,7 +593,7 @@ window.SALONS = [
   "id": "wro-bielany",
   "name": "W.KRUK",
   "place": "Aleja Bielany",
-  "address": "ul. Czekoladowa 5",
+  "address": "ul. Czekoladowa 9",
   "postal": "55-040",
   "city": "Bielany Wrocławskie",
   "brands": [
@@ -611,7 +611,17 @@ window.SALONS = [
    "rolex",
    "tudor",
    "grand-seiko",
-   "tag-heuer",
+   "tag-heuer"
+  ]
+ },
+ {
+  "id": "gda-baltycka-salon",
+  "name": "W.KRUK",
+  "place": "Galeria Bałtycka",
+  "address": "al. Grunwaldzka 141",
+  "postal": "80-264",
+  "city": "Gdańsk",
+  "brands": [
    "frederique-constant",
    "g-shock"
   ]
@@ -628,20 +638,6 @@ window.SALONS = [
   ]
  },
  {
-  "id": "gdy-riviera-2",
-  "name": "W.KRUK Riviera II",
-  "place": "Centrum Riviera",
-  "address": "ul. Kazimierza Górskiego 2",
-  "postal": "81-304",
-  "city": "Gdynia",
-  "brands": [
-   "rolex",
-   "cartier",
-   "chopard",
-   "tudor"
-  ]
- },
- {
   "id": "gdy-riviera-omega",
   "name": "W.KRUK Omega",
   "place": "Centrum Riviera",
@@ -649,11 +645,10 @@ window.SALONS = [
   "postal": "81-304",
   "city": "Gdynia",
   "brands": [
-   "omega",
    "chopard",
-   "tag-heuer",
    "panerai",
-   "franck-muller"
+   "omega",
+   "tag-heuer"
   ]
  },
  {
@@ -672,7 +667,7 @@ window.SALONS = [
   "name": "W.KRUK",
   "place": "Galeria Rzeszów",
   "address": "al. Piłsudskiego 44",
-  "postal": "35-505",
+  "postal": "35-074",
   "city": "Rzeszów",
   "brands": [
    "longines",
@@ -685,7 +680,7 @@ window.SALONS = [
   "name": "W.KRUK",
   "place": "Galaxy",
   "address": "al. Wyzwolenia 18",
-  "postal": "70-554",
+  "postal": "71-899",
   "city": "Szczecin",
   "brands": [
    "seiko",
@@ -735,7 +730,7 @@ window.SALONS = [
   "name": "W.KRUK",
   "place": "Galeria Warmińska",
   "address": "ul. Tuwima 26",
-  "postal": "10-748",
+  "postal": "10-088",
   "city": "Olsztyn",
   "brands": [
    "orient"
@@ -769,7 +764,7 @@ window.SALONS = [
   "name": "W.KRUK",
   "place": "Plaza Lublin",
   "address": "ul. Lipowa 13",
-  "postal": "20-024",
+  "postal": "20-020",
   "city": "Lublin",
   "brands": [
    "certina"
@@ -780,7 +775,7 @@ window.SALONS = [
   "name": "W.KRUK",
   "place": "Vivo! Lublin",
   "address": "al. Unii Lubelskiej 2",
-  "postal": "20-108",
+  "postal": "20-400",
   "city": "Lublin",
   "brands": [
    "g-shock"
@@ -791,7 +786,7 @@ window.SALONS = [
   "name": "W.KRUK",
   "place": "Karolinka",
   "address": "ul. Wrocławska 154",
-  "postal": "45-837",
+  "postal": "46-020",
   "city": "Opole",
   "brands": [
    "certina"
@@ -802,7 +797,7 @@ window.SALONS = [
   "name": "W.KRUK",
   "place": "Solaris Center",
   "address": "pl. Kopernika 16",
-  "postal": "45-040",
+  "postal": "45-054",
   "city": "Opole",
   "brands": [
    "orient"

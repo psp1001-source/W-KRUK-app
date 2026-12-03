@@ -83,8 +83,9 @@
     return first[0].toUpperCase();
   };
 
-  // Brand category on wkruk.pl when known, otherwise a site search for the brand.
-  const shopURL = (b) => b.wkrukPage || `https://wkruk.pl/product/search_products?query=${encodeURIComponent(b.name)}&category_id=0`;
+  // Brand page on wkruk.pl, or the watch department when a brand has none
+  // (wkruk.pl search has no linkable results page).
+  const shopURL = (b) => b.wkrukPage || 'https://wkruk.pl/zegarki';
 
   // Precompute search index
   BRANDS.forEach((b, i) => {
