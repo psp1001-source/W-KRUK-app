@@ -9,6 +9,8 @@ struct Salon: Codable, Identifiable, Hashable {
     let postal: String
     let city: String
     let brands: [String]
+    /// Optional extra info, e.g. "Strefa po kontroli bezpieczeństwa".
+    var note: String? = nil
 
     var fullAddress: String { "\(address), \(postal) \(city)" }
 

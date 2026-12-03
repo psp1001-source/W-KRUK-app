@@ -145,6 +145,11 @@ struct BrandDetailView: View {
                         .font(.system(size: 13))
                         .foregroundStyle(Theme.muted)
                         .fixedSize(horizontal: false, vertical: true)
+                    if let note = salon.note {
+                        Text(note)
+                            .font(.system(size: 12))
+                            .foregroundStyle(Theme.accentDark)
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 HStack(spacing: 3) {

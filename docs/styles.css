@@ -482,6 +482,7 @@ svg { width: 1em; height: 1em; flex: none; }
 .salon-map { flex: none; display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 600; color: var(--accent); }
 .salon-map svg { font-size: 13px; }
 .nowrap { white-space: nowrap; }
+.salon-extra { font-size: 12px; color: var(--accent-dark); margin-top: 2px; }
 .salon-note { margin: -4px 0 0; font-size: 12px; color: var(--faint); line-height: 1.45; }
 .salon-empty {
   padding: 16px; border-radius: 16px; background: var(--blush);

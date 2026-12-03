@@ -405,7 +405,7 @@
             <span class="salon-body">
               <b>${esc(s.name)}</b>
               <span class="salon-place">${esc(s.place)}</span>
-              <span class="salon-address">${esc(s.address)}, <span class="nowrap">${esc(s.postal)} ${esc(s.city)}</span></span>
+              <span class="salon-address">${esc(s.address)}, <span class="nowrap">${esc(s.postal)} ${esc(s.city)}</span></span>${s.note ? `<span class="salon-extra">${esc(s.note)}</span>` : ''}
             </span>
             <span class="salon-map">Mapa ${icon('arrow')}</span>
           </a>`).join('')}
