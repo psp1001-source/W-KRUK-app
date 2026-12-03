@@ -20,6 +20,25 @@ window.BRANDS = [
   ]
  },
  {
+  "id": "patek-philippe",
+  "name": "Patek Philippe",
+  "tier": "luxury",
+  "categories": [
+   "watches"
+  ],
+  "country": "Szwajcaria",
+  "founded": 1839,
+  "tagline": "Dziedzictwo dla kolejnych pokoleń",
+  "description": "Genewska manufaktura uznawana za szczyt zegarmistrzostwa — legendarne komplikacje i zegarki przekazywane z pokolenia na pokolenie. W.KRUK prezentuje markę w salonie przy Hotelu Raffles Europejski w Warszawie.",
+  "collections": [
+   "Calatrava",
+   "Nautilus",
+   "Aquanaut",
+   "Twenty~4",
+   "Grand Complications"
+  ]
+ },
+ {
   "id": "cartier",
   "name": "Cartier",
   "tier": "luxury",
@@ -57,6 +76,24 @@ window.BRANDS = [
    "Happy Diamonds",
    "Mille Miglia",
    "L.U.C"
+  ]
+ },
+ {
+  "id": "jaeger-lecoultre",
+  "name": "Jaeger-LeCoultre",
+  "tier": "luxury",
+  "categories": [
+   "watches"
+  ],
+  "country": "Szwajcaria",
+  "founded": 1833,
+  "tagline": "Zegarmistrz zegarmistrzów",
+  "description": "Manufaktura z Doliny Joux, twórca ponad 1200 kalibrów i ikonicznego, obracanego zegarka Reverso.",
+  "collections": [
+   "Reverso",
+   "Master Ultra Thin",
+   "Polaris",
+   "Rendez-Vous"
   ]
  },
  {
@@ -132,6 +169,24 @@ window.BRANDS = [
    "Portofino",
    "Ingenieur",
    "Aquatimer"
+  ]
+ },
+ {
+  "id": "panerai",
+  "name": "Panerai",
+  "tier": "luxury",
+  "categories": [
+   "watches"
+  ],
+  "country": "Włochy",
+  "founded": 1860,
+  "tagline": "Laboratorio di Idee",
+  "description": "Florencka marka o wojskowym rodowodzie — duże, czytelne koperty i świecące tarcze stworzone dla włoskiej marynarki.",
+  "collections": [
+   "Luminor",
+   "Radiomir",
+   "Submersible",
+   "Luminor Due"
   ]
  },
  {

@@ -11,6 +11,9 @@ struct BrandDetailView: View {
             VStack(spacing: 28) {
                 hero
                 facts
+                section(title: "Dostępność w salonach") {
+                    salonList
+                }
                 section(title: "O marce") {
                     Text(brand.description)
                         .font(.system(size: 16))
@@ -72,6 +75,96 @@ struct BrandDetailView: View {
                 .foregroundStyle(Theme.accent)
                 .multilineTextAlignment(.center)
         }
+    }
+
+    @ViewBuilder
+    private var salonList: some View {
+        let groups = store.salonsByCity(for: brand)
+        if groups.isEmpty {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Nie mamy jeszcze listy salonów dla marki **\(brand.name)**. Zapytaj w najbliższym salonie W.KRUK albo sprawdź wyszukiwarkę salonów.")
+                    .font(.system(size: 14))
+                    .foregroundStyle(Theme.text.opacity(0.8))
+                    .fixedSize(horizontal: false, vertical: true)
+                Button { openURL(salonFinderURL) } label: {
+                    Label("Znajdź salon W.KRUK", systemImage: "mappin.and.ellipse")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(Theme.accentDark)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 10)
+                        .background(Capsule().fill(Theme.base))
+                        .overlay(Capsule().strokeBorder(Theme.accent.opacity(0.4)))
+                }
+                .buttonStyle(PressableStyle())
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.blush))
+        } else {
+            VStack(alignment: .leading, spacing: 18) {
+                ForEach(groups, id: \.city) { group in
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(spacing: 8) {
+                            Text(group.city)
+                                .font(Theme.display(19, weight: .medium))
+                                .foregroundStyle(Theme.text)
+                            Text("\(group.salons.count)")
+                                .font(.system(size: 12, weight: .semibold))
+                                .foregroundStyle(Theme.muted)
+                        }
+                        ForEach(group.salons) { salon in
+                            salonRow(salon)
+                        }
+                    }
+                }
+                Text("Dostępność modeli może się różnić — przed wizytą warto zadzwonić do salonu.")
+                    .font(.system(size: 12))
+                    .foregroundStyle(Theme.muted.opacity(0.8))
+            }
+        }
+    }
+
+    private func salonRow(_ salon: Salon) -> some View {
+        Button {
+            if let url = salon.mapsURL { openURL(url) }
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "mappin.and.ellipse")
+                    .font(.system(size: 16))
+                    .foregroundStyle(Theme.accent)
+                    .frame(width: 38, height: 38)
+                    .background(Circle().fill(Theme.blush))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(salon.name)
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(Theme.text)
+                    Text(salon.place)
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(Theme.accentDark)
+                    Text(salon.fullAddress)
+                        .font(.system(size: 13))
+                        .foregroundStyle(Theme.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                HStack(spacing: 3) {
+                    Text("Mapa")
+                    Image(systemName: "arrow.up.right")
+                }
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(Theme.accent)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .background(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(Theme.surface)
+                    .shadow(color: Theme.cardShadow, radius: 10, x: 0, y: 6)
+            )
+            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Theme.text.opacity(0.07)))
+        }
+        .buttonStyle(PressableStyle())
+        .accessibilityLabel("\(salon.name), \(salon.place), \(salon.fullAddress). Pokaż na mapie")
     }
 
     private var facts: some View {

@@ -447,6 +447,57 @@ svg { width: 1em; height: 1em; flex: none; }
 .btn-outline:active { transform: scale(0.97); }
 .btn-outline svg { font-size: 17px; color: var(--accent); }
 
+/* ---------- Salons ---------- */
+.section-count {
+  order: 2; margin-left: -4px;
+  min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--accent-grad); color: #fff; letter-spacing: 0; font-size: 11px;
+}
+.section-count:empty { display: none; }
+.section-title::after { order: 3; }
+.salons { display: flex; flex-direction: column; gap: 18px; }
+.salon-city h4 {
+  display: flex; align-items: center; gap: 8px; margin: 0 0 8px;
+  font-family: var(--serif); font-size: 19px; font-weight: 500; color: var(--text);
+}
+.salon-city h4 span { font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--muted); }
+.salon {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; margin-bottom: 8px;
+  border-radius: 16px; background: #fff; text-decoration: none; color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line), var(--shadow-card);
+  transition: transform .15s ease, box-shadow .2s ease;
+}
+.salon:active { transform: scale(0.98); }
+.salon-pin {
+  flex: none; width: 38px; height: 38px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--blush); color: var(--accent); font-size: 18px;
+}
+.salon-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.salon-body b { font-size: 15px; font-weight: 600; }
+.salon-place { font-size: 13px; color: var(--accent-dark); font-weight: 500; }
+.salon-address { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.salon-map { flex: none; display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 600; color: var(--accent); }
+.salon-map svg { font-size: 13px; }
+.nowrap { white-space: nowrap; }
+.salon-note { margin: -4px 0 0; font-size: 12px; color: var(--faint); line-height: 1.45; }
+.salon-empty {
+  padding: 16px; border-radius: 16px; background: var(--blush);
+  font-size: 14px; line-height: 1.5; color: #4d454a;
+}
+.salon-empty p { margin: 0 0 12px; }
+.salon-finder {
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 40px; padding: 0 16px; border-radius: 999px;
+  background: #fff; color: var(--accent-dark); font-size: 14px; font-weight: 600; text-decoration: none;
+  box-shadow: inset 0 0 0 1px rgba(212, 93, 135, 0.4);
+}
+.salon-finder svg { font-size: 15px; color: var(--accent); }
+.card-salons { display: inline-flex; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: var(--accent); }
+.card-salons svg { font-size: 13px; }
+
 /* ---------- Install hint ---------- */
 .install {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
@@ -505,6 +556,8 @@ body.has-install .app { padding-bottom: calc(var(--sab) + 120px); }
   .btn-primary:hover { filter: brightness(1.05); }
   .btn-outline:hover { background: var(--blush); }
   .sort-option:hover { background: var(--blush); }
+  .salon:hover { box-shadow: inset 0 0 0 1px rgba(212, 93, 135, 0.35), 0 14px 30px -16px rgba(178, 63, 105, 0.35); }
+  .salon-finder:hover { background: var(--blush); }
   .sheet-close:hover { color: var(--text); }
   ::-webkit-scrollbar { width: 12px; height: 12px; }
   ::-webkit-scrollbar-track { background: transparent; }

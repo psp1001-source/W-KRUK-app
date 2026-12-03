@@ -50,6 +50,7 @@ enum BrandSort: String, CaseIterable, Identifiable {
 @Observable
 final class BrandStore {
     private(set) var brands: [Brand] = []
+    private(set) var salons: [Salon] = []
     var query = ""
     var filter: BrandFilter = .all
     var sort: BrandSort = .alphabetical
@@ -64,11 +65,16 @@ final class BrandStore {
            let decoded = try? JSONDecoder().decode([Brand].self, from: data) {
             brands = decoded
         }
+        if let url = bundle.url(forResource: "salons", withExtension: "json"),
+           let data = try? Data(contentsOf: url),
+           let decoded = try? JSONDecoder().decode([Salon].self, from: data) {
+            salons = decoded
+        }
     }
 
     var results: [Brand] {
         brands
-            .filter { $0.matches(query) }
+            .filter { $0.matches(query) || salonsMatch($0, query) }
             .filter { brand in
                 switch filter {
                 case .all: true
@@ -103,6 +109,26 @@ final class BrandStore {
     var premiumCount: Int { count(for: .premium) }
 
     func isFavorite(_ brand: Brand) -> Bool { favoriteIDs.contains(brand.id) }
+
+    func salons(for brand: Brand) -> [Salon] {
+        salons.filter { $0.brands.contains(brand.id) }
+    }
+
+    /// Salons grouped by city; cities with the most salons first.
+    func salonsByCity(for brand: Brand) -> [(city: String, salons: [Salon])] {
+        Dictionary(grouping: salons(for: brand), by: \.city)
+            .map { (city: $0.key, salons: $0.value) }
+            .sorted { $0.salons.count == $1.salons.count
+                ? $0.city.localizedCompare($1.city) == .orderedAscending
+                : $0.salons.count > $1.salons.count }
+    }
+
+    /// Lets users type a city or shopping centre ("Katowice", "Bonarka") to find brands sold there.
+    private func salonsMatch(_ brand: Brand, _ query: String) -> Bool {
+        let q = query.trimmingCharacters(in: .whitespaces)
+        guard !q.isEmpty else { return false }
+        return salons(for: brand).contains { $0.city.localizedStandardContains(q) || $0.place.localizedStandardContains(q) }
+    }
 
     func toggleFavorite(_ brand: Brand) {
         if favoriteIDs.contains(brand.id) {

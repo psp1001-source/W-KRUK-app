@@ -29,6 +29,9 @@ Lista marek: `WKrukBrands/Data/brands.json` (wersja natywna) oraz `docs/brands.j
 Pole `tier`: `luxury` / `premium` (liczone jako Premium), `standard`, `fashion`.
 Pole `verified: false` oznacza markę, której obecności w ofercie W.KRUK nie udało się potwierdzić w publicznych źródłach – warto ją sprawdzić z aktualną ofertą.
 
+### Salony
+Lista salonów z adresami i markami: `docs/salons.js` (oraz `WKrukBrands/Data/salons.json` dla wersji natywnej). Każdy salon ma pole `brands` z identyfikatorami marek (`id` z listy marek). Karta marki pokazuje salony pogrupowane według miast z przyciskiem „Mapa”. Dane pochodzą z publicznych stron W.KRUK, list oficjalnych dystrybutorów i komunikatów prasowych (stan na grudzień 2026), więc dostępność warto potwierdzić w salonie. Marki bez przypisanych salonów pokazują link do wyszukiwarki salonów W.KRUK.
+
 ## Struktura
 ```
 docs/         aplikacja na iPhone'a (PWA): index.html, styles.css, app.js, brands.js, sw.js

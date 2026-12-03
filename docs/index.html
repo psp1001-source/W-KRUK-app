@@ -37,6 +37,7 @@
     <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 6.5 12 3l4 3.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></g></symbol>
     <symbol id="i-plus-square" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></g></symbol>
   </svg>
 
@@ -56,7 +57,7 @@
     <div class="toolbar" id="toolbar">
       <label class="search">
         <svg class="search-icon"><use href="#i-search"/></svg>
-        <input id="search" type="search" placeholder="Szukaj marki, kolekcji, kraju…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Szukaj marki">
+        <input id="search" type="search" placeholder="Szukaj marki, kolekcji, miasta…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Szukaj marki">
         <button class="search-clear" id="search-clear" type="button" aria-label="Wyczyść"><svg><use href="#i-x-circle"/></svg></button>
       </label>
       <div class="chips" id="chips" role="tablist" aria-label="Filtry"></div>
@@ -120,6 +121,10 @@
         <div class="fact"><svg id="d-cat-ic"><use href="#i-watch"/></svg><b id="d-cats"></b><span>Kategorie</span></div>
       </div>
       <div class="section">
+        <h3 class="section-title"><span>Dostępność w salonach</span><span class="section-count" id="d-salons-count"></span></h3>
+        <div class="salons" id="d-salons"></div>
+      </div>
+      <div class="section">
         <h3 class="section-title"><span>O marce</span></h3>
         <p class="d-desc" id="d-desc"></p>
       </div>
@@ -140,6 +145,7 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script src="brands.js"></script>
+  <script src="salons.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

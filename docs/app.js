@@ -3,6 +3,8 @@
 
   // ---------- Data & config ----------
   const BRANDS = (window.BRANDS || []).slice();
+  const SALONS = (window.SALONS || []).slice();
+  const SALON_FINDER_URL = 'https://wkruk.pl/1840/salony';
 
   const TIERS = {
     luxury:   { label: 'Luxury',  rank: 0, premium: true },
@@ -61,6 +63,7 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l').replace(/Ł/g, 'L').toLowerCase().trim();
   const collator = new Intl.Collator('pl', { sensitivity: 'base' });
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const haptic = (ms = 8) => { if (navigator.vibrate) navigator.vibrate(ms); };
 
   const plural = (n, one, few, many) => {
@@ -86,6 +89,8 @@
     b._name = norm(b.name);
     b._fields = [b.country, b.tagline, TIERS[b.tier].label, ...b.categories.map(c => CATEGORIES[c].label)].map(norm);
     b._collections = b.collections.map(c => ({ raw: c, n: norm(c) }));
+    b._salons = SALONS.filter(s => s.brands.includes(b.id));
+    b._salonIndex = b._salons.flatMap(s => [s.city, s.place].map(raw => ({ raw: s.city, n: norm(raw) })));
   });
 
   // Returns null if no match, otherwise { collection?: string }
@@ -94,6 +99,8 @@
     if (b._name.includes(q)) return {};
     const col = b._collections.find(c => c.n.includes(q));
     if (col) return { collection: col.raw };
+    const salon = b._salonIndex.find(x => x.n.includes(q));
+    if (salon) return { salonCity: salon.raw };
     if (b._fields.some(f => f.includes(q))) return {};
     return null;
   };
@@ -154,7 +161,7 @@
       </div>
       <div class="card-foot">
         ${badgeHTML(b.tier)}
-        <span class="card-cats">${b.categories.map(c => icon(CATEGORIES[c].icon)).join('')}</span>
+        <span class="card-cats">${b._salons.length ? `<span class="card-salons" title="Salony W.KRUK">${icon('pin')}${b._salons.length}</span>` : ''}${b.categories.map(c => icon(CATEGORIES[c].icon)).join('')}</span>
       </div>`;
     const favBtn = card.querySelector('.fav-btn');
     favBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleFavorite(b); });
@@ -248,6 +255,8 @@
       const c = cards.get(b.id);
       c.meta.innerHTML = m.collection
         ? `Kolekcja: <span class="hl">${esc(m.collection)}</span>`
+        : m.salonCity
+        ? `Salon: <span class="hl">${esc(m.salonCity)}</span>`
         : `${esc(b.country)} · ${b.founded}`;
       c.card.style.setProperty('--i', Math.min(i, 12));
     });
@@ -358,8 +367,50 @@
     $('#d-cat-ic').innerHTML = `<use href="#i-${CATEGORIES[b.categories[0]].icon}"/>`;
     $('#d-desc').textContent = b.description;
     $('#d-collections').innerHTML = b.collections.map(c => `<span class="tag">${esc(c)}</span>`).join('');
+    renderSalons(b);
     $('#d-shop').href = shopURL(b);
     syncSheetFav();
+  }
+
+  const mapsURL = (s) => {
+    const q = encodeURIComponent(`W.KRUK ${s.place}, ${s.address}, ${s.postal} ${s.city}`);
+    return isIOS ? `https://maps.apple.com/?q=${q}` : `https://www.google.com/maps/search/?api=1&query=${q}`;
+  };
+
+  function renderSalons(b) {
+    const list = $('#d-salons');
+    const count = $('#d-salons-count');
+    const salons = b._salons;
+    count.textContent = salons.length ? String(salons.length) : '';
+    if (!salons.length) {
+      list.innerHTML = `
+        <div class="salon-empty">
+          <p>Nie mamy jeszcze listy salonów dla marki <b>${esc(b.name)}</b>. Zapytaj w&nbsp;najbliższym salonie W.KRUK albo sprawdź wyszukiwarkę salonów.</p>
+          <a class="salon-finder" href="${SALON_FINDER_URL}" target="_blank" rel="noopener">${icon('pin')}<span>Znajdź salon W.KRUK</span>${icon('arrow')}</a>
+        </div>`;
+      return;
+    }
+    const byCity = new Map();
+    salons.forEach(s => {
+      if (!byCity.has(s.city)) byCity.set(s.city, []);
+      byCity.get(s.city).push(s);
+    });
+    const cities = [...byCity.keys()].sort((a, z) => (byCity.get(z).length - byCity.get(a).length) || collator.compare(a, z));
+    list.innerHTML = cities.map(city => `
+      <div class="salon-city">
+        <h4>${esc(city)}<span>${byCity.get(city).length}</span></h4>
+        ${byCity.get(city).map(s => `
+          <a class="salon" href="${mapsURL(s)}" target="_blank" rel="noopener" aria-label="${esc(`${s.name}, ${s.place}, ${s.address}, ${s.postal} ${s.city} — pokaż na mapie`)}">
+            <span class="salon-pin">${icon('pin')}</span>
+            <span class="salon-body">
+              <b>${esc(s.name)}</b>
+              <span class="salon-place">${esc(s.place)}</span>
+              <span class="salon-address">${esc(s.address)}, <span class="nowrap">${esc(s.postal)} ${esc(s.city)}</span></span>
+            </span>
+            <span class="salon-map">Mapa ${icon('arrow')}</span>
+          </a>`).join('')}
+      </div>`).join('') + `
+      <p class="salon-note">Dostępność modeli może się różnić — przed wizytą warto zadzwonić do salonu.</p>`;
   }
 
   function syncSheetFav() {
@@ -503,7 +554,6 @@
   });
 
   // ---------- Install hint ----------
-  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const isStandalone = navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
   if (isIOS && !isStandalone && !store.get(INSTALL_KEY, false)) {
     $('#install').hidden = false;
