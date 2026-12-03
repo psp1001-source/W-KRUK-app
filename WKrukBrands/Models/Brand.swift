@@ -60,6 +60,8 @@ struct Brand: Codable, Identifiable, Hashable {
     let tagline: String
     let description: String
     let collections: [String]
+    /// Brand category on wkruk.pl (each model there has an in-salon availability check).
+    let wkrukPage: String?
     let verified: Bool
 
     var monogram: String {
@@ -70,8 +72,9 @@ struct Brand: Codable, Identifiable, Hashable {
         return String(first.prefix(1)).uppercased()
     }
 
-    /// Search results for this brand on wkruk.pl.
+    /// The brand's category on wkruk.pl when known, otherwise search results for the brand.
     var shopURL: URL? {
+        if let wkrukPage, let url = URL(string: wkrukPage) { return url }
         var components = URLComponents(string: "https://wkruk.pl/product/search_products")
         components?.queryItems = [
             URLQueryItem(name: "query", value: name),

@@ -80,7 +80,8 @@
     return first[0].toUpperCase();
   };
 
-  const shopURL = (b) => `https://wkruk.pl/product/search_products?query=${encodeURIComponent(b.name)}&category_id=0`;
+  // Brand category on wkruk.pl when known, otherwise a site search for the brand.
+  const shopURL = (b) => b.wkrukPage || `https://wkruk.pl/product/search_products?query=${encodeURIComponent(b.name)}&category_id=0`;
 
   // Precompute search index
   BRANDS.forEach((b, i) => {
@@ -385,8 +386,16 @@
     if (!salons.length) {
       list.innerHTML = `
         <div class="salon-empty">
-          <p>Nie mamy jeszcze listy salonów dla marki <b>${esc(b.name)}</b>. Zapytaj w&nbsp;najbliższym salonie W.KRUK albo sprawdź wyszukiwarkę salonów.</p>
-          <a class="salon-finder" href="${SALON_FINDER_URL}" target="_blank" rel="noopener">${icon('pin')}<span>Znajdź salon W.KRUK</span>${icon('arrow')}</a>
+          <p>Dla marki <b>${esc(b.name)}</b> W.KRUK nie publikuje stałej listy salonów. Dostępność zmienia się z&nbsp;dnia na dzień i&nbsp;widać ją na żywo przy każdym modelu w&nbsp;sklepie wkruk.pl:</p>
+          <ol class="salon-steps">
+            <li>Otwórz wybrany zegarek na wkruk.pl.</li>
+            <li>Sprawdź dostępność w&nbsp;salonie — wybierz miasto i&nbsp;salon.</li>
+            <li>Zarezerwuj zegarek albo zamów go z&nbsp;odbiorem w&nbsp;salonie.</li>
+          </ol>
+          <div class="salon-empty-actions">
+            <a class="salon-live" href="${shopURL(b)}" target="_blank" rel="noopener">${icon('globe')}<span>Sprawdź dostępność na wkruk.pl</span>${icon('arrow')}</a>
+            <a class="salon-finder" href="${SALON_FINDER_URL}" target="_blank" rel="noopener">${icon('pin')}<span>Znajdź salon W.KRUK</span>${icon('arrow')}</a>
+          </div>
         </div>`;
       return;
     }

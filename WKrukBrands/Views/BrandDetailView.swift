@@ -77,15 +77,48 @@ struct BrandDetailView: View {
         }
     }
 
+    private static let availabilitySteps = [
+        "Otwórz wybrany zegarek na wkruk.pl.",
+        "Sprawdź dostępność w salonie — wybierz miasto i salon.",
+        "Zarezerwuj zegarek albo zamów go z odbiorem w salonie.",
+    ]
+
     @ViewBuilder
     private var salonList: some View {
         let groups = store.salonsByCity(for: brand)
         if groups.isEmpty {
-            VStack(alignment: .leading, spacing: 12) {
-                Text("Nie mamy jeszcze listy salonów dla marki **\(brand.name)**. Zapytaj w najbliższym salonie W.KRUK albo sprawdź wyszukiwarkę salonów.")
+            VStack(alignment: .leading, spacing: 14) {
+                Text("Dla marki **\(brand.name)** W.KRUK nie publikuje stałej listy salonów. Dostępność zmienia się z dnia na dzień i widać ją na żywo przy każdym modelu w sklepie wkruk.pl:")
                     .font(.system(size: 14))
                     .foregroundStyle(Theme.text.opacity(0.8))
                     .fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: 8) {
+                    ForEach(Array(Self.availabilitySteps.enumerated()), id: \.offset) { index, step in
+                        HStack(alignment: .firstTextBaseline, spacing: 10) {
+                            Text("\(index + 1)")
+                                .font(.system(size: 12, weight: .bold))
+                                .foregroundStyle(Theme.accentDark)
+                                .frame(width: 22, height: 22)
+                                .background(Circle().fill(Theme.base))
+                                .overlay(Circle().strokeBorder(Theme.accent.opacity(0.4)))
+                            Text(step)
+                                .font(.system(size: 14))
+                                .foregroundStyle(Theme.text.opacity(0.8))
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                }
+                if let url = brand.shopURL {
+                    Button { openURL(url) } label: {
+                        Label("Sprawdź dostępność na wkruk.pl", systemImage: "globe")
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 10)
+                            .background(Capsule().fill(Theme.accentGradient))
+                    }
+                    .buttonStyle(PressableStyle())
+                }
                 Button { openURL(salonFinderURL) } label: {
                     Label("Znajdź salon W.KRUK", systemImage: "mappin.and.ellipse")
                         .font(.system(size: 14, weight: .semibold))

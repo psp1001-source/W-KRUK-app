@@ -150,7 +150,8 @@ window.BRANDS = [
    "Constellation",
    "De Ville",
    "Aqua Terra"
-  ]
+  ],
+  "wkrukPage": "https://wkruk.pl/zegarki/omega"
  },
  {
   "id": "iwc",
@@ -299,7 +300,8 @@ window.BRANDS = [
    "Centrix",
    "DiaStar",
    "HyperChrome"
-  ]
+  ],
+  "wkrukPage": "https://wkruk.pl/zegarki/rado"
  },
  {
   "id": "frederique-constant",
@@ -333,9 +335,12 @@ window.BRANDS = [
   "collections": [
    "Aikon",
    "Pontos",
-   "Les Classiques",
+   "Eliros",
+   "Fiaba",
+   "1975",
    "Masterpiece"
-  ]
+  ],
+  "wkrukPage": "https://wkruk.pl/zegarki/maurice-lacroix"
  },
  {
   "id": "tissot",
@@ -355,25 +360,6 @@ window.BRANDS = [
    "Seastar",
    "Gentleman",
    "Le Locle"
-  ]
- },
- {
-  "id": "victorinox",
-  "name": "Victorinox",
-  "tier": "standard",
-  "categories": [
-   "watches",
-   "accessories"
-  ],
-  "country": "Szwajcaria",
-  "founded": 1884,
-  "tagline": "Companion for Life",
-  "description": "Twórca słynnego szwajcarskiego scyzoryka, oferujący wytrzymałe zegarki inspirowane outdoorem.",
-  "collections": [
-   "I.N.O.X.",
-   "FieldForce",
-   "Alliance",
-   "Journey 1884"
   ]
  },
  {
@@ -410,7 +396,8 @@ window.BRANDS = [
    "Prospex",
    "5 Sports",
    "Astron"
-  ]
+  ],
+  "wkrukPage": "https://wkruk.pl/zegarki/seiko"
  },
  {
   "id": "hugo-boss",
@@ -425,11 +412,14 @@ window.BRANDS = [
   "tagline": "Be Your Own BOSS",
   "description": "Niemiecki dom mody — zegarki i akcesoria o eleganckiej, biznesowej stylistyce.",
   "collections": [
-   "Grand Tour",
-   "Associate",
-   "Champion",
-   "Integrity"
-  ]
+   "Skytraveller",
+   "Troper",
+   "Distinct",
+   "Runner",
+   "Allure",
+   "Prime"
+  ],
+  "wkrukPage": "https://wkruk.pl/zegarki/boss"
  },
  {
   "id": "michael-kors",
@@ -444,11 +434,14 @@ window.BRANDS = [
   "tagline": "Jet-set glamour",
   "description": "Amerykańska marka modowa — błyszczące zegarki i biżuteria w duchu nowojorskiego glamour.",
   "collections": [
-   "Lexington",
    "Parker",
    "Runway",
-   "Darci"
-  ]
+   "Lennox",
+   "Maci",
+   "Whitney",
+   "Portia"
+  ],
+  "wkrukPage": "https://wkruk.pl/zegarki/michael-kors"
  },
  {
   "id": "guess",
@@ -463,10 +456,14 @@ window.BRANDS = [
   "tagline": "Kalifornijski styl",
   "description": "Modowe zegarki i biżuteria o wyrazistym, kobiecym i odważnym charakterze.",
   "collections": [
-   "Sparkling",
-   "Connoisseur",
-   "G Gloss"
-  ]
+   "Headline",
+   "Continental",
+   "Front-Runner",
+   "Crystal",
+   "Queen",
+   "Duchess"
+  ],
+  "wkrukPage": "https://wkruk.pl/zegarki/guess"
  },
  {
   "id": "tommy-hilfiger",
@@ -481,26 +478,13 @@ window.BRANDS = [
   "tagline": "Classic American Cool",
   "description": "Klasyczny amerykański styl preppy w zegarkach i biżuterii.",
   "collections": [
-   "Decker",
-   "Stewart",
-   "Lily"
-  ]
- },
- {
-  "id": "lacoste",
-  "name": "Lacoste",
-  "tier": "fashion",
-  "categories": [
-   "watches"
+   "Herald",
+   "Remy",
+   "Sam",
+   "Mia",
+   "Jade",
+   "Sarah"
   ],
-  "country": "Francja",
-  "founded": 1933,
-  "tagline": "Sportowa elegancja",
-  "description": "Francuska marka z krokodylem — sportowo-eleganckie zegarki na co dzień.",
-  "collections": [
-   "12.12",
-   "Boston",
-   "Tiebreaker"
-  ]
+  "wkrukPage": "https://wkruk.pl/zegarki/tommy-hilfiger"
  }
 ];

@@ -20,17 +20,18 @@ Folder `windows/` zawiera aplikację na komputer z gotowym instalatorem **`windo
 - Wyszukiwanie po nazwie marki, kolekcji (np. „Submariner”, „PRX”), kraju lub kategorii
 - Filtry: Wszystkie · Premium · Ulubione · Zegarki · Biżuteria · Akcesoria
 - Sortowanie: alfabetycznie, wg prestiżu, wg roku założenia
-- Karta marki: opis, pochodzenie, rok założenia, kolekcje, przycisk „Zobacz ofertę w W.KRUK” (otwiera wyszukiwarkę wkruk.pl), udostępnianie
+- Karta marki: salony z adresami, opis, pochodzenie, rok założenia, kolekcje, przycisk „Zobacz ofertę w W.KRUK” (otwiera kategorię marki na wkruk.pl, a gdy jej nie znamy — wyszukiwarkę), udostępnianie
 - Ulubione zapisywane na urządzeniu
-- Ciemny, luksusowy design (czerń + złoto, typografia szeryfowa), iPhone i iPad
+- Jasny design: biel z różowymi akcentami (jak w aktualnej komunikacji W.KRUK), typografia szeryfowa, iPhone i iPad
 
 ## Dane marek
 Lista marek: `WKrukBrands/Data/brands.json` (wersja natywna) oraz `docs/brands.js` (wersja na iPhone'a, te same dane). Można je edytować bez zmian w kodzie. Po zmianie w `docs/` podbij `VERSION` w `docs/sw.js`, żeby telefony pobrały nową wersję.
 Pole `tier`: `luxury` / `premium` (liczone jako Premium), `standard`, `fashion`.
 Pole `verified: false` oznacza markę, której obecności w ofercie W.KRUK nie udało się potwierdzić w publicznych źródłach – warto ją sprawdzić z aktualną ofertą.
+Opcjonalne pole `wkrukPage`: adres kategorii marki na wkruk.pl (np. `https://wkruk.pl/zegarki/boss`), używany przez przycisk oferty i do sprawdzania dostępności w salonach.
 
 ### Salony
-Lista salonów z adresami i markami: `docs/salons.js` (oraz `WKrukBrands/Data/salons.json` dla wersji natywnej). Każdy salon ma pole `brands` z identyfikatorami marek (`id` z listy marek). Karta marki pokazuje salony pogrupowane według miast z przyciskiem „Mapa”. Dane pochodzą z wyszukiwarek salonów na stronach marek (Longines, Tissot, Certina, Rado, Seiko, Grand Seiko, Frédérique Constant, TAG Heuer, Omega, Tudor, IWC, Hublot, Zenith, Rolex, Chopard, Patek Philippe), stron salonów W.KRUK i komunikatów prasowych (stan na grudzień 2026), więc dostępność warto potwierdzić w salonie. Salon może mieć opcjonalne pole `note` (np. „Strefa po kontroli bezpieczeństwa”). Marki bez przypisanych salonów pokazują link do wyszukiwarki salonów W.KRUK.
+Lista salonów z adresami i markami: `docs/salons.js` (oraz `WKrukBrands/Data/salons.json` dla wersji natywnej). Każdy salon ma pole `brands` z identyfikatorami marek (`id` z listy marek). Karta marki pokazuje salony pogrupowane według miast z przyciskiem „Mapa”. Dane pochodzą z wyszukiwarek salonów na stronach marek (Longines, Tissot, Certina, Rado, Seiko, Grand Seiko, Frédérique Constant, TAG Heuer, Omega, Tudor, IWC, Hublot, Zenith, Rolex, Chopard, Patek Philippe), stron salonów W.KRUK i komunikatów prasowych (stan na grudzień 2026), więc dostępność warto potwierdzić w salonie. Salon może mieć opcjonalne pole `note` (np. „Strefa po kontroli bezpieczeństwa”). Dla Maurice Lacroix i marek modowych (BOSS, Michael Kors, Guess, Tommy Hilfiger) W.KRUK nie publikuje stałej listy salonów, a lokalizatory marek nie wymieniają W.KRUK — dostępność widać tylko na żywo przy każdym modelu na wkruk.pl. Karta takiej marki pokazuje więc, jak ją sprawdzić, z przyciskiem do kategorii marki (`wkrukPage`) i do wyszukiwarki salonów W.KRUK.
 
 ## Struktura
 ```
