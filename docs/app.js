@@ -5,6 +5,9 @@
   const BRANDS = (window.BRANDS || []).slice();
   const SALONS = (window.SALONS || []).slice();
   const SALON_FINDER_URL = 'https://wkruk.pl/1840/salony';
+  // W.KRUK premium watch sales expert (listed on wkruk.pl premium brand pages)
+  const PREMIUM_PHONE = '+48 726 150 099';
+  const PREMIUM_EMAIL = 'zegarki.premium@wkruk.pl';
 
   const TIERS = {
     luxury:   { label: 'Luxury',  rank: 0, premium: true },
@@ -391,7 +394,8 @@
             <li>Otwórz wybrany zegarek na wkruk.pl.</li>
             <li>Sprawdź dostępność w&nbsp;salonie — wybierz miasto i&nbsp;salon.</li>
             <li>Zarezerwuj zegarek albo zamów go z&nbsp;odbiorem w&nbsp;salonie.</li>
-          </ol>
+          </ol>${TIERS[b.tier].premium ? `
+          <p class="salon-expert">Przy markach premium pomoże też ekspert W.KRUK: <a href="tel:${PREMIUM_PHONE.replace(/\s/g, '')}">${PREMIUM_PHONE}</a>, <a href="mailto:${PREMIUM_EMAIL}">${PREMIUM_EMAIL}</a></p>` : ''}
           <div class="salon-empty-actions">
             <a class="salon-live" href="${shopURL(b)}" target="_blank" rel="noopener">${icon('globe')}<span>Sprawdź dostępność na wkruk.pl</span>${icon('arrow')}</a>
             <a class="salon-finder" href="${SALON_FINDER_URL}" target="_blank" rel="noopener">${icon('pin')}<span>Znajdź salon W.KRUK</span>${icon('arrow')}</a>

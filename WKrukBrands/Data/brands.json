@@ -258,6 +258,45 @@
     "verified": false
   },
   {
+    "id": "bulgari",
+    "name": "Bulgari",
+    "tier": "luxury",
+    "categories": [
+      "watches"
+    ],
+    "country": "Włochy",
+    "founded": 1884,
+    "tagline": "Rzymski jubiler i manufaktura",
+    "description": "Rzymski dom jubilerski, który w zegarmistrzostwie bije rekordy smukłości — Octo Finissimo to jedne z najcieńszych zegarków na świecie, a Serpenti to ikona biżuteryjnego designu.",
+    "collections": [
+      "Octo Finissimo",
+      "Octo Roma",
+      "Serpenti Seduttori",
+      "Serpenti Tubogas"
+    ],
+    "wkrukPage": "https://wkruk.pl/zegarki/bvlgari",
+    "verified": true
+  },
+  {
+    "id": "franck-muller",
+    "name": "Franck Muller",
+    "tier": "luxury",
+    "categories": [
+      "watches"
+    ],
+    "country": "Szwajcaria",
+    "founded": 1991,
+    "tagline": "Master of Complications",
+    "description": "Genewska manufaktura znana z beczkowatej koperty Cintrée Curvex i wielkich, kolorowych cyfr — od skomplikowanych mechanizmów po sportową linię Vanguard.",
+    "collections": [
+      "Vanguard",
+      "Curvex CX",
+      "Long Island"
+    ],
+    "wkrukPage": "https://wkruk.pl/zegarki/franck-muller",
+    "verified": true
+  },
+  {
     "id": "longines",
     "name": "Longines",
     "tier": "premium",
@@ -361,6 +400,66 @@
     "verified": true
   },
   {
+    "id": "raymond-weil",
+    "name": "Raymond Weil",
+    "tier": "premium",
+    "categories": [
+      "watches"
+    ],
+    "country": "Szwajcaria",
+    "founded": 1976,
+    "tagline": "Niezależna rodzinna manufaktura z Genewy",
+    "description": "Rodzinna marka z Genewy inspirowana muzyką i sztuką — od sportowo-eleganckiego Freelancera po klasyczne Millésime i Toccata.",
+    "collections": [
+      "Freelancer",
+      "Millésime",
+      "Toccata"
+    ],
+    "wkrukPage": "https://wkruk.pl/zegarki/raymond-weil",
+    "verified": true
+  },
+  {
+    "id": "oris",
+    "name": "Oris",
+    "tier": "premium",
+    "categories": [
+      "watches"
+    ],
+    "country": "Szwajcaria",
+    "founded": 1904,
+    "tagline": "Go Your Own Way",
+    "description": "Niezależna manufaktura z Hölstein, tworząca wyłącznie zegarki mechaniczne z charakterystycznym czerwonym rotorem — od nurkowych Aquis i Divers Sixty-Five po lotnicze Big Crown ProPilot.",
+    "collections": [
+      "Aquis",
+      "Divers Sixty-Five",
+      "Big Crown",
+      "ProPilot"
+    ],
+    "wkrukPage": "https://wkruk.pl/zegarki/oris",
+    "verified": true
+  },
+  {
+    "id": "norqain",
+    "name": "Norqain",
+    "tier": "premium",
+    "categories": [
+      "watches"
+    ],
+    "country": "Szwajcaria",
+    "founded": 2018,
+    "tagline": "Your Life, Your Way",
+    "description": "Młoda, niezależna szwajcarska marka z mechanizmami manufaktury Kenissi i ultralekkim materiałem NORTEQ. W.KRUK jest jej dystrybutorem w Polsce.",
+    "collections": [
+      "Adventure",
+      "Freedom",
+      "Independence",
+      "Wild ONE",
+      "Neverest"
+    ],
+    "wkrukPage": "https://wkruk.pl/zegarki/norqain",
+    "verified": true
+  },
+  {
     "id": "tissot",
     "name": "Tissot",
     "tier": "standard",
@@ -418,6 +517,84 @@
       "Astron"
     ],
     "wkrukPage": "https://wkruk.pl/zegarki/seiko",
+    "verified": true
+  },
+  {
+    "id": "citizen",
+    "name": "Citizen",
+    "tier": "standard",
+    "categories": [
+      "watches"
+    ],
+    "country": "Japonia",
+    "founded": 1918,
+    "tagline": "Better Starts Now",
+    "description": "Japoński pionier zasilania światłem — technologia Eco-Drive ładuje zegarek każdym źródłem światła, bez wymiany baterii. W ofercie m.in. automatyczne Tsuyosa i sportowe Promaster.",
+    "collections": [
+      "Tsuyosa",
+      "Promaster",
+      "Eco-Drive",
+      "Super Titanium"
+    ],
+    "wkrukPage": "https://wkruk.pl/zegarki/citizen",
+    "verified": true
+  },
+  {
+    "id": "orient",
+    "name": "Orient",
+    "tier": "standard",
+    "categories": [
+      "watches"
+    ],
+    "country": "Japonia",
+    "founded": 1950,
+    "tagline": "Japońska mechanika w przystępnej cenie",
+    "description": "Japońska marka należąca do Seiko Epson, słynąca z zegarków mechanicznych w przystępnej cenie — od klasycznego Bambino po nurkowe Mako i Kamasu.",
+    "collections": [
+      "Bambino",
+      "Mako",
+      "Kamasu",
+      "Contemporary"
+    ],
+    "wkrukPage": "https://wkruk.pl/zegarki/orient",
+    "verified": true
+  },
+  {
+    "id": "g-shock",
+    "name": "G-Shock",
+    "tier": "standard",
+    "categories": [
+      "watches"
+    ],
+    "country": "Japonia",
+    "founded": 1983,
+    "tagline": "Casio · Absolute Toughness",
+    "description": "Kultowa linia Casio — zegarki odporne na wstrząsy, od klasycznej serii 5600 i GA-2100 po stalowe Full Metal i luksusowe MR-G. W W.KRUK także modele dostępne wyłącznie w tej sieci.",
+    "collections": [
+      "DW-5600",
+      "GA-2100",
+      "Full Metal",
+      "Master of G",
+      "MR-G"
+    ],
+    "wkrukPage": "https://wkruk.pl/zegarki/g-shock",
+    "verified": true
+  },
+  {
+    "id": "casio-edifice",
+    "name": "Casio Edifice",
+    "tier": "standard",
+    "categories": [
+      "watches"
+    ],
+    "country": "Japonia",
+    "founded": 2000,
+    "tagline": "Speed and Intelligence",
+    "description": "Sportowo-techniczna linia Casio inspirowana motorsportem — stalowe chronografy o dynamicznym designie w przystępnych cenach.",
+    "collections": [
+      "Standard Chronograph",
+      "3-Hand Analog"
+    ],
     "verified": true
   },
   {
@@ -510,6 +687,126 @@
       "Sarah"
     ],
     "wkrukPage": "https://wkruk.pl/zegarki/tommy-hilfiger",
+    "verified": true
+  },
+  {
+    "id": "swatch",
+    "name": "Swatch",
+    "tier": "fashion",
+    "categories": [
+      "watches"
+    ],
+    "country": "Szwajcaria",
+    "founded": 1983,
+    "tagline": "Kolorowy szwajcarski design",
+    "description": "Szwajcarska marka, która od 1983 roku zamienia zegarek w kolorowy dodatek — bioceramiczne Big Bold, metalowe Irony i automatyczne Sistem51.",
+    "collections": [
+      "Big Bold",
+      "Sistem51",
+      "Irony",
+      "Bioceramic"
+    ],
+    "verified": true
+  },
+  {
+    "id": "fossil",
+    "name": "Fossil",
+    "tier": "fashion",
+    "categories": [
+      "watches"
+    ],
+    "country": "USA",
+    "founded": 1984,
+    "tagline": "Amerykański styl vintage",
+    "description": "Marka z Teksasu łącząca styl retro z nowoczesnością — klasyczne Grant i Neutra, automatyczny Townsman i wyrazisty Machine.",
+    "collections": [
+      "Grant",
+      "Neutra",
+      "Townsman",
+      "Machine",
+      "Sport Tourer"
+    ],
+    "wkrukPage": "https://wkruk.pl/zegarki/fossil",
+    "verified": true
+  },
+  {
+    "id": "emporio-armani",
+    "name": "Emporio Armani",
+    "tier": "fashion",
+    "categories": [
+      "watches"
+    ],
+    "country": "Włochy",
+    "founded": 1981,
+    "tagline": "Mediolańska elegancja",
+    "description": "Linia domu mody Giorgio Armaniego — zegarki o mediolańskiej elegancji, od klasycznych modeli po sportowe chronografy.",
+    "collections": [
+      "Luigi",
+      "Paolo",
+      "Claudio",
+      "Renato",
+      "Diver"
+    ],
+    "wkrukPage": "https://wkruk.pl/emporio-armani",
+    "verified": true
+  },
+  {
+    "id": "armani-exchange",
+    "name": "Armani Exchange",
+    "tier": "fashion",
+    "categories": [
+      "watches"
+    ],
+    "country": "Włochy",
+    "founded": 1991,
+    "tagline": "Miejski styl A|X",
+    "description": "Najbardziej miejska linia Armaniego, wprowadzona w 1991 roku w Nowym Jorku — zegarki o odważnym, nowoczesnym designie.",
+    "collections": [
+      "Banks",
+      "Outerbanks",
+      "Dante",
+      "Leonardo"
+    ],
+    "wkrukPage": "https://wkruk.pl/zegarki/armani-exchange",
+    "verified": true
+  },
+  {
+    "id": "skagen",
+    "name": "Skagen",
+    "tier": "fashion",
+    "categories": [
+      "watches"
+    ],
+    "country": "Dania",
+    "founded": 1989,
+    "tagline": "Duński minimalizm",
+    "description": "Duński minimalizm inspirowany nadmorskim miasteczkiem Skagen — smukłe koperty, siateczkowe bransolety i czyste tarcze.",
+    "collections": [
+      "Grenen",
+      "Signatur",
+      "Kuppel",
+      "Riis"
+    ],
+    "verified": true
+  },
+  {
+    "id": "calvin-klein",
+    "name": "Calvin Klein",
+    "tier": "fashion",
+    "categories": [
+      "watches"
+    ],
+    "country": "USA",
+    "founded": 1968,
+    "tagline": "Nowojorski minimalizm",
+    "description": "Ikona amerykańskiego minimalizmu — zegarki o czystych liniach, od smukłego Minimal po klasyczny Established.",
+    "collections": [
+      "Established",
+      "Minimal",
+      "Bold",
+      "Light"
+    ],
+    "wkrukPage": "https://wkruk.pl/zegarki/calvin-klein",
     "verified": true
   }
 ]

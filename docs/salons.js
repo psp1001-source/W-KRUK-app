@@ -1,7 +1,8 @@
 // Salony W.KRUK i dostępne w nich marki.
 // Źródła: wyszukiwarki salonów na stronach marek (Longines, Tissot, Certina, Rado, Seiko, Grand Seiko,
-// Frédérique Constant, TAG Heuer, Omega, Tudor, IWC, Hublot, Zenith, Rolex, Chopard, Patek Philippe),
-// strony salonów W.KRUK i komunikaty prasowe W.KRUK. Stan: grudzień 2026.
+// Frédérique Constant, TAG Heuer, Omega, Tudor, IWC, Hublot, Zenith, Rolex, Chopard, Patek Philippe,
+// Bulgari, Oris, Swatch), listy autoryzowanych punktów sprzedaży dystrybutorów (Citizen — citizen.pl,
+// Orient — Poljot Euro), strony salonów W.KRUK i komunikaty prasowe W.KRUK. Stan: grudzień 2026.
 // Pole "brands" zawiera identyfikatory marek z brands.js.
 window.SALONS = [
  {
@@ -68,7 +69,8 @@ window.SALONS = [
   "city": "Warszawa",
   "brands": [
    "patek-philippe",
-   "chopard"
+   "chopard",
+   "bulgari"
   ]
  },
  {
@@ -150,7 +152,9 @@ window.SALONS = [
   "city": "Warszawa",
   "brands": [
    "seiko",
-   "tissot"
+   "tissot",
+   "citizen",
+   "orient"
   ]
  },
  {
@@ -162,7 +166,9 @@ window.SALONS = [
   "city": "Warszawa",
   "brands": [
    "seiko",
-   "tissot"
+   "tissot",
+   "citizen",
+   "orient"
   ]
  },
  {
@@ -186,7 +192,8 @@ window.SALONS = [
   "city": "Warszawa",
   "brands": [
    "tissot",
-   "certina"
+   "certina",
+   "orient"
   ]
  },
  {
@@ -198,7 +205,20 @@ window.SALONS = [
   "city": "Warszawa",
   "brands": [
    "tissot",
-   "certina"
+   "certina",
+   "citizen"
+  ]
+ },
+ {
+  "id": "waw-mlociny",
+  "name": "W.KRUK",
+  "place": "Galeria Młociny",
+  "address": "ul. Zgrupowania AK „Kampinos” 15",
+  "postal": "01-943",
+  "city": "Warszawa",
+  "brands": [
+   "citizen",
+   "orient"
   ]
  },
  {
@@ -222,6 +242,28 @@ window.SALONS = [
   "city": "Marki",
   "brands": [
    "certina"
+  ]
+ },
+ {
+  "id": "janki",
+  "name": "W.KRUK",
+  "place": "CH Janki",
+  "address": "ul. Mszczonowska 3",
+  "postal": "05-090",
+  "city": "Janki",
+  "brands": [
+   "orient"
+  ]
+ },
+ {
+  "id": "piaseczno-auchan",
+  "name": "W.KRUK",
+  "place": "Auchan Piaseczno",
+  "address": "ul. Puławska 46",
+  "postal": "05-500",
+  "city": "Piaseczno",
+  "brands": [
+   "swatch"
   ]
  },
  {
@@ -263,7 +305,8 @@ window.SALONS = [
   "brands": [
    "seiko",
    "rado",
-   "frederique-constant"
+   "frederique-constant",
+   "oris"
   ]
  },
  {
@@ -275,7 +318,8 @@ window.SALONS = [
   "city": "Kraków",
   "brands": [
    "seiko",
-   "tissot"
+   "tissot",
+   "orient"
   ]
  },
  {
@@ -298,7 +342,19 @@ window.SALONS = [
   "postal": "31-346",
   "city": "Kraków",
   "brands": [
-   "seiko"
+   "seiko",
+   "orient"
+  ]
+ },
+ {
+  "id": "nowy-targ-stopiak",
+  "name": "W.KRUK",
+  "place": "Galeria Stopiak",
+  "address": "ul. Ludźmierska 26a",
+  "postal": "34-400",
+  "city": "Nowy Targ",
+  "brands": [
+   "orient"
   ]
  },
  {
@@ -328,6 +384,39 @@ window.SALONS = [
    "longines",
    "tissot",
    "certina"
+  ]
+ },
+ {
+  "id": "czeladz-m1",
+  "name": "W.KRUK",
+  "place": "M1 Czeladź",
+  "address": "ul. Będzińska 80",
+  "postal": "41-250",
+  "city": "Czeladź",
+  "brands": [
+   "orient"
+  ]
+ },
+ {
+  "id": "cze-jurajska",
+  "name": "W.KRUK",
+  "place": "Galeria Jurajska",
+  "address": "al. Wojska Polskiego 207",
+  "postal": "42-202",
+  "city": "Częstochowa",
+  "brands": [
+   "swatch"
+  ]
+ },
+ {
+  "id": "bb-sfera",
+  "name": "W.KRUK",
+  "place": "Galeria Sfera",
+  "address": "ul. Mostowa 5",
+  "postal": "43-300",
+  "city": "Bielsko-Biała",
+  "brands": [
+   "citizen"
   ]
  },
  {
@@ -370,7 +459,8 @@ window.SALONS = [
   "brands": [
    "rolex",
    "rado",
-   "certina"
+   "certina",
+   "citizen"
   ]
  },
  {
@@ -395,7 +485,8 @@ window.SALONS = [
   "city": "Poznań",
   "brands": [
    "tissot",
-   "seiko"
+   "seiko",
+   "orient"
   ]
  },
  {
@@ -449,6 +540,17 @@ window.SALONS = [
   ]
  },
  {
+  "id": "wielun",
+  "name": "W.KRUK",
+  "place": "Krakowskie Przedmieście",
+  "address": "ul. Krakowskie Przedmieście 66",
+  "postal": "98-300",
+  "city": "Wieluń",
+  "brands": [
+   "orient"
+  ]
+ },
+ {
   "id": "wro-wroclavia",
   "name": "W.KRUK",
   "place": "Westfield Wroclavia",
@@ -470,7 +572,8 @@ window.SALONS = [
   "postal": "50-159",
   "city": "Wrocław",
   "brands": [
-   "seiko"
+   "seiko",
+   "citizen"
   ]
  },
  {
@@ -511,6 +614,17 @@ window.SALONS = [
   ]
  },
  {
+  "id": "gda-forum",
+  "name": "W.KRUK",
+  "place": "Forum Gdańsk",
+  "address": "ul. Targ Sienny 7",
+  "postal": "80-806",
+  "city": "Gdańsk",
+  "brands": [
+   "swatch"
+  ]
+ },
+ {
   "id": "gdy-riviera-2",
   "name": "W.KRUK Riviera II",
   "place": "Centrum Riviera",
@@ -539,6 +653,17 @@ window.SALONS = [
   ]
  },
  {
+  "id": "rumia-port",
+  "name": "W.KRUK",
+  "place": "Port Rumia",
+  "address": "ul. Grunwaldzka 108",
+  "postal": "84-230",
+  "city": "Rumia",
+  "brands": [
+   "swatch"
+  ]
+ },
+ {
   "id": "rze-galeria",
   "name": "W.KRUK",
   "place": "Galeria Rzeszów",
@@ -560,7 +685,8 @@ window.SALONS = [
   "city": "Szczecin",
   "brands": [
    "seiko",
-   "certina"
+   "certina",
+   "orient"
   ]
  },
  {
@@ -572,7 +698,8 @@ window.SALONS = [
   "city": "Szczecin",
   "brands": [
    "frederique-constant",
-   "certina"
+   "certina",
+   "citizen"
   ]
  },
  {
@@ -599,6 +726,17 @@ window.SALONS = [
   ]
  },
  {
+  "id": "ols-warminska",
+  "name": "W.KRUK",
+  "place": "Galeria Warmińska",
+  "address": "ul. Tuwima 26",
+  "postal": "10-748",
+  "city": "Olsztyn",
+  "brands": [
+   "orient"
+  ]
+ },
+ {
   "id": "bia-alfa",
   "name": "W.KRUK",
   "place": "CH Alfa",
@@ -608,6 +746,17 @@ window.SALONS = [
   "brands": [
    "tissot",
    "certina"
+  ]
+ },
+ {
+  "id": "ostroleka-bursztynowa",
+  "name": "W.KRUK",
+  "place": "Galeria Bursztynowa",
+  "address": "ul. gen. Augusta Emila Fieldorfa „Nila” 28",
+  "postal": "07-410",
+  "city": "Ostrołęka",
+  "brands": [
+   "orient"
   ]
  },
  {
@@ -633,6 +782,17 @@ window.SALONS = [
   ]
  },
  {
+  "id": "opo-solaris",
+  "name": "W.KRUK",
+  "place": "Solaris Center",
+  "address": "pl. Kopernika 16",
+  "postal": "45-040",
+  "city": "Opole",
+  "brands": [
+   "orient"
+  ]
+ },
+ {
   "id": "rad-sloneczna",
   "name": "W.KRUK",
   "place": "Galeria Słoneczna",
@@ -640,7 +800,8 @@ window.SALONS = [
   "postal": "26-609",
   "city": "Radom",
   "brands": [
-   "certina"
+   "certina",
+   "citizen"
   ]
  }
 ];

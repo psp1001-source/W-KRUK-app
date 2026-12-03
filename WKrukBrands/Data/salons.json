@@ -63,7 +63,8 @@
     "city": "Warszawa",
     "brands": [
       "patek-philippe",
-      "chopard"
+      "chopard",
+      "bulgari"
     ]
   },
   {
@@ -145,7 +146,9 @@
     "city": "Warszawa",
     "brands": [
       "seiko",
-      "tissot"
+      "tissot",
+      "citizen",
+      "orient"
     ]
   },
   {
@@ -157,7 +160,9 @@
     "city": "Warszawa",
     "brands": [
       "seiko",
-      "tissot"
+      "tissot",
+      "citizen",
+      "orient"
     ]
   },
   {
@@ -181,7 +186,8 @@
     "city": "Warszawa",
     "brands": [
       "tissot",
-      "certina"
+      "certina",
+      "orient"
     ]
   },
   {
@@ -193,7 +199,20 @@
     "city": "Warszawa",
     "brands": [
       "tissot",
-      "certina"
+      "certina",
+      "citizen"
+    ]
+  },
+  {
+    "id": "waw-mlociny",
+    "name": "W.KRUK",
+    "place": "Galeria Młociny",
+    "address": "ul. Zgrupowania AK „Kampinos” 15",
+    "postal": "01-943",
+    "city": "Warszawa",
+    "brands": [
+      "citizen",
+      "orient"
     ]
   },
   {
@@ -217,6 +236,28 @@
     "city": "Marki",
     "brands": [
       "certina"
+    ]
+  },
+  {
+    "id": "janki",
+    "name": "W.KRUK",
+    "place": "CH Janki",
+    "address": "ul. Mszczonowska 3",
+    "postal": "05-090",
+    "city": "Janki",
+    "brands": [
+      "orient"
+    ]
+  },
+  {
+    "id": "piaseczno-auchan",
+    "name": "W.KRUK",
+    "place": "Auchan Piaseczno",
+    "address": "ul. Puławska 46",
+    "postal": "05-500",
+    "city": "Piaseczno",
+    "brands": [
+      "swatch"
     ]
   },
   {
@@ -258,7 +299,8 @@
     "brands": [
       "seiko",
       "rado",
-      "frederique-constant"
+      "frederique-constant",
+      "oris"
     ]
   },
   {
@@ -270,7 +312,8 @@
     "city": "Kraków",
     "brands": [
       "seiko",
-      "tissot"
+      "tissot",
+      "orient"
     ]
   },
   {
@@ -293,7 +336,19 @@
     "postal": "31-346",
     "city": "Kraków",
     "brands": [
-      "seiko"
+      "seiko",
+      "orient"
+    ]
+  },
+  {
+    "id": "nowy-targ-stopiak",
+    "name": "W.KRUK",
+    "place": "Galeria Stopiak",
+    "address": "ul. Ludźmierska 26a",
+    "postal": "34-400",
+    "city": "Nowy Targ",
+    "brands": [
+      "orient"
     ]
   },
   {
@@ -323,6 +378,39 @@
       "longines",
       "tissot",
       "certina"
+    ]
+  },
+  {
+    "id": "czeladz-m1",
+    "name": "W.KRUK",
+    "place": "M1 Czeladź",
+    "address": "ul. Będzińska 80",
+    "postal": "41-250",
+    "city": "Czeladź",
+    "brands": [
+      "orient"
+    ]
+  },
+  {
+    "id": "cze-jurajska",
+    "name": "W.KRUK",
+    "place": "Galeria Jurajska",
+    "address": "al. Wojska Polskiego 207",
+    "postal": "42-202",
+    "city": "Częstochowa",
+    "brands": [
+      "swatch"
+    ]
+  },
+  {
+    "id": "bb-sfera",
+    "name": "W.KRUK",
+    "place": "Galeria Sfera",
+    "address": "ul. Mostowa 5",
+    "postal": "43-300",
+    "city": "Bielsko-Biała",
+    "brands": [
+      "citizen"
     ]
   },
   {
@@ -365,7 +453,8 @@
     "brands": [
       "rolex",
       "rado",
-      "certina"
+      "certina",
+      "citizen"
     ]
   },
   {
@@ -390,7 +479,8 @@
     "city": "Poznań",
     "brands": [
       "tissot",
-      "seiko"
+      "seiko",
+      "orient"
     ]
   },
   {
@@ -444,6 +534,17 @@
     ]
   },
   {
+    "id": "wielun",
+    "name": "W.KRUK",
+    "place": "Krakowskie Przedmieście",
+    "address": "ul. Krakowskie Przedmieście 66",
+    "postal": "98-300",
+    "city": "Wieluń",
+    "brands": [
+      "orient"
+    ]
+  },
+  {
     "id": "wro-wroclavia",
     "name": "W.KRUK",
     "place": "Westfield Wroclavia",
@@ -465,7 +566,8 @@
     "postal": "50-159",
     "city": "Wrocław",
     "brands": [
-      "seiko"
+      "seiko",
+      "citizen"
     ]
   },
   {
@@ -506,6 +608,17 @@
     ]
   },
   {
+    "id": "gda-forum",
+    "name": "W.KRUK",
+    "place": "Forum Gdańsk",
+    "address": "ul. Targ Sienny 7",
+    "postal": "80-806",
+    "city": "Gdańsk",
+    "brands": [
+      "swatch"
+    ]
+  },
+  {
     "id": "gdy-riviera-2",
     "name": "W.KRUK Riviera II",
     "place": "Centrum Riviera",
@@ -534,6 +647,17 @@
     ]
   },
   {
+    "id": "rumia-port",
+    "name": "W.KRUK",
+    "place": "Port Rumia",
+    "address": "ul. Grunwaldzka 108",
+    "postal": "84-230",
+    "city": "Rumia",
+    "brands": [
+      "swatch"
+    ]
+  },
+  {
     "id": "rze-galeria",
     "name": "W.KRUK",
     "place": "Galeria Rzeszów",
@@ -555,7 +679,8 @@
     "city": "Szczecin",
     "brands": [
       "seiko",
-      "certina"
+      "certina",
+      "orient"
     ]
   },
   {
@@ -567,7 +692,8 @@
     "city": "Szczecin",
     "brands": [
       "frederique-constant",
-      "certina"
+      "certina",
+      "citizen"
     ]
   },
   {
@@ -594,6 +720,17 @@
     ]
   },
   {
+    "id": "ols-warminska",
+    "name": "W.KRUK",
+    "place": "Galeria Warmińska",
+    "address": "ul. Tuwima 26",
+    "postal": "10-748",
+    "city": "Olsztyn",
+    "brands": [
+      "orient"
+    ]
+  },
+  {
     "id": "bia-alfa",
     "name": "W.KRUK",
     "place": "CH Alfa",
@@ -603,6 +740,17 @@
     "brands": [
       "tissot",
       "certina"
+    ]
+  },
+  {
+    "id": "ostroleka-bursztynowa",
+    "name": "W.KRUK",
+    "place": "Galeria Bursztynowa",
+    "address": "ul. gen. Augusta Emila Fieldorfa „Nila” 28",
+    "postal": "07-410",
+    "city": "Ostrołęka",
+    "brands": [
+      "orient"
     ]
   },
   {
@@ -628,6 +776,17 @@
     ]
   },
   {
+    "id": "opo-solaris",
+    "name": "W.KRUK",
+    "place": "Solaris Center",
+    "address": "pl. Kopernika 16",
+    "postal": "45-040",
+    "city": "Opole",
+    "brands": [
+      "orient"
+    ]
+  },
+  {
     "id": "rad-sloneczna",
     "name": "W.KRUK",
     "place": "Galeria Słoneczna",
@@ -635,7 +794,8 @@
     "postal": "26-609",
     "city": "Radom",
     "brands": [
-      "certina"
+      "certina",
+      "citizen"
     ]
   }
 ]

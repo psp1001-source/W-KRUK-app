@@ -108,6 +108,14 @@ struct BrandDetailView: View {
                         }
                     }
                 }
+                if brand.tier.isPremium {
+                    // W.KRUK premium watch sales expert (listed on wkruk.pl premium brand pages).
+                    Text("Przy markach premium pomoże też ekspert W.KRUK: [+48 726 150 099](tel:+48726150099), [zegarki.premium@wkruk.pl](mailto:zegarki.premium@wkruk.pl)")
+                        .font(.system(size: 13))
+                        .foregroundStyle(Theme.muted)
+                        .tint(Theme.accentDark)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 if let url = brand.shopURL {
                     Button { openURL(url) } label: {
                         Label("Sprawdź dostępność na wkruk.pl", systemImage: "globe")
