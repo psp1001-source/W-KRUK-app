@@ -10,7 +10,7 @@ Unicode true
 !define APP_NAME   "W.KRUK Marki"
 !define APP_EXE    "W.KRUK Marki.exe"
 !define APP_ID     "WKrukMarki"
-!define VERSION    "1.4.1"
+!define VERSION    "1.5.0"
 !define PUBLISHER  "W.KRUK Marki"
 !define SRC        "..\dist\win-unpacked"
 !define UNINST_EXE "Odinstaluj ${APP_NAME}.exe"
