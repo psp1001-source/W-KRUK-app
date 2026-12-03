@@ -3,6 +3,13 @@ import SwiftUI
 struct ContentView: View {
     @Environment(BrandStore.self) private var store
     @State private var selected: Brand?
+    @State private var place: PlaceRoute?
+    @State private var tab: Tab = .brands
+
+    enum Tab: String, CaseIterable, Identifiable {
+        case brands = "Marki", salons = "Salony"
+        var id: String { rawValue }
+    }
 
     private let columns = [GridItem(.adaptive(minimum: 160), spacing: 14)]
 
@@ -13,21 +20,31 @@ struct ContentView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
                     header
-                    FilterChips()
-                    resultsBar
-                    if store.results.isEmpty {
-                        emptyState
+                    Picker("Widok", selection: $tab.animation(.easeInOut(duration: 0.2))) {
+                        ForEach(Tab.allCases) { Text($0.rawValue).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                    .padding(.horizontal, 20)
+                    if tab == .salons {
+                        resultsBar
+                        SalonList { place = $0 }
                     } else {
-                        LazyVGrid(columns: columns, spacing: 14) {
-                            ForEach(store.results) { brand in
-                                Button { selected = brand } label: {
-                                    BrandCard(brand: brand)
+                        FilterChips()
+                        resultsBar
+                        if store.results.isEmpty {
+                            emptyState
+                        } else {
+                            LazyVGrid(columns: columns, spacing: 14) {
+                                ForEach(store.results) { brand in
+                                    Button { selected = brand } label: {
+                                        BrandCard(brand: brand)
+                                    }
+                                    .buttonStyle(PressableStyle())
+                                    .transition(.opacity.combined(with: .scale(scale: 0.96)))
                                 }
-                                .buttonStyle(PressableStyle())
-                                .transition(.opacity.combined(with: .scale(scale: 0.96)))
                             }
+                            .padding(.horizontal, 20)
                         }
-                        .padding(.horizontal, 20)
                     }
                     footer
                 }
@@ -38,7 +55,7 @@ struct ContentView: View {
             .background(Theme.background.ignoresSafeArea())
             .searchable(text: $store.query,
                         placement: .navigationBarDrawer(displayMode: .always),
-                        prompt: "Szukaj marki, kolekcji, kraju…")
+                        prompt: tab == .brands ? "Szukaj marki, kolekcji, kraju…" : "Szukaj miasta, galerii lub marki…")
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     Text("W.KRUK")
@@ -46,7 +63,9 @@ struct ContentView: View {
                         .tracking(4)
                         .foregroundStyle(Theme.accentGradient)
                 }
-                ToolbarItem(placement: .topBarTrailing) { sortMenu }
+                if tab == .brands {
+                    ToolbarItem(placement: .topBarTrailing) { sortMenu }
+                }
             }
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Theme.base, for: .navigationBar)
@@ -55,6 +74,11 @@ struct ContentView: View {
                     .presentationDragIndicator(.visible)
                     .presentationBackground(Theme.base)
             }
+        }
+        .sheet(item: $place) { route in
+            PlaceSheet(route: route)
+                .presentationDragIndicator(.visible)
+                .presentationBackground(Theme.base)
         }
     }
 
@@ -121,22 +145,24 @@ struct ContentView: View {
                 .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(Theme.muted)
             Spacer()
-            Text(store.sort.label)
-                .font(.system(size: 12))
-                .foregroundStyle(Theme.muted.opacity(0.7))
+            if tab == .brands {
+                Text(store.sort.label)
+                    .font(.system(size: 12))
+                    .foregroundStyle(Theme.muted.opacity(0.7))
+            }
         }
         .padding(.horizontal, 20)
     }
 
     private var resultsLabel: String {
+        if tab == .salons {
+            let groups = store.salonResults
+            let n = groups.reduce(0) { $0 + $1.salons.count }
+            let cities = groups.count > 1 ? " · \(groups.count) \(polishPlural(groups.count, "miasto", "miasta", "miast"))" : ""
+            return "\(n) \(polishPlural(n, "salon", "salony", "salonów"))" + cities
+        }
         let n = store.results.count
         return "\(n) \(polishPlural(n, "marka", "marki", "marek"))"
-    }
-
-    private func polishPlural(_ n: Int, _ one: String, _ few: String, _ many: String) -> String {
-        if n == 1 { return one }
-        if (2...4).contains(n % 10) && !(12...14).contains(n % 100) { return few }
-        return many
     }
 
     private var sortMenu: some View {

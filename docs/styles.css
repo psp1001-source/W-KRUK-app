@@ -588,3 +588,83 @@ body.has-install .app { padding-bottom: calc(var(--sab) + 120px); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* ---------- View switch (Marki / Salony) ---------- */
+.segment {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+  margin: 0 var(--pad) 10px; padding: 4px;
+  border-radius: 14px; background: var(--field);
+}
+.segment button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  height: 34px; border-radius: 10px;
+  font-size: 14px; font-weight: 600; color: var(--muted);
+  transition: background-color .25s ease, color .25s ease, box-shadow .25s ease;
+}
+.segment button svg { font-size: 15px; }
+.segment button[aria-selected="true"] {
+  background: #fff; color: var(--accent-dark);
+  box-shadow: 0 1px 2px rgba(31, 26, 29, 0.06), 0 6px 14px -8px rgba(178, 63, 105, 0.45);
+}
+.segment button[aria-selected="true"] svg { color: var(--accent); }
+
+/* ---------- Salons list ---------- */
+.salon-list { display: flex; flex-direction: column; gap: 22px; padding: 0 var(--pad); }
+.city-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 8px; }
+.city-head h3 {
+  display: flex; align-items: center; gap: 8px; margin: 0;
+  font-family: var(--serif); font-size: 21px; font-weight: 500; color: var(--text);
+}
+.city-head h3 span { font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--muted); }
+.city-brands {
+  flex: none; display: inline-flex; align-items: center; gap: 2px;
+  height: 30px; padding: 0 8px 0 12px; border-radius: 999px;
+  background: var(--blush); color: var(--accent-dark); font-size: 12px; font-weight: 600;
+  transition: transform .15s ease;
+}
+.city-brands:active { transform: scale(0.96); }
+.city-brands svg { font-size: 14px; }
+.city-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); column-gap: 12px; }
+.salon-pick { width: 100%; text-align: left; font: inherit; }
+.salon-brands { margin-top: 5px; font-size: 12.5px; line-height: 1.4; color: #5b5257; }
+.salon-go {
+  flex: none; display: inline-flex; align-items: center; gap: 1px;
+  font-size: 13px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums;
+}
+.salon-go svg { font-size: 15px; }
+
+/* ---------- Salon / city sheet ---------- */
+.sheet-back {
+  position: absolute; top: 14px; left: 16px; z-index: 3;
+  height: 32px; padding: 0 12px 0 6px; border-radius: 999px;
+  display: flex; align-items: center; gap: 2px;
+  background: rgba(255, 255, 255, 0.9); color: var(--accent-dark); font-size: 14px; font-weight: 600;
+  box-shadow: 0 0 0 1px var(--line), 0 4px 12px -4px rgba(31, 26, 29, 0.15);
+}
+.sheet-back svg { font-size: 16px; }
+.p-hero { position: relative; height: 130px; display: flex; align-items: center; justify-content: center; margin-top: 6px; }
+.p-icon {
+  position: relative; width: 86px; height: 86px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent-grad); color: #fff; font-size: 38px;
+  box-shadow: 0 16px 40px -14px rgba(178, 63, 105, 0.6);
+}
+.p-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.p-address { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); text-align: center; }
+.p-map { margin-top: 22px; text-decoration: none; }
+.brand-rows { display: flex; flex-direction: column; gap: 8px; }
+.brand-row {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 10px 12px; border-radius: 16px; background: #fff; text-align: left;
+  box-shadow: inset 0 0 0 1px var(--line), var(--shadow-card);
+  transition: transform .15s ease;
+}
+.brand-row:active { transform: scale(0.98); }
+.brand-row > svg { font-size: 16px; color: var(--faint); }
+.brand-row-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.brand-row-body b { font-size: 15px; font-weight: 600; color: var(--text); }
+.brand-row-body span { font-size: 12.5px; line-height: 1.35; color: var(--muted); }
+.monogram-sm { --size: 42px; }
+.monogram-sm.accent span { font-size: 14px; }
+.p-note { margin: 22px 0 0; font-size: 12px; line-height: 1.5; color: var(--faint); }
+.p-note a { color: var(--accent-dark); }

@@ -51,7 +51,10 @@
     filter: 'all',
     sort: SORTS.some(s => s.id === store.get(SORT_KEY)) ? store.get(SORT_KEY) : 'alpha',
     favorites: new Set(store.get(FAV_KEY, [])),
-    openBrand: null,
+    view: 'brands',      // 'brands' | 'salons'
+    sheetOpen: false,
+    stack: [],           // sheet navigation: { type: 'brand', b } | { type: 'salon', s } | { type: 'city', city }
+    openBrand: null,     // brand shown in the sheet right now, if any
   };
 
   // ---------- Helpers ----------
@@ -135,6 +138,37 @@
     founded: (a, b) => a.founded - b.founded,
   };
 
+  // ---------- Salons index ----------
+  const BRAND_BY_ID = new Map(BRANDS.map(b => [b.id, b]));
+  SALONS.forEach(s => {
+    s._brands = s.brands.map(id => BRAND_BY_ID.get(id)).filter(Boolean).sort(sorters.prestige);
+    s._fields = [s.name, s.place, s.city].map(norm);
+    s._address = [s.address, s.postal].map(norm);
+  });
+  const SALON_BY_ID = new Map(SALONS.map(s => [s.id, s]));
+  const CITIES = new Map();
+  SALONS.forEach(s => {
+    if (!CITIES.has(s.city)) CITIES.set(s.city, []);
+    CITIES.get(s.city).push(s);
+  });
+  const cityBrands = (city) => {
+    const ids = new Set(CITIES.get(city).flatMap(s => s.brands));
+    return BRANDS.filter(b => ids.has(b.id)).sort(sorters.prestige);
+  };
+  // Brands W.KRUK sells without a published salon list (shown as a hint in salon views).
+  const UNLISTED = BRANDS.filter(b => !b._salons.length).sort(sorters.prestige);
+
+  // Returns null if no match, otherwise { brands?: Set of matched brand ids }.
+  // Street addresses are searched only when nothing else matches
+  // (so "Kraków" doesn't also list salons on Krakowskie Przedmieście).
+  const matchSalon = (s, q, withAddress = false) => {
+    if (!q) return {};
+    if (s._fields.some(f => f.includes(q))) return {};
+    const hits = s._brands.filter(b => b._name.includes(q));
+    if (hits.length) return { brands: new Set(hits.map(b => b.id)) };
+    return withAddress && s._address.some(f => f.includes(q)) ? {} : null;
+  };
+
   // ---------- Building blocks ----------
   const monogramHTML = (b, extra = '') => {
     const cls = ['monogram', extra, TIERS[b.tier].premium ? 'accent' : '', b._mono.length > 2 ? 'long' : ''].filter(Boolean).join(' ');
@@ -170,8 +204,8 @@
       </div>`;
     const favBtn = card.querySelector('.fav-btn');
     favBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleFavorite(b); });
-    card.addEventListener('click', () => openSheet(b));
-    card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSheet(b); } });
+    card.addEventListener('click', () => openSheet({ type: 'brand', b }));
+    card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSheet({ type: 'brand', b }); } });
     cards.set(b.id, { card, favBtn, meta: card.querySelector('.card-meta') });
     syncFavButton(b);
   });
@@ -248,7 +282,12 @@
   const countEl = $('#results-count');
   const emptyEl = $('#empty');
 
-  function render({ animate = false } = {}) {
+  function render(opts = {}) {
+    if (state.view === 'salons') renderSalonList();
+    else renderBrands(opts);
+  }
+
+  function renderBrands({ animate = false } = {}) {
     const q = norm(state.query);
     const results = [];
     BRANDS.forEach(b => {
@@ -291,6 +330,90 @@
     renderChips();
     renderSort();
   }
+
+  // ---------- Salons view ----------
+  const salonListEl = $('#salon-list');
+
+  const salonRowHTML = (s, matched) => {
+    const names = s._brands.map(b => matched && matched.has(b.id) ? `<span class="hl">${esc(b.name)}</span>` : esc(b.name)).join(' · ');
+    const n = s._brands.length;
+    return `
+      <button class="salon salon-pick" type="button" data-salon="${esc(s.id)}" aria-label="${esc(`${s.name}, ${s.place}, ${s.address}, ${s.postal} ${s.city}. ${n} ${plural(n, 'marka', 'marki', 'marek')}`)}">
+        <span class="salon-pin">${icon('pin')}</span>
+        <span class="salon-body">
+          <b>${esc(s.name)}</b>
+          <span class="salon-place">${esc(s.place)}</span>
+          <span class="salon-address">${esc(s.address)}, <span class="nowrap">${esc(s.postal)} ${esc(s.city)}</span></span>${s.note ? `<span class="salon-extra">${esc(s.note)}</span>` : ''}
+          <span class="salon-brands">${names}</span>
+        </span>
+        <span class="salon-go">${n}${icon('chevron')}</span>
+      </button>`;
+  };
+
+  function renderSalonList() {
+    const q = norm(state.query);
+    let found = SALONS.map(s => ({ s, m: matchSalon(s, q) })).filter(r => r.m);
+    if (!found.length) found = SALONS.map(s => ({ s, m: matchSalon(s, q, true) })).filter(r => r.m);
+    const total = found.length;
+    const byCity = new Map();
+    found.forEach(r => {
+      if (!byCity.has(r.s.city)) byCity.set(r.s.city, []);
+      byCity.get(r.s.city).push(r);
+    });
+    const cities = [...byCity.keys()].sort((a, z) => (CITIES.get(z).length - CITIES.get(a).length) || collator.compare(a, z));
+    salonListEl.innerHTML = cities.map(city => {
+      const all = CITIES.get(city);
+      const nb = cityBrands(city).length;
+      return `
+      <section class="city-group">
+        <div class="city-head">
+          <h3>${esc(city)}<span>${all.length}</span></h3>
+          ${all.length > 1 ? `<button class="city-brands" type="button" data-city="${esc(city)}">${nb} ${plural(nb, 'marka', 'marki', 'marek')} w mieście${icon('chevron')}</button>` : ''}
+        </div>
+        <div class="city-rows">${byCity.get(city).map(({ s, m }) => salonRowHTML(s, m.brands)).join('')}</div>
+      </section>`;
+    }).join('');
+
+    countEl.textContent = `${total} ${plural(total, 'salon', 'salony', 'salonów')}` +
+      (cities.length > 1 ? ` · ${cities.length} ${plural(cities.length, 'miasto', 'miasta', 'miast')}` : '');
+    emptyEl.hidden = total > 0;
+    if (!total) {
+      emptyEl.querySelector('.empty-icon').innerHTML = icon('search');
+      $('#empty-title').textContent = 'Nie znaleziono salonów';
+      $('#empty-text').textContent = `Brak wyników dla „${state.query.trim()}”. Wpisz miasto, galerię albo markę.`;
+    }
+  }
+
+  salonListEl.addEventListener('click', (e) => {
+    const city = e.target.closest('[data-city]');
+    if (city) return openSheet({ type: 'city', city: city.dataset.city });
+    const salon = e.target.closest('[data-salon]');
+    if (salon) openSheet({ type: 'salon', s: SALON_BY_ID.get(salon.dataset.salon) });
+  });
+
+  // ---------- View switch (Marki / Salony) ----------
+  const segmentBtns = [...document.querySelectorAll('#segment [data-view]')];
+  const PLACEHOLDERS = { brands: 'Szukaj marki, kolekcji, miasta…', salons: 'Szukaj miasta, galerii lub marki…' };
+  function setView(view) {
+    if (state.view === view) return;
+    state.view = view;
+    haptic();
+    segmentBtns.forEach(b => b.setAttribute('aria-selected', String(b.dataset.view === view)));
+    $('#search').placeholder = PLACEHOLDERS[view];
+    $('#search').setAttribute('aria-label', view === 'brands' ? 'Szukaj marki' : 'Szukaj salonu');
+    $('#chips').hidden = view !== 'brands';
+    $('#sort').hidden = view !== 'brands';
+    grid.hidden = view !== 'brands';
+    salonListEl.hidden = view !== 'salons';
+    render({ animate: true });
+    // If the list was scrolled, start the new one from the top (toolbar stays pinned).
+    const tb = $('#toolbar');
+    if (tb.classList.contains('stuck')) {
+      const resultsTop = $('.results').getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: resultsTop - tb.offsetHeight - safeTop() });
+    }
+  }
+  segmentBtns.forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
 
   // ---------- Search ----------
   const searchInput = $('#search');
@@ -428,6 +551,98 @@
       <p class="salon-note">Dostępność modeli może się różnić — przed wizytą warto zadzwonić do salonu.</p>`;
   }
 
+  // Salon or city sheet: which brands are available there.
+  const sheetPlace = $('#sheet-place');
+  const sheetBrand = $('#sheet-brand');
+  const backBtn = $('#sheet-back');
+
+  const brandRowHTML = (b, sub) => `
+    <button class="brand-row" type="button" data-brand="${esc(b.id)}">
+      ${monogramHTML(b, 'monogram-sm')}
+      <span class="brand-row-body"><b>${esc(b.name)}</b><span>${sub ? esc(sub) : `${TIERS[b.tier].label} · ${esc(b.country)}`}</span></span>
+      ${icon('chevron')}
+    </button>`;
+
+  const unlistedNote = () => {
+    const names = UNLISTED.slice(0, 3).map(b => b.name).join(', ');
+    return `<p class="p-note">Lista obejmuje marki, dla których W.KRUK lub producent publikuje salony. Inne marki z&nbsp;oferty (np. ${esc(names)}) też mogą tu być — dostępność konkretnego modelu sprawdzisz na <a href="${SALON_FINDER_URL}" target="_blank" rel="noopener">wkruk.pl</a>.</p>`;
+  };
+
+  function fillPlace(entry) {
+    if (entry.type === 'salon') {
+      const s = entry.s;
+      const n = s._brands.length;
+      sheetPlace.innerHTML = `
+        <div class="p-hero"><div class="d-glow"></div><div class="p-icon">${icon('pin')}</div></div>
+        <div class="d-head">
+          <span class="p-eyebrow">Salon W.KRUK · ${esc(s.city)}</span>
+          <h2 class="d-name" id="p-name">${esc(s.place)}</h2>
+          <p class="d-tagline">${esc(s.name)}</p>
+          <p class="p-address">${esc(s.address)}, <span class="nowrap">${esc(s.postal)} ${esc(s.city)}</span></p>${s.note ? `
+          <p class="p-address salon-extra">${esc(s.note)}</p>` : ''}
+        </div>
+        <a class="btn-outline p-map" href="${mapsURL(s)}" target="_blank" rel="noopener">${icon('pin')}<span>Pokaż na mapie</span></a>
+        <div class="section">
+          <h3 class="section-title"><span>Marki w salonie</span><span class="section-count">${n}</span></h3>
+          <div class="brand-rows">${s._brands.map(b => brandRowHTML(b)).join('')}</div>
+        </div>
+        ${unlistedNote()}`;
+    } else {
+      const city = entry.city;
+      const salons = CITIES.get(city);
+      const brands = cityBrands(city);
+      sheetPlace.innerHTML = `
+        <div class="p-hero"><div class="d-glow"></div><div class="p-icon">${icon('store')}</div></div>
+        <div class="d-head">
+          <span class="p-eyebrow">Miasto</span>
+          <h2 class="d-name" id="p-name">${esc(city)}</h2>
+          <p class="d-tagline">${salons.length} ${plural(salons.length, 'salon', 'salony', 'salonów')} W.KRUK</p>
+        </div>
+        <div class="section">
+          <h3 class="section-title"><span>Marki w mieście</span><span class="section-count">${brands.length}</span></h3>
+          <div class="brand-rows">${brands.map(b => brandRowHTML(b, salons.filter(s => s.brands.includes(b.id)).map(s => s.place).join(' · '))).join('')}</div>
+        </div>
+        <div class="section">
+          <h3 class="section-title"><span>Salony</span><span class="section-count">${salons.length}</span></h3>
+          <div class="city-rows">${salons.map(s => salonRowHTML(s)).join('')}</div>
+        </div>
+        ${unlistedNote()}`;
+    }
+  }
+
+  sheetPlace.addEventListener('click', (e) => {
+    const brand = e.target.closest('[data-brand]');
+    if (brand) return pushSheet({ type: 'brand', b: BRAND_BY_ID.get(brand.dataset.brand) });
+    const salon = e.target.closest('[data-salon]');
+    if (salon) pushSheet({ type: 'salon', s: SALON_BY_ID.get(salon.dataset.salon) });
+  });
+
+  function showEntry(entry, scrollTop = 0) {
+    const isBrand = entry.type === 'brand';
+    state.openBrand = isBrand ? entry.b : null;
+    sheetBrand.hidden = !isBrand;
+    sheetPlace.hidden = isBrand;
+    if (isBrand) fillSheet(entry.b); else fillPlace(entry);
+    sheet.setAttribute('aria-labelledby', isBrand ? 'd-name' : 'p-name');
+    backBtn.hidden = state.stack.length < 2;
+    sheetScroll.scrollTop = scrollTop;
+  }
+
+  function pushSheet(entry) {
+    state.stack[state.stack.length - 1].scroll = sheetScroll.scrollTop;
+    state.stack.push(entry);
+    showEntry(entry);
+    haptic();
+  }
+
+  backBtn.addEventListener('click', () => {
+    if (state.stack.length < 2) return;
+    state.stack.pop();
+    const top = state.stack[state.stack.length - 1];
+    showEntry(top, top.scroll || 0);
+    haptic();
+  });
+
   function syncSheetFav() {
     const b = state.openBrand;
     if (!b) return;
@@ -438,11 +653,11 @@
   }
 
   let lastFocus = null;
-  function openSheet(b) {
-    state.openBrand = b;
+  function openSheet(entry) {
+    state.sheetOpen = true;
+    state.stack = [entry];
     toastEl.classList.remove('show');
-    fillSheet(b);
-    sheetScroll.scrollTop = 0;
+    showEntry(entry);
     lastFocus = document.activeElement;
     searchInput.blur();
     sheet.style.transform = '';
@@ -455,8 +670,10 @@
   }
 
   function closeSheet() {
-    if (!state.openBrand) return;
+    if (!state.sheetOpen) return;
+    state.sheetOpen = false;
     state.openBrand = null;
+    state.stack = [];
     sheet.style.transform = '';
     sheet.classList.remove('open', 'dragging');
     backdrop.classList.remove('open');
@@ -472,7 +689,7 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { closeSheet(); closeSort(); }
     // Ctrl+F / Cmd+F jumps to the search field (desktop app).
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f' && !state.openBrand) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f' && !state.sheetOpen) {
       e.preventDefault();
       searchInput.focus();
       searchInput.select();
@@ -497,7 +714,7 @@
     const height = () => sheet.getBoundingClientRect().height;
 
     sheet.addEventListener('touchstart', (e) => {
-      if (!state.openBrand || e.touches.length !== 1) return;
+      if (!state.sheetOpen || e.touches.length !== 1) return;
       const onGrab = e.target.closest('#sheet-grab');
       eligible = onGrab || sheetScroll.scrollTop <= 0;
       startY = lastY = e.touches[0].clientY;

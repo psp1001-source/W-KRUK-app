@@ -5,6 +5,8 @@ struct BrandDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     let brand: Brand
+    /// Hidden when the view is pushed inside the salon sheet, which has its own close button.
+    var showsCloseButton = true
 
     var body: some View {
         ScrollView {
@@ -29,15 +31,17 @@ struct BrandDetailView: View {
         }
         .background(Theme.background.ignoresSafeArea())
         .overlay(alignment: .topTrailing) {
-            Button { dismiss() } label: {
-                Image(systemName: "xmark")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Theme.muted)
-                    .frame(width: 32, height: 32)
-                    .background(Circle().fill(Theme.base).shadow(color: .black.opacity(0.08), radius: 6, y: 2))
+            if showsCloseButton {
+                Button { dismiss() } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(Theme.muted)
+                        .frame(width: 32, height: 32)
+                        .background(Circle().fill(Theme.base).shadow(color: .black.opacity(0.08), radius: 6, y: 2))
+                }
+                .padding(16)
+                .accessibilityLabel("Zamknij")
             }
-            .padding(16)
-            .accessibilityLabel("Zamknij")
         }
     }
 

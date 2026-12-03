@@ -21,6 +21,7 @@ Folder `windows/` zawiera aplikację na komputer z gotowym instalatorem **`windo
 - Filtry: Wszystkie · Premium · Ulubione · Zegarki · Biżuteria (filtr Akcesoria pojawi się, gdy któraś marka będzie miała tę kategorię)
 - Sortowanie: alfabetycznie, wg prestiżu, wg roku założenia
 - Karta marki: salony z adresami, opis, pochodzenie, rok założenia, przycisk „Zobacz ofertę w W.KRUK” (otwiera stronę marki na wkruk.pl), udostępnianie
+- Widok „Salony”: lista salonów W.KRUK według miast z markami dostępnymi w każdym z nich; po wybraniu salonu albo miasta (przycisk „… marek w mieście”) widać wszystkie jego marki i można przejść do karty marki. Wyszukiwanie po mieście, galerii, nazwie salonu lub marce
 - Ulubione zapisywane na urządzeniu
 - Jasny design: biel z różowymi akcentami (jak w aktualnej komunikacji W.KRUK), typografia szeryfowa, iPhone i iPad
 

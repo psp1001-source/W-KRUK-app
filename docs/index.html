@@ -38,6 +38,9 @@
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 6.5 12 3l4 3.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></g></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></g></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12v8h13v-8M10 20v-5h4v5"/></g></symbol>
     <symbol id="i-plus-square" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></g></symbol>
   </svg>
 
@@ -55,6 +58,10 @@
     </header>
 
     <div class="toolbar" id="toolbar">
+      <div class="segment" id="segment" role="tablist" aria-label="Widok">
+        <button type="button" role="tab" data-view="brands" aria-selected="true"><svg><use href="#i-grid"/></svg>Marki</button>
+        <button type="button" role="tab" data-view="salons" aria-selected="false"><svg><use href="#i-store"/></svg>Salony</button>
+      </div>
       <label class="search">
         <svg class="search-icon"><use href="#i-search"/></svg>
         <input id="search" type="search" placeholder="Szukaj marki, kolekcji, miasta…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Szukaj marki">
@@ -66,7 +73,7 @@
     <div class="results">
     <div class="results-bar">
       <span id="results-count">0 marek</span>
-      <div class="sort">
+      <div class="sort" id="sort">
         <button class="sort-btn" id="sort-btn" type="button" aria-haspopup="menu" aria-expanded="false">
           <svg><use href="#i-sort"/></svg><span id="sort-label">Alfabetycznie</span>
         </button>
@@ -75,6 +82,7 @@
     </div>
 
     <main class="grid" id="grid" aria-live="polite"></main>
+    <div class="salon-list" id="salon-list" aria-live="polite" hidden></div>
 
     <div class="empty" id="empty" hidden>
       <div class="empty-icon"><svg><use href="#i-search"/></svg></div>
@@ -104,8 +112,11 @@
   <div class="sheet-backdrop" id="backdrop"></div>
   <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="d-name" aria-hidden="true">
     <div class="sheet-grab" id="sheet-grab"><span></span></div>
+    <button class="sheet-back" id="sheet-back" type="button" hidden><svg><use href="#i-back"/></svg><span>Wróć</span></button>
     <button class="sheet-close" id="sheet-close" type="button" aria-label="Zamknij"><svg><use href="#i-x"/></svg></button>
     <div class="sheet-scroll" id="sheet-scroll">
+      <div id="sheet-place" hidden></div>
+      <div id="sheet-brand">
       <div class="d-hero">
         <div class="d-glow"></div>
         <div class="monogram monogram-xl" id="d-mono"></div>
@@ -134,6 +145,7 @@
           <button class="btn-outline" id="d-fav" type="button"><svg><use href="#i-heart"/></svg><span>Ulubione</span></button>
           <button class="btn-outline" id="d-share" type="button"><svg><use href="#i-share"/></svg><span>Udostępnij</span></button>
         </div>
+      </div>
       </div>
     </div>
   </section>

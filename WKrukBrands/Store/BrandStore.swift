@@ -131,6 +131,53 @@ final class BrandStore {
                 : $0.salons.count > $1.salons.count }
     }
 
+    // MARK: Salons view
+
+    /// Curated order from brands.json within each tier (most prestigious first).
+    private func byPrestige(_ a: Brand, _ b: Brand) -> Bool {
+        if a.tier.rank != b.tier.rank { return a.tier.rank < b.tier.rank }
+        return (brands.firstIndex(of: a) ?? 0) < (brands.firstIndex(of: b) ?? 0)
+    }
+
+    func brands(in salon: Salon) -> [Brand] {
+        brands.filter { salon.brands.contains($0.id) }.sorted(by: byPrestige)
+    }
+
+    func salons(inCity city: String) -> [Salon] {
+        salons.filter { $0.city == city }
+    }
+
+    func brands(inCity city: String) -> [Brand] {
+        let ids = Set(salons(inCity: city).flatMap(\.brands))
+        return brands.filter { ids.contains($0.id) }.sorted(by: byPrestige)
+    }
+
+    /// Brands W.KRUK sells without a published salon list.
+    var unlistedBrands: [Brand] {
+        brands.filter { brand in !salons.contains { $0.brands.contains(brand.id) } }.sorted(by: byPrestige)
+    }
+
+    /// Salons matching the search (city, shopping centre, salon name or brand), grouped by city;
+    /// biggest cities first. Street addresses are searched only when nothing else matches,
+    /// so "Kraków" doesn't also list salons on Krakowskie Przedmieście.
+    var salonResults: [(city: String, salons: [Salon])] {
+        let q = query.trimmingCharacters(in: .whitespaces)
+        func matches(_ salon: Salon, address: Bool) -> Bool {
+            guard !q.isEmpty else { return true }
+            if [salon.name, salon.place, salon.city].contains(where: { $0.localizedStandardContains(q) }) { return true }
+            if brands(in: salon).contains(where: { $0.name.localizedStandardContains(q) }) { return true }
+            return address && [salon.address, salon.postal].contains { $0.localizedStandardContains(q) }
+        }
+        var found = salons.filter { matches($0, address: false) }
+        if found.isEmpty { found = salons.filter { matches($0, address: true) } }
+        return Dictionary(grouping: found, by: \.city)
+            .map { (city: $0.key, salons: $0.value) }
+            .sorted { a, b in
+                let na = salons(inCity: a.city).count, nb = salons(inCity: b.city).count
+                return na == nb ? a.city.localizedCompare(b.city) == .orderedAscending : na > nb
+            }
+    }
+
     /// Lets users type a city or shopping centre ("Katowice", "Bonarka") to find brands sold there.
     private func salonsMatch(_ brand: Brand, _ query: String) -> Bool {
         let q = query.trimmingCharacters(in: .whitespaces)
