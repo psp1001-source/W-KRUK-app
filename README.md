@@ -11,7 +11,7 @@ Aplikacja w folderze `docs/` to aplikacja webowa (PWA). Po dodaniu do ekranu poc
 3. Stuknij **Udostępnij** (kwadrat ze strzałką), potem **„Do ekranu początkowego”**, potem **Dodaj**.
 
 ## Windows
-Folder `windows/` zawiera aplikację na komputer z instalatorem **`W.KRUK-Marki-Setup.exe`** (do pobrania z zakładki **Releases**). Wystarczy kliknąć go dwukrotnie: aplikacja zainstaluje się, utworzy skrót na pulpicie i w menu Start, a potem sama się uruchomi. Szczegóły: [windows/README.md](windows/README.md).
+Folder `windows/` zawiera aplikację na komputer z gotowym instalatorem **`windows/W.KRUK-Marki-Setup.exe`** (na GitHubie: kliknij plik, a potem **Download**). Wystarczy kliknąć go dwukrotnie: aplikacja zainstaluje się, utworzy skrót na pulpicie i w menu Start, a potem sama się uruchomi. Szczegóły: [windows/README.md](windows/README.md).
 
 ## Wersja natywna iOS (opcjonalnie)
 `WKrukBrands.xcodeproj` to ta sama aplikacja w SwiftUI. Do zbudowania potrzebny jest Mac z Xcode 16+ (iOS 17+).

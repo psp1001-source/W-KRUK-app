@@ -3,7 +3,7 @@
 Aplikacja na komputer z Windows 10/11 (64-bit). To ta sama wyszukiwarka co na iPhonie, otwierana we własnym oknie.
 
 ## Instalacja
-1. Pobierz **`W.KRUK-Marki-Setup.exe`** z zakładki **Releases** w repozytorium na GitHubie.
+1. Pobierz plik **`W.KRUK-Marki-Setup.exe`** z tego folderu: na GitHubie kliknij plik, a potem przycisk **Download** („Pobierz plik”, ikona strzałki w dół).
 2. Kliknij plik dwukrotnie. Instalacja trwa kilka sekund i nie wymaga uprawnień administratora. Aplikacja uruchomi się sama.
 3. Na pulpicie i w menu Start pojawi się skrót **W.KRUK Marki**.
 
@@ -20,7 +20,7 @@ Wymagania: Node.js 20+ i NSIS (`makensis`). Na Linuksie: `apt install nsis`, na 
 ```bash
 cd windows
 npm install
-npm run dist        # -> dist/W.KRUK-Marki-Setup.exe
+npm run dist        # -> W.KRUK-Marki-Setup.exe
 ```
 
 Aplikacja wczytuje pliki z folderu `../docs` (wspólne z wersją na iPhone'a), więc zmiany w wyszukiwarce wystarczy zrobić w jednym miejscu, a potem przebudować instalator.

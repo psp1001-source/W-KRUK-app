@@ -22,7 +22,7 @@ OutFile "..\dist\W.KRUK-Marki-Setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\${APP_NAME}"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
-SetCompressorDictSize 64
+SetCompressorDictSize 128
 BrandingText "${APP_NAME} ${VERSION}"
 ShowInstDetails nevershow
 ShowUninstDetails nevershow
