@@ -20,7 +20,7 @@ Folder `windows/` zawiera aplikację na komputer z gotowym instalatorem **`windo
 - Wyszukiwanie po nazwie marki, kolekcji (np. „Submariner”, „PRX”), kraju lub kategorii
 - Filtry: Wszystkie · Premium · Ulubione · Zegarki · Biżuteria (filtr Akcesoria pojawi się, gdy któraś marka będzie miała tę kategorię)
 - Sortowanie: alfabetycznie, wg prestiżu, wg roku założenia
-- Karta marki: salony z adresami, opis, pochodzenie, rok założenia, kolekcje, przycisk „Zobacz ofertę w W.KRUK” (otwiera stronę marki na wkruk.pl), udostępnianie
+- Karta marki: salony z adresami, opis, pochodzenie, rok założenia, przycisk „Zobacz ofertę w W.KRUK” (otwiera stronę marki na wkruk.pl), udostępnianie
 - Ulubione zapisywane na urządzeniu
 - Jasny design: biel z różowymi akcentami (jak w aktualnej komunikacji W.KRUK), typografia szeryfowa, iPhone i iPad
 

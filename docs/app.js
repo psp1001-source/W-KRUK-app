@@ -373,7 +373,6 @@
     $('#d-cats').textContent = b.categories.map(c => CATEGORIES[c].label).join(', ');
     $('#d-cat-ic').innerHTML = `<use href="#i-${CATEGORIES[b.categories[0]].icon}"/>`;
     $('#d-desc').textContent = b.description;
-    $('#d-collections').innerHTML = b.collections.map(c => `<span class="tag">${esc(c)}</span>`).join('');
     renderSalons(b);
     $('#d-shop').href = shopURL(b);
     syncSheetFav();
