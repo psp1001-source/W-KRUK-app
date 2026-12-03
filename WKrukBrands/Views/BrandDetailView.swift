@@ -15,7 +15,7 @@ struct BrandDetailView: View {
                     Text(brand.description)
                         .font(.system(size: 16))
                         .lineSpacing(5)
-                        .foregroundStyle(Theme.cream.opacity(0.88))
+                        .foregroundStyle(Theme.text.opacity(0.88))
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 section(title: "Kolekcje") {
@@ -23,11 +23,11 @@ struct BrandDetailView: View {
                         ForEach(brand.collections, id: \.self) { name in
                             Text(name)
                                 .font(.system(size: 14, weight: .medium))
-                                .foregroundStyle(Theme.cream)
+                                .foregroundStyle(Theme.text)
                                 .padding(.horizontal, 14)
                                 .padding(.vertical, 8)
-                                .background(Capsule().fill(Theme.surfaceHigh))
-                                .overlay(Capsule().strokeBorder(Theme.gold.opacity(0.2)))
+                                .background(Capsule().fill(Theme.base))
+                                .overlay(Capsule().strokeBorder(Theme.accent.opacity(0.3)))
                         }
                     }
                 }
@@ -44,7 +44,7 @@ struct BrandDetailView: View {
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(Theme.muted)
                     .frame(width: 32, height: 32)
-                    .background(Circle().fill(Theme.surfaceHigh))
+                    .background(Circle().fill(Theme.base).shadow(color: .black.opacity(0.08), radius: 6, y: 2))
             }
             .padding(16)
             .accessibilityLabel("Zamknij")
@@ -55,7 +55,7 @@ struct BrandDetailView: View {
         VStack(spacing: 14) {
             ZStack {
                 Circle()
-                    .fill(RadialGradient(colors: [Theme.gold.opacity(0.25), .clear],
+                    .fill(RadialGradient(colors: [Theme.accent.opacity(0.25), .clear],
                                          center: .center, startRadius: 10, endRadius: 110))
                     .frame(width: 220, height: 220)
                 Monogram(brand: brand, size: 108)
@@ -65,11 +65,11 @@ struct BrandDetailView: View {
             TierBadge(tier: brand.tier)
             Text(brand.name)
                 .font(Theme.display(34, weight: .medium))
-                .foregroundStyle(Theme.cream)
+                .foregroundStyle(Theme.text)
                 .multilineTextAlignment(.center)
             Text(brand.tagline)
                 .font(Theme.display(16).italic())
-                .foregroundStyle(Theme.gold)
+                .foregroundStyle(Theme.accent)
                 .multilineTextAlignment(.center)
         }
     }
@@ -77,25 +77,25 @@ struct BrandDetailView: View {
     private var facts: some View {
         HStack(spacing: 0) {
             fact(icon: "globe.europe.africa", value: brand.country, label: "Pochodzenie")
-            Rectangle().fill(Theme.gold.opacity(0.2)).frame(width: 0.5, height: 40)
+            Rectangle().fill(Theme.accent.opacity(0.2)).frame(width: 0.5, height: 40)
             fact(icon: "calendar", value: String(brand.founded), label: "Od roku")
-            Rectangle().fill(Theme.gold.opacity(0.2)).frame(width: 0.5, height: 40)
+            Rectangle().fill(Theme.accent.opacity(0.2)).frame(width: 0.5, height: 40)
             fact(icon: brand.categories.first?.symbol ?? "tag",
                  value: brand.categories.map(\.label).joined(separator: ", "),
                  label: "Kategorie")
         }
         .padding(.vertical, 16)
-        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Theme.surface))
+        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Theme.blush))
     }
 
     private func fact(icon: String, value: String, label: String) -> some View {
         VStack(spacing: 5) {
             Image(systemName: icon)
                 .font(.system(size: 14))
-                .foregroundStyle(Theme.gold)
+                .foregroundStyle(Theme.accent)
             Text(value)
                 .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(Theme.cream)
+                .foregroundStyle(Theme.text)
                 .lineLimit(2)
                 .minimumScaleFactor(0.8)
                 .multilineTextAlignment(.center)
@@ -114,8 +114,8 @@ struct BrandDetailView: View {
                 Text(title.uppercased())
                     .font(.system(size: 11, weight: .semibold))
                     .tracking(2.5)
-                    .foregroundStyle(Theme.gold)
-                Rectangle().fill(Theme.gold.opacity(0.25)).frame(height: 0.5)
+                    .foregroundStyle(Theme.accent)
+                Rectangle().fill(Theme.accent.opacity(0.25)).frame(height: 0.5)
             }
             content()
         }
@@ -130,10 +130,10 @@ struct BrandDetailView: View {
                         Image(systemName: "arrow.up.right")
                     }
                     .font(.system(size: 16, weight: .semibold))
-                    .foregroundStyle(Theme.ink)
+                    .foregroundStyle(Theme.base)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 16)
-                    .background(Capsule().fill(Theme.goldGradient))
+                    .background(Capsule().fill(Theme.accentGradient))
                 }
                 .buttonStyle(PressableStyle())
             }
@@ -158,7 +158,7 @@ struct BrandDetailView: View {
                 }
             }
             .font(.system(size: 15, weight: .medium))
-            .foregroundStyle(Theme.cream)
+            .foregroundStyle(Theme.text)
             .buttonStyle(OutlineButtonStyle())
         }
         .padding(.top, 4)
@@ -170,7 +170,7 @@ private struct OutlineButtonStyle: ButtonStyle {
         configuration.label
             .padding(.vertical, 14)
             .background(Capsule().fill(Theme.surface))
-            .overlay(Capsule().strokeBorder(Theme.gold.opacity(0.35)))
+            .overlay(Capsule().strokeBorder(Theme.accent.opacity(0.35)))
             .opacity(configuration.isPressed ? 0.7 : 1)
     }
 }
@@ -216,5 +216,5 @@ struct FlowLayout: Layout {
     let store = BrandStore()
     return BrandDetailView(brand: store.brands.first!)
         .environment(store)
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(.light)
 }

@@ -8,8 +8,8 @@ struct WKrukBrandsApp: App {
         WindowGroup {
             ContentView()
                 .environment(store)
-                .preferredColorScheme(.dark)
-                .tint(Theme.gold)
+                .preferredColorScheme(.light)
+                .tint(Theme.accent)
         }
     }
 }

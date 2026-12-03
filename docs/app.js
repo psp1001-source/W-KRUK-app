@@ -125,7 +125,7 @@
 
   // ---------- Building blocks ----------
   const monogramHTML = (b, extra = '') => {
-    const cls = ['monogram', extra, TIERS[b.tier].premium ? 'gold' : '', b._mono.length > 2 ? 'long' : ''].filter(Boolean).join(' ');
+    const cls = ['monogram', extra, TIERS[b.tier].premium ? 'accent' : '', b._mono.length > 2 ? 'long' : ''].filter(Boolean).join(' ');
     return `<div class="${cls}"><span>${esc(b._mono)}</span></div>`;
   };
 
@@ -247,7 +247,7 @@
     results.forEach(({ b, m }, i) => {
       const c = cards.get(b.id);
       c.meta.innerHTML = m.collection
-        ? `Kolekcja: <span style="color:var(--gold)">${esc(m.collection)}</span>`
+        ? `Kolekcja: <span class="hl">${esc(m.collection)}</span>`
         : `${esc(b.country)} · ${b.founded}`;
       c.card.style.setProperty('--i', Math.min(i, 12));
     });

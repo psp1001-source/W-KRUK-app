@@ -14,7 +14,7 @@ struct BrandCard: View {
                 } label: {
                     Image(systemName: store.isFavorite(brand) ? "heart.fill" : "heart")
                         .font(.system(size: 15))
-                        .foregroundStyle(store.isFavorite(brand) ? Theme.gold : Theme.muted)
+                        .foregroundStyle(store.isFavorite(brand) ? Theme.accent : Theme.muted)
                         .contentTransition(.symbolEffect(.replace))
                         .frame(width: 32, height: 32)
                         .contentShape(Rectangle())
@@ -29,7 +29,7 @@ struct BrandCard: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(brand.name)
                     .font(Theme.display(19, weight: .medium))
-                    .foregroundStyle(Theme.cream)
+                    .foregroundStyle(Theme.text)
                     .lineLimit(2)
                     .minimumScaleFactor(0.8)
                 Text("\(brand.country) · \(String(brand.founded))")
@@ -52,13 +52,14 @@ struct BrandCard: View {
         .background {
             RoundedRectangle(cornerRadius: 20, style: .continuous)
                 .fill(Theme.surface)
+                .shadow(color: Theme.cardShadow, radius: 14, x: 0, y: 8)
                 .overlay {
                     RoundedRectangle(cornerRadius: 20, style: .continuous)
                         .strokeBorder(
                             brand.tier == .luxury
-                                ? AnyShapeStyle(LinearGradient(colors: [Theme.gold.opacity(0.6), Theme.gold.opacity(0.05)],
+                                ? AnyShapeStyle(LinearGradient(colors: [Theme.accent.opacity(0.6), Theme.accent.opacity(0.05)],
                                                                startPoint: .topLeading, endPoint: .bottomTrailing))
-                                : AnyShapeStyle(Color.white.opacity(0.06)),
+                                : AnyShapeStyle(Theme.text.opacity(0.08)),
                             lineWidth: 1)
                 }
         }

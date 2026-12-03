@@ -44,16 +44,16 @@ struct ContentView: View {
                     Text("W.KRUK")
                         .font(Theme.display(18, weight: .semibold))
                         .tracking(4)
-                        .foregroundStyle(Theme.goldGradient)
+                        .foregroundStyle(Theme.accentGradient)
                 }
                 ToolbarItem(placement: .topBarTrailing) { sortMenu }
             }
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(Theme.ink, for: .navigationBar)
+            .toolbarBackground(Theme.base, for: .navigationBar)
             .sheet(item: $selected) { brand in
                 BrandDetailView(brand: brand)
                     .presentationDragIndicator(.visible)
-                    .presentationBackground(Theme.ink)
+                    .presentationBackground(Theme.base)
             }
         }
     }
@@ -63,10 +63,10 @@ struct ContentView: View {
             Text("JUBILER OD 1840")
                 .font(.system(size: 11, weight: .semibold))
                 .tracking(3)
-                .foregroundStyle(Theme.gold)
+                .foregroundStyle(Theme.accent)
             Text("Świat marek")
                 .font(Theme.display(38))
-                .foregroundStyle(Theme.cream)
+                .foregroundStyle(Theme.text)
             Text("Odkryj zewnętrzne marki zegarków i biżuterii dostępne w salonach W.KRUK — od klasyki po haute horlogerie.")
                 .font(.system(size: 15))
                 .foregroundStyle(Theme.muted)
@@ -83,8 +83,9 @@ struct ContentView: View {
             .background(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .fill(Theme.surface)
+                    .shadow(color: Theme.cardShadow, radius: 14, x: 0, y: 8)
                     .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .strokeBorder(Theme.gold.opacity(0.18)))
+                        .strokeBorder(Theme.accent.opacity(0.18)))
             )
             .padding(.top, 8)
         }
@@ -96,7 +97,7 @@ struct ContentView: View {
         VStack(spacing: 2) {
             Text("\(value)")
                 .font(Theme.display(26, weight: .medium))
-                .foregroundStyle(Theme.goldGradient)
+                .foregroundStyle(Theme.accentGradient)
             Text(label.uppercased())
                 .font(.system(size: 10, weight: .medium))
                 .tracking(1.5)
@@ -106,7 +107,7 @@ struct ContentView: View {
     }
 
     private var divider: some View {
-        Rectangle().fill(Theme.gold.opacity(0.2)).frame(width: 0.5, height: 34)
+        Rectangle().fill(Theme.accent.opacity(0.2)).frame(width: 0.5, height: 34)
     }
 
     private var resultsBar: some View {
@@ -139,7 +140,7 @@ struct ContentView: View {
             }
         } label: {
             Image(systemName: "arrow.up.arrow.down.circle")
-                .foregroundStyle(Theme.gold)
+                .foregroundStyle(Theme.accent)
         }
         .accessibilityLabel("Sortowanie")
     }
@@ -148,12 +149,12 @@ struct ContentView: View {
         VStack(spacing: 12) {
             Image(systemName: store.filter == .favorites ? "heart" : "magnifyingglass")
                 .font(.system(size: 34, weight: .light))
-                .foregroundStyle(Theme.gold)
+                .foregroundStyle(Theme.accent)
             Text(store.filter == .favorites && store.query.isEmpty
                  ? "Brak ulubionych marek"
                  : "Nie znaleziono marek")
                 .font(Theme.display(20))
-                .foregroundStyle(Theme.cream)
+                .foregroundStyle(Theme.text)
             Text(store.filter == .favorites && store.query.isEmpty
                  ? "Dotknij serca na karcie marki, aby dodać ją do ulubionych."
                  : "Spróbuj innej frazy lub zmień filtr.")
@@ -188,5 +189,5 @@ struct PressableStyle: ButtonStyle {
 #Preview {
     ContentView()
         .environment(BrandStore())
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(.light)
 }

@@ -33,16 +33,16 @@ struct FilterChips: View {
                     .font(.system(size: 11, weight: .semibold).monospacedDigit())
                     .opacity(0.6)
             }
-            .foregroundStyle(isSelected ? Theme.ink : Theme.cream)
+            .foregroundStyle(isSelected ? Theme.base : Theme.text)
             .padding(.horizontal, 14)
             .padding(.vertical, 9)
             .background {
                 if isSelected {
-                    Capsule().fill(Theme.goldGradient)
+                    Capsule().fill(Theme.accentGradient)
                         .matchedGeometryEffect(id: "chip", in: selection)
                 } else {
                     Capsule().fill(Theme.surface)
-                        .overlay(Capsule().strokeBorder(Color.white.opacity(0.08)))
+                        .overlay(Capsule().strokeBorder(Theme.text.opacity(0.08)))
                 }
             }
         }
