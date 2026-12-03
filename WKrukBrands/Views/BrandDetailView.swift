@@ -80,7 +80,7 @@ struct BrandDetailView: View {
     private static let availabilitySteps = [
         "Otwórz wybrany zegarek na wkruk.pl.",
         "Sprawdź dostępność w salonie — wybierz miasto i salon.",
-        "Zarezerwuj zegarek albo zamów go z odbiorem w salonie.",
+        "Zarezerwuj zegarek albo zamów go z bezpłatnym odbiorem w wybranym salonie (do 12 dni roboczych).",
     ]
 
     @ViewBuilder
@@ -88,7 +88,7 @@ struct BrandDetailView: View {
         let groups = store.salonsByCity(for: brand)
         if groups.isEmpty {
             VStack(alignment: .leading, spacing: 14) {
-                Text("Dla marki **\(brand.name)** W.KRUK nie publikuje stałej listy salonów. Dostępność zmienia się z dnia na dzień i widać ją na żywo przy każdym modelu w sklepie wkruk.pl:")
+                Text("W.KRUK sprzedaje markę **\(brand.name)** w salonach i na wkruk.pl — nie tylko online, ale też nie w każdym salonie. Listy salonów z tą marką W.KRUK nie publikuje, a dostępność konkretnego modelu widać na żywo w sklepie:")
                     .font(.system(size: 14))
                     .foregroundStyle(Theme.text.opacity(0.8))
                     .fixedSize(horizontal: false, vertical: true)

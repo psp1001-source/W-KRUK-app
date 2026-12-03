@@ -1,8 +1,9 @@
 // Salony W.KRUK i dostępne w nich marki.
 // Źródła: wyszukiwarki salonów na stronach marek (Longines, Tissot, Certina, Rado, Seiko, Grand Seiko,
 // Frédérique Constant, TAG Heuer, Omega, Tudor, IWC, Hublot, Zenith, Rolex, Chopard, Patek Philippe,
-// Bulgari, Oris, Swatch), listy autoryzowanych punktów sprzedaży dystrybutorów (Citizen — citizen.pl,
-// Orient — Poljot Euro), strony salonów W.KRUK i komunikaty prasowe W.KRUK. Stan: grudzień 2026.
+// Bulgari, Oris, Swatch, Franck Muller), listy autoryzowanych punktów sprzedaży dystrybutorów (Citizen — citizen.pl,
+// Orient — Poljot Euro), komunikaty importera G-Shock (Grupa Zibi), strony salonów W.KRUK i komunikaty
+// prasowe W.KRUK. Stan: grudzień 2026.
 // Pole "brands" zawiera identyfikatory marek z brands.js.
 window.SALONS = [
  {
@@ -610,7 +611,8 @@ window.SALONS = [
    "tudor",
    "grand-seiko",
    "tag-heuer",
-   "frederique-constant"
+   "frederique-constant",
+   "g-shock"
   ]
  },
  {
@@ -649,7 +651,8 @@ window.SALONS = [
    "omega",
    "chopard",
    "tag-heuer",
-   "panerai"
+   "panerai",
+   "franck-muller"
   ]
  },
  {

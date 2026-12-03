@@ -389,11 +389,11 @@
     if (!salons.length) {
       list.innerHTML = `
         <div class="salon-empty">
-          <p>Dla marki <b>${esc(b.name)}</b> W.KRUK nie publikuje stałej listy salonów. Dostępność zmienia się z&nbsp;dnia na dzień i&nbsp;widać ją na żywo przy każdym modelu w&nbsp;sklepie wkruk.pl:</p>
+          <p>W.KRUK sprzedaje markę <b>${esc(b.name)}</b> w&nbsp;salonach i&nbsp;na wkruk.pl — nie tylko online, ale też nie w&nbsp;każdym salonie. Listy salonów z&nbsp;tą marką W.KRUK nie publikuje, a&nbsp;dostępność konkretnego modelu widać na żywo w&nbsp;sklepie:</p>
           <ol class="salon-steps">
             <li>Otwórz wybrany zegarek na wkruk.pl.</li>
             <li>Sprawdź dostępność w&nbsp;salonie — wybierz miasto i&nbsp;salon.</li>
-            <li>Zarezerwuj zegarek albo zamów go z&nbsp;odbiorem w&nbsp;salonie.</li>
+            <li>Zarezerwuj zegarek albo zamów go z&nbsp;bezpłatnym odbiorem w&nbsp;wybranym salonie (do 12&nbsp;dni roboczych).</li>
           </ol>${TIERS[b.tier].premium ? `
           <p class="salon-expert">Przy markach premium pomoże też ekspert W.KRUK: <a href="tel:${PREMIUM_PHONE.replace(/\s/g, '')}">${PREMIUM_PHONE}</a>, <a href="mailto:${PREMIUM_EMAIL}">${PREMIUM_EMAIL}</a></p>` : ''}
           <div class="salon-empty-actions">
