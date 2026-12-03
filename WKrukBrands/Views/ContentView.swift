@@ -67,17 +67,17 @@ struct ContentView: View {
             Text("Świat marek")
                 .font(Theme.display(38))
                 .foregroundStyle(Theme.text)
-            Text("Odkryj zewnętrzne marki zegarków i biżuterii dostępne w salonach W.KRUK — od klasyki po haute horlogerie.")
+            Text("Odkryj zewnętrzne marki zegarków i biżuterii dostępne w salonach W.KRUK w Polsce — od klasyki po haute horlogerie.")
                 .font(.system(size: 15))
                 .foregroundStyle(Theme.muted)
                 .fixedSize(horizontal: false, vertical: true)
 
             HStack(spacing: 0) {
-                stat(value: store.brands.count, label: "marek")
+                stat(value: store.brands.count, label: polishPlural(store.brands.count, "marka", "marki", "marek"))
                 divider
                 stat(value: store.premiumCount, label: "premium")
                 divider
-                stat(value: Set(store.brands.map(\.country)).count, label: "krajów")
+                stat(text: "Polska", label: "dostępność")
             }
             .padding(.vertical, 14)
             .background(
@@ -94,9 +94,14 @@ struct ContentView: View {
     }
 
     private func stat(value: Int, label: String) -> some View {
+        stat(text: "\(value)", label: label)
+    }
+
+    private func stat(text: String, label: String) -> some View {
         VStack(spacing: 2) {
-            Text("\(value)")
-                .font(Theme.display(26, weight: .medium))
+            Text(text)
+                .font(Theme.display(text.count > 3 ? 21 : 26, weight: .medium))
+                .frame(height: 31)
                 .foregroundStyle(Theme.accentGradient)
             Text(label.uppercased())
                 .font(.system(size: 10, weight: .medium))
@@ -125,11 +130,13 @@ struct ContentView: View {
 
     private var resultsLabel: String {
         let n = store.results.count
-        let noun: String
-        if n == 1 { noun = "marka" }
-        else if (2...4).contains(n % 10) && !(12...14).contains(n % 100) { noun = "marki" }
-        else { noun = "marek" }
-        return "\(n) \(noun)"
+        return "\(n) \(polishPlural(n, "marka", "marki", "marek"))"
+    }
+
+    private func polishPlural(_ n: Int, _ one: String, _ few: String, _ many: String) -> String {
+        if n == 1 { return one }
+        if (2...4).contains(n % 10) && !(12...14).contains(n % 100) { return few }
+        return many
     }
 
     private var sortMenu: some View {

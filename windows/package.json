@@ -1,0 +1,57 @@
+{
+  "name": "wkruk-marki",
+  "productName": "W.KRUK Marki",
+  "version": "1.0.0",
+  "description": "Wyszukiwarka marek zegarków i biżuterii dostępnych w W.KRUK",
+  "author": "W.KRUK Marki",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "bash build.sh"
+  },
+  "build": {
+    "appId": "pl.wkruk.marki",
+    "productName": "W.KRUK Marki",
+    "copyright": "W.KRUK Marki",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../docs",
+        "to": "web",
+        "filter": [
+          "**/*",
+          "!.nojekyll"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": true
+    },
+    "electronLanguages": [
+      "pl",
+      "en-US"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0"
+  }
+}

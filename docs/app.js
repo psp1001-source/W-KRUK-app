@@ -403,7 +403,15 @@
   $('#sheet-close').addEventListener('click', closeSheet);
   backdrop.addEventListener('click', closeSheet);
   backdrop.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeSheet(); closeSort(); } });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeSheet(); closeSort(); }
+    // Ctrl+F / Cmd+F jumps to the search field (desktop app).
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f' && !state.openBrand) {
+      e.preventDefault();
+      searchInput.focus();
+      searchInput.select();
+    }
+  });
   dFav.addEventListener('click', () => state.openBrand && toggleFavorite(state.openBrand));
 
   $('#d-share').addEventListener('click', async () => {
@@ -487,7 +495,6 @@
   const stats = [
     ['#stat-brands', BRANDS.length, ['marka', 'marki', 'marek']],
     ['#stat-premium', BRANDS.filter(b => TIERS[b.tier].premium).length, ['premium', 'premium', 'premium']],
-    ['#stat-countries', new Set(BRANDS.map(b => b.country)).size, ['kraj', 'kraje', 'krajów']],
   ];
   stats.forEach(([sel, n, forms]) => {
     const node = $(sel);

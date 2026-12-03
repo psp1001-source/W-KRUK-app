@@ -1,5 +1,5 @@
 // Offline cache for W.KRUK Marki. Bump VERSION when files change.
-const VERSION = 'wkruk-v2';
+const VERSION = 'wkruk-v3';
 const ASSETS = [
   './', 'index.html', 'styles.css', 'app.js', 'brands.js', 'manifest.webmanifest',
   'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',

@@ -10,7 +10,10 @@ Aplikacja w folderze `docs/` to aplikacja webowa (PWA). Po dodaniu do ekranu poc
 2. Po około minucie otwórz na iPhonie w **Safari** adres: `https://psp1001-source.github.io/W-KRUK-app/`
 3. Stuknij **Udostępnij** (kwadrat ze strzałką), potem **„Do ekranu początkowego”**, potem **Dodaj**.
 
-## Wersja natywna (opcjonalnie)
+## Windows
+Folder `windows/` zawiera aplikację na komputer z instalatorem **`W.KRUK-Marki-Setup.exe`** (do pobrania z zakładki **Releases**). Wystarczy kliknąć go dwukrotnie: aplikacja zainstaluje się, utworzy skrót na pulpicie i w menu Start, a potem sama się uruchomi. Szczegóły: [windows/README.md](windows/README.md).
+
+## Wersja natywna iOS (opcjonalnie)
 `WKrukBrands.xcodeproj` to ta sama aplikacja w SwiftUI. Do zbudowania potrzebny jest Mac z Xcode 16+ (iOS 17+).
 
 ## Funkcje
@@ -29,6 +32,7 @@ Pole `verified: false` oznacza markę, której obecności w ofercie W.KRUK nie u
 ## Struktura
 ```
 docs/         aplikacja na iPhone'a (PWA): index.html, styles.css, app.js, brands.js, sw.js
+windows/      aplikacja na Windows (Electron) + instalator NSIS
 WKrukBrands/
   App/        punkt wejścia aplikacji
   Models/     model Brand, kategorie, poziomy marek
