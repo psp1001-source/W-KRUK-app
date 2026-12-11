@@ -4,7 +4,9 @@
 // pozostałe marki — wyszukiwarki salonów na stronach marek (Longines, Tissot, Certina, Rado, Seiko, Frédérique Constant,
 // Oris, Swatch), listy autoryzowanych punktów sprzedaży dystrybutorów (Citizen — citizen.pl, Orient — Poljot Euro),
 // komunikaty importera G-Shock (Grupa Zibi) i dostępność modeli w salonach widoczna w sklepie wkruk.pl.
-// Nazwy, adresy i kody pocztowe salonów: katalog salonów W.KRUK (wkruk.pl/1840/salony). Stan: 3 grudnia 2026.
+// Biżuteria: Pomellato, Marco Bicego i Pasquale Bruni w salonie przy Placu Trzech Krzyży 18 — informacja o otwarciu
+// salonu (fashionbiznes.pl, czerwiec 2026). Dla pozostałych marek biżuterii W.KRUK nie publikuje listy salonów.
+// Nazwy, adresy i kody pocztowe salonów: katalog salonów W.KRUK (wkruk.pl/1840/salony). Stan: 11 grudnia 2026.
 // Pole "brands" zawiera identyfikatory marek z brands.js.
 window.SALONS = [
  {
@@ -30,7 +32,10 @@ window.SALONS = [
   "brands": [
    "tudor",
    "grand-seiko",
-   "tag-heuer"
+   "tag-heuer",
+   "pomellato",
+   "marco-bicego",
+   "pasquale-bruni"
   ]
  },
  {
