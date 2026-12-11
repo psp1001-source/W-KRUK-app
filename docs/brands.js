@@ -274,6 +274,138 @@ window.BRANDS = [
   "wkrukPage": "https://wkruk.pl/zegarki/franck-muller"
  },
  {
+  "id": "pomellato",
+  "name": "Pomellato",
+  "tier": "luxury",
+  "categories": [
+   "jewelry"
+  ],
+  "country": "Włochy",
+  "founded": 1967,
+  "tagline": "Kolorowa biżuteria z Mediolanu",
+  "description": "Mediolański dom jubilerski znany z kolorowych kamieni szlachetnych i rzeźbiarskich form w złocie — ikoniczne kolekcje Nudo i Iconica.",
+  "collections": [
+   "Nudo",
+   "Iconica",
+   "Sabbia",
+   "Pom Pom Dot"
+  ],
+  "wkrukPage": "https://wkruk.pl/bizuteria/bizuteria-luksusowa/pomellato"
+ },
+ {
+  "id": "gucci",
+  "name": "Gucci",
+  "tier": "luxury",
+  "categories": [
+   "jewelry",
+   "watches"
+  ],
+  "country": "Włochy",
+  "founded": 1921,
+  "tagline": "Włoski luksus z Florencji",
+  "description": "Florencki dom mody, którego złota biżuteria czerpie z archiwalnych motywów marki — splecionych liter GG i kwiatów. W W.KRUK także zegarki Gucci.",
+  "collections": [
+   "GG Running",
+   "Interlocking G",
+   "Link to Love",
+   "Flora",
+   "G-Timeless",
+   "Dive"
+  ],
+  "wkrukPage": "https://wkruk.pl/bizuteria/bizuteria-luksusowa/gucci"
+ },
+ {
+  "id": "dolce-and-gabbana",
+  "name": "Dolce & Gabbana",
+  "tier": "luxury",
+  "categories": [
+   "jewelry"
+  ],
+  "country": "Włochy",
+  "founded": 1985,
+  "tagline": "Sycylijska dusza w złocie",
+  "description": "Biżuteria mediolańskiego domu mody inspirowana Sycylią i barokiem — złoto, kolorowe kamienie i symbole szczęścia.",
+  "collections": [
+   "Sicily",
+   "Rainbow Alphabet"
+  ],
+  "wkrukPage": "https://wkruk.pl/bizuteria/bizuteria-luksusowa/dolce-and-gabbana"
+ },
+ {
+  "id": "pasquale-bruni",
+  "name": "Pasquale Bruni",
+  "tier": "luxury",
+  "categories": [
+   "jewelry"
+  ],
+  "country": "Włochy",
+  "founded": 1968,
+  "tagline": "Kwiatowa poezja z Valenzy",
+  "description": "Rodzinny dom jubilerski z Valenzy, znany z kwiatowych motywów, różowego złota i kolorowych kamieni.",
+  "collections": [
+   "Giardini Segreti",
+   "Bon Ton",
+   "Petit Garden",
+   "Ton Joli"
+  ],
+  "wkrukPage": "https://wkruk.pl/bizuteria/bizuteria-luksusowa/pasquale-bruni"
+ },
+ {
+  "id": "marco-bicego",
+  "name": "Marco Bicego",
+  "tier": "luxury",
+  "categories": [
+   "jewelry"
+  ],
+  "country": "Włochy",
+  "founded": 2000,
+  "tagline": "Ręcznie grawerowane złoto",
+  "description": "Marka z Trissino koło Vicenzy, której znakiem rozpoznawczym jest ręcznie grawerowane złoto i kolorowe kamienie w swobodnych, warstwowych formach.",
+  "collections": [
+   "Africa",
+   "Jaipur",
+   "Lunaria",
+   "Marrakech"
+  ],
+  "wkrukPage": "https://wkruk.pl/bizuteria/bizuteria-luksusowa/marco-bicego"
+ },
+ {
+  "id": "nanis",
+  "name": "Nanis",
+  "tier": "luxury",
+  "categories": [
+   "jewelry"
+  ],
+  "country": "Włochy",
+  "founded": 1990,
+  "tagline": "Ręcznie robiona biżuteria z Vicenzy",
+  "description": "Włoska marka założona w Vicenzy przez Laurę Bicego — ręcznie wykonywana złota biżuteria o miękkich, organicznych formach.",
+  "collections": [
+   "Ivy",
+   "Dancing in the Rain",
+   "Libera",
+   "Ipanema"
+  ],
+  "wkrukPage": "https://wkruk.pl/bizuteria/bizuteria-luksusowa/nanis"
+ },
+ {
+  "id": "cammilli-firenze",
+  "name": "Cammilli Firenze",
+  "tier": "luxury",
+  "categories": [
+   "jewelry"
+  ],
+  "country": "Włochy",
+  "founded": 1983,
+  "tagline": "Florenckie złoto inspirowane naturą",
+  "description": "Florencki dom jubilerski założony przez Annamarię Cammilli — rzeźbiarska biżuteria ze złota o fakturach inspirowanych naturą.",
+  "collections": [
+   "Dune",
+   "Sultana"
+  ],
+  "wkrukPage": "https://wkruk.pl/bizuteria/bizuteria-luksusowa/cammilli-firenze"
+ },
+ {
   "id": "longines",
   "name": "Longines",
   "tier": "premium",
@@ -430,6 +562,94 @@ window.BRANDS = [
    "Neverest"
   ],
   "wkrukPage": "https://wkruk.pl/zegarki/norqain"
+ },
+ {
+  "id": "birks",
+  "name": "Birks",
+  "tier": "premium",
+  "categories": [
+   "jewelry"
+  ],
+  "country": "Kanada",
+  "founded": 1879,
+  "tagline": "Kanadyjski jubiler od 1879 roku",
+  "description": "Montrealski dom jubilerski założony przez Henry'ego Birksa — klasyczna biżuteria z diamentami i perłami, symbol kanadyjskiego luksusu.",
+  "collections": [
+   "Bee Chic",
+   "Snowflake",
+   "Rosée du Matin",
+   "Splash"
+  ],
+  "wkrukPage": "https://wkruk.pl/bizuteria/bizuteria-luksusowa/birks"
+ },
+ {
+  "id": "recarlo",
+  "name": "Recarlo",
+  "tier": "premium",
+  "categories": [
+   "jewelry"
+  ],
+  "country": "Włochy",
+  "founded": 1967,
+  "tagline": "Diamenty z Valenzy",
+  "description": "Rodzinna firma z Valenzy założona przez Carla Re — biżuteria z diamentami, w tym pierścionki zaręczynowe i obrączki.",
+  "collections": [
+   "Anniversary"
+  ],
+  "wkrukPage": "https://wkruk.pl/bizuteria/bizuteria-luksusowa/recarlo"
+ },
+ {
+  "id": "ginette-ny",
+  "name": "Ginette NY",
+  "tier": "premium",
+  "categories": [
+   "jewelry"
+  ],
+  "country": "USA",
+  "founded": 2002,
+  "tagline": "Francuski minimalizm z Nowego Jorku",
+  "description": "Marka założona w Nowym Jorku przez francuską projektantkę Frédérique Dessemond — delikatna złota biżuteria z masą perłową i kamieniami, inspirowana naturą i kosmosem.",
+  "collections": [
+   "Ever",
+   "Wise",
+   "Mini Star"
+  ],
+  "wkrukPage": "https://wkruk.pl/bizuteria/bizuteria-luksusowa/ginette-ny"
+ },
+ {
+  "id": "hulchi-belluni",
+  "name": "Hulchi Belluni",
+  "tier": "premium",
+  "categories": [
+   "jewelry"
+  ],
+  "country": "Włochy",
+  "founded": 2001,
+  "tagline": "Pierścionki do łączenia w zestawy",
+  "description": "Włoska marka założona przez Martine Hul, znana z pierścionków Tresore, które dzięki elastycznej konstrukcji łatwo się zakłada i łączy w zestawy.",
+  "collections": [
+   "Tresore"
+  ],
+  "wkrukPage": "https://wkruk.pl/bizuteria/bizuteria-luksusowa/hulchi-belluni"
+ },
+ {
+  "id": "shaun-leane",
+  "name": "Shaun Leane",
+  "tier": "premium",
+  "categories": [
+   "jewelry"
+  ],
+  "country": "Wielka Brytania",
+  "founded": 1999,
+  "tagline": "Londyńska sztuka jubilerska",
+  "description": "Brytyjski projektant z londyńskiego Hatton Garden, znany ze współpracy z Alexandrem McQueenem — rzeźbiarska biżuteria inspirowana naturą.",
+  "collections": [
+   "Cherry Blossom",
+   "Hook",
+   "Sabre",
+   "Signature Tusk"
+  ],
+  "wkrukPage": "https://wkruk.pl/bizuteria/bizuteria-luksusowa/shaun-leane"
  },
  {
   "id": "tissot",
@@ -743,5 +963,19 @@ window.BRANDS = [
    "Light"
   ],
   "wkrukPage": "https://wkruk.pl/zegarki/calvin-klein"
+ },
+ {
+  "id": "picky-pica",
+  "name": "Picky Pica",
+  "tier": "fashion",
+  "categories": [
+   "jewelry"
+  ],
+  "country": "Polska",
+  "founded": 2016,
+  "tagline": "Kolorowa biżuteria w duchu trendów",
+  "description": "Polska marka biżuterii z pozłacanego srebra, mosiądzu i stali z kolorowymi detalami — limitowane kolekcje inspirowane światowymi trendami.",
+  "collections": [],
+  "wkrukPage": "https://wkruk.pl/bizuteria/picky-pica"
  }
 ];

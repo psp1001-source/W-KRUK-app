@@ -512,14 +512,19 @@
     const salons = b._salons;
     count.textContent = salons.length ? String(salons.length) : '';
     if (!salons.length) {
+      // Watch brands: checked on wkruk.pl watch pages. Jewelry: W.KRUK publishes no salon lists either.
+      const watch = b.categories.includes('watches') && !b.categories.includes('jewelry');
+      const item = watch ? 'zegarek' : 'produkt';
       list.innerHTML = `
         <div class="salon-empty">
-          <p>W.KRUK sprzedaje markę <b>${esc(b.name)}</b> w&nbsp;salonach i&nbsp;na wkruk.pl — nie tylko online, ale też nie w&nbsp;każdym salonie. Listy salonów z&nbsp;tą marką W.KRUK nie publikuje, a&nbsp;dostępność konkretnego modelu widać na żywo w&nbsp;sklepie:</p>
+          <p>${watch
+            ? `W.KRUK sprzedaje markę <b>${esc(b.name)}</b> w&nbsp;salonach i&nbsp;na wkruk.pl — nie tylko online, ale też nie w&nbsp;każdym salonie. Listy salonów z&nbsp;tą marką W.KRUK nie publikuje, a&nbsp;dostępność konkretnego modelu widać na żywo w&nbsp;sklepie:`
+            : `Markę <b>${esc(b.name)}</b> znajdziesz na wkruk.pl i&nbsp;w&nbsp;salonach W.KRUK, ale listy salonów z&nbsp;tą marką W.KRUK nie publikuje. Dostępność konkretnego produktu widać w&nbsp;sklepie:`}</p>
           <ol class="salon-steps">
-            <li>Otwórz wybrany zegarek na wkruk.pl.</li>
+            <li>Otwórz wybrany ${item} na wkruk.pl.</li>
             <li>Sprawdź dostępność w&nbsp;salonie — wybierz miasto i&nbsp;salon.</li>
-            <li>Zarezerwuj zegarek albo zamów go z&nbsp;bezpłatnym odbiorem w&nbsp;wybranym salonie (do 12&nbsp;dni roboczych).</li>
-          </ol>${TIERS[b.tier].premium ? `
+            <li>Zarezerwuj ${item} albo zamów go z&nbsp;bezpłatnym odbiorem w&nbsp;wybranym salonie${watch ? ' (do 12&nbsp;dni roboczych)' : ''}.</li>
+          </ol>${watch && TIERS[b.tier].premium ? `
           <p class="salon-expert">Przy markach premium pomoże też ekspert W.KRUK: <a href="tel:${PREMIUM_PHONE.replace(/\s/g, '')}">${PREMIUM_PHONE}</a>, <a href="mailto:${PREMIUM_EMAIL}">${PREMIUM_EMAIL}</a></p>` : ''}
           <div class="salon-empty-actions">
             <a class="salon-live" href="${shopURL(b)}" target="_blank" rel="noopener">${icon('globe')}<span>Sprawdź dostępność na wkruk.pl</span>${icon('arrow')}</a>

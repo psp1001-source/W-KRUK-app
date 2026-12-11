@@ -68,23 +68,34 @@ struct BrandDetailView: View {
         }
     }
 
-    private static let availabilitySteps = [
-        "Otwórz wybrany zegarek na wkruk.pl.",
-        "Sprawdź dostępność w salonie — wybierz miasto i salon.",
-        "Zarezerwuj zegarek albo zamów go z bezpłatnym odbiorem w wybranym salonie (do 12 dni roboczych).",
-    ]
+    /// Watch-only brand (jewelry brands, even ones that also sell watches, get the general wording).
+    private var sellsWatches: Bool { brand.categories.contains(.watches) && !brand.categories.contains(.jewelry) }
+
+    private var availabilitySteps: [String] {
+        sellsWatches ? [
+            "Otwórz wybrany zegarek na wkruk.pl.",
+            "Sprawdź dostępność w salonie — wybierz miasto i salon.",
+            "Zarezerwuj zegarek albo zamów go z bezpłatnym odbiorem w wybranym salonie (do 12 dni roboczych).",
+        ] : [
+            "Otwórz wybrany produkt na wkruk.pl.",
+            "Sprawdź dostępność w salonie — wybierz miasto i salon.",
+            "Zarezerwuj produkt albo zamów go z bezpłatnym odbiorem w wybranym salonie.",
+        ]
+    }
 
     @ViewBuilder
     private var salonList: some View {
         let groups = store.salonsByCity(for: brand)
         if groups.isEmpty {
             VStack(alignment: .leading, spacing: 14) {
-                Text("W.KRUK sprzedaje markę **\(brand.name)** w salonach i na wkruk.pl — nie tylko online, ale też nie w każdym salonie. Listy salonów z tą marką W.KRUK nie publikuje, a dostępność konkretnego modelu widać na żywo w sklepie:")
+                Text(sellsWatches
+                     ? "W.KRUK sprzedaje markę **\(brand.name)** w salonach i na wkruk.pl — nie tylko online, ale też nie w każdym salonie. Listy salonów z tą marką W.KRUK nie publikuje, a dostępność konkretnego modelu widać na żywo w sklepie:"
+                     : "Markę **\(brand.name)** znajdziesz na wkruk.pl i w salonach W.KRUK, ale listy salonów z tą marką W.KRUK nie publikuje. Dostępność konkretnego produktu widać w sklepie:")
                     .font(.system(size: 14))
                     .foregroundStyle(Theme.text.opacity(0.8))
                     .fixedSize(horizontal: false, vertical: true)
                 VStack(alignment: .leading, spacing: 8) {
-                    ForEach(Array(Self.availabilitySteps.enumerated()), id: \.offset) { index, step in
+                    ForEach(Array(availabilitySteps.enumerated()), id: \.offset) { index, step in
                         HStack(alignment: .firstTextBaseline, spacing: 10) {
                             Text("\(index + 1)")
                                 .font(.system(size: 12, weight: .bold))
@@ -99,7 +110,7 @@ struct BrandDetailView: View {
                         }
                     }
                 }
-                if brand.tier.isPremium {
+                if sellsWatches && brand.tier.isPremium {
                     // W.KRUK premium watch sales expert (listed on wkruk.pl premium brand pages).
                     Text("Przy markach premium pomoże też ekspert W.KRUK: [+48 726 150 099](tel:+48726150099), [zegarki.premium@wkruk.pl](mailto:zegarki.premium@wkruk.pl)")
                         .font(.system(size: 13))
