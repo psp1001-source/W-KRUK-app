@@ -593,6 +593,48 @@
     "verified": true
   },
   {
+    "id": "junghans",
+    "name": "Junghans",
+    "tier": "premium",
+    "categories": [
+      "watches"
+    ],
+    "country": "Niemcy",
+    "founded": 1861,
+    "tagline": "Niemiecka precyzja w duchu Bauhausu",
+    "description": "Manufaktura ze Schramberga w Schwarzwaldzie, znana z minimalistycznych zegarków Max Bill projektu ucznia Bauhausu oraz klasycznej linii Meister.",
+    "collections": [
+      "Max Bill",
+      "Meister",
+      "Form",
+      "1972 Chronoscope",
+      "Force"
+    ],
+    "wkrukPage": "https://wkruk.pl/zegarki/junghans",
+    "verified": true
+  },
+  {
+    "id": "epos",
+    "name": "Epos",
+    "tier": "premium",
+    "categories": [
+      "watches"
+    ],
+    "country": "Szwajcaria",
+    "founded": 1925,
+    "tagline": "Artistry in watchmaking",
+    "description": "Szwajcarska marka założona przez Jamesa Auberta w Vallée de Joux — mechaniczne zegarki z ręcznie zdobionymi mechanizmami i przeszklonymi deklami.",
+    "collections": [
+      "Sportive",
+      "Passion",
+      "Originale",
+      "Emotion",
+      "Oeuvre d'Art"
+    ],
+    "wkrukPage": "https://wkruk.pl/zegarki/epos",
+    "verified": true
+  },
+  {
     "id": "birks",
     "name": "Birks",
     "tier": "premium",
@@ -824,6 +866,136 @@
       "3-Hand Analog"
     ],
     "wkrukPage": "https://wkruk.pl/zegarki/casio-edifice",
+    "verified": true
+  },
+  {
+    "id": "herbelin",
+    "name": "Herbelin",
+    "tier": "standard",
+    "categories": [
+      "watches"
+    ],
+    "country": "Francja",
+    "founded": 1947,
+    "tagline": "Francuska elegancja z Franche-Comté",
+    "description": "Rodzinna marka założona przez Michela Herbelina w Charquemont — eleganckie zegarki ze szwajcarskimi mechanizmami, m.in. kolekcje Newport i Cap Camarat.",
+    "collections": [
+      "Newport",
+      "Cap Camarat",
+      "Antarès",
+      "Art Déco",
+      "Luna"
+    ],
+    "wkrukPage": "https://wkruk.pl/zegarki/herbelin",
+    "verified": true
+  },
+  {
+    "id": "atlantic",
+    "name": "Atlantic",
+    "tier": "standard",
+    "categories": [
+      "watches"
+    ],
+    "country": "Szwajcaria",
+    "founded": 1888,
+    "tagline": "Szwajcarska klasyka od pokoleń",
+    "description": "Szwajcarska marka z Bettlach, w Polsce kultowa dzięki modelowi Worldmaster — klasyczne i sportowe zegarki Swiss Made w przystępnych cenach.",
+    "collections": [
+      "Worldmaster",
+      "Seasport",
+      "Sealine",
+      "Seacrest",
+      "Elegance"
+    ],
+    "wkrukPage": "https://wkruk.pl/zegarki/atlantic",
+    "verified": true
+  },
+  {
+    "id": "aviator",
+    "name": "Aviator",
+    "tier": "standard",
+    "categories": [
+      "watches"
+    ],
+    "country": "Szwajcaria",
+    "founded": 2000,
+    "tagline": "Szwajcarskie zegarki lotnicze",
+    "description": "Szwajcarska marka zegarków lotniczych, sponsor grupy akrobacyjnej Swifts latającej na MiG-ach 29 — kolekcje nawiązujące do legendarnych samolotów.",
+    "collections": [
+      "Douglas",
+      "Bristol Scout",
+      "MiG-29",
+      "Airacobra"
+    ],
+    "wkrukPage": "https://wkruk.pl/zegarki/aviator",
+    "verified": true
+  },
+  {
+    "id": "vostok-europe",
+    "name": "Vostok-Europe",
+    "tier": "standard",
+    "categories": [
+      "watches"
+    ],
+    "country": "Litwa",
+    "founded": 2003,
+    "tagline": "Zegarki na ekstremalne wyprawy",
+    "description": "Litewska marka, której kolekcje inspirują dokonania techniki, eksploracja kosmosu i oceanów — wytrzymałe zegarki testowane na ekspedycjach i rajdach.",
+    "collections": [
+      "Expedition",
+      "Energia",
+      "Anchar",
+      "Lunokhod",
+      "Undine",
+      "GAZ-14"
+    ],
+    "wkrukPage": "https://wkruk.pl/zegarki/vostok-europe",
+    "verified": true
+  },
+  {
+    "id": "timex",
+    "name": "Timex",
+    "tier": "standard",
+    "categories": [
+      "watches"
+    ],
+    "country": "USA",
+    "founded": 1854,
+    "tagline": "Amerykańska legenda od 1854 roku",
+    "description": "Amerykańska marka wywodząca się z Waterbury Clock Company — klasyczne i sportowe zegarki, w tym kultowe serie Marlin, Expedition, Waterbury i Ironman.",
+    "collections": [
+      "Marlin",
+      "Waterbury",
+      "Expedition",
+      "Ironman",
+      "Q Timex",
+      "Easy Reader"
+    ],
+    "wkrukPage": "https://wkruk.pl/zegarki/timex",
+    "verified": true
+  },
+  {
+    "id": "garmin",
+    "name": "Garmin",
+    "tier": "standard",
+    "categories": [
+      "watches"
+    ],
+    "country": "USA",
+    "founded": 1989,
+    "tagline": "Inteligentne zegarki dla aktywnych",
+    "description": "Amerykański producent smartwatchy i zegarków sportowych z GPS — od outdoorowych fēnix i Instinct po eleganckie Venu i luksusowe MARQ.",
+    "collections": [
+      "fēnix",
+      "Venu",
+      "Instinct",
+      "Forerunner",
+      "MARQ",
+      "quatix",
+      "D2",
+      "vívomove"
+    ],
+    "wkrukPage": "https://wkruk.pl/zegarki/garmin",
     "verified": true
   },
   {
