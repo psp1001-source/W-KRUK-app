@@ -4,9 +4,12 @@
 // pozostałe marki — wyszukiwarki salonów na stronach marek (Longines, Tissot, Certina, Rado, Seiko, Frédérique Constant,
 // Oris, Swatch), listy autoryzowanych punktów sprzedaży dystrybutorów (Citizen — citizen.pl, Orient — Poljot Euro),
 // komunikaty importera G-Shock (Grupa Zibi) i dostępność modeli w salonach widoczna w sklepie wkruk.pl.
+// Junghans, Epos, Herbelin, Atlantic, Aviator i Vostok-Europe — listy punktów sprzedaży producentów i dystrybutorów
+// (mor-wa.pl, epos.info.pl, atlanticwatches.pl/partnerzy, poljot.com.pl, vostok-europe.com/where-to-buy), z których
+// wzięto tylko salony obecne w aktualnym katalogu W.KRUK. Timex i Garmin nie mają publicznej listy salonów.
 // Biżuteria: Pomellato, Marco Bicego i Pasquale Bruni w salonie przy Placu Trzech Krzyży 18 — informacja o otwarciu
 // salonu (fashionbiznes.pl, czerwiec 2026). Dla pozostałych marek biżuterii W.KRUK nie publikuje listy salonów.
-// Nazwy, adresy i kody pocztowe salonów: katalog salonów W.KRUK (wkruk.pl/1840/salony). Stan: 11 grudnia 2026.
+// Nazwy, adresy i kody pocztowe salonów: katalog salonów W.KRUK (wkruk.pl/1840/salony). Stan: 17 grudnia 2026.
 // Pole "brands" zawiera identyfikatory marek z brands.js.
 window.SALONS = [
  {
@@ -116,7 +119,8 @@ window.SALONS = [
   "city": "Warszawa",
   "brands": [
    "tissot",
-   "rado"
+   "rado",
+   "epos"
   ]
  },
  {
@@ -156,7 +160,8 @@ window.SALONS = [
    "seiko",
    "tissot",
    "citizen",
-   "orient"
+   "orient",
+   "atlantic"
   ]
  },
  {
@@ -170,7 +175,11 @@ window.SALONS = [
    "seiko",
    "tissot",
    "citizen",
-   "orient"
+   "orient",
+   "atlantic",
+   "vostok-europe",
+   "epos",
+   "junghans"
   ]
  },
  {
@@ -182,7 +191,9 @@ window.SALONS = [
   "city": "Warszawa",
   "brands": [
    "tissot",
-   "certina"
+   "certina",
+   "atlantic",
+   "vostok-europe"
   ]
  },
  {
@@ -195,7 +206,8 @@ window.SALONS = [
   "brands": [
    "tissot",
    "certina",
-   "orient"
+   "orient",
+   "epos"
   ]
  },
  {
@@ -208,7 +220,8 @@ window.SALONS = [
   "brands": [
    "tissot",
    "certina",
-   "citizen"
+   "citizen",
+   "herbelin"
   ]
  },
  {
@@ -220,7 +233,21 @@ window.SALONS = [
   "city": "Warszawa",
   "brands": [
    "citizen",
-   "orient"
+   "orient",
+   "atlantic"
+  ]
+ },
+ {
+  "id": "waw-fabryka-norblina",
+  "name": "W.KRUK",
+  "place": "Fabryka Norblina",
+  "address": "ul. Żelazna 51/53",
+  "postal": "00-841",
+  "city": "Warszawa",
+  "brands": [
+   "atlantic",
+   "vostok-europe",
+   "herbelin"
   ]
  },
  {
@@ -231,7 +258,10 @@ window.SALONS = [
   "postal": "05-260",
   "city": "Marki",
   "brands": [
-   "certina"
+   "certina",
+   "atlantic",
+   "vostok-europe",
+   "herbelin"
   ]
  },
  {
@@ -242,7 +272,9 @@ window.SALONS = [
   "postal": "05-090",
   "city": "Janki",
   "brands": [
-   "orient"
+   "orient",
+   "atlantic",
+   "herbelin"
   ]
  },
  {
@@ -253,7 +285,9 @@ window.SALONS = [
   "postal": "05-500",
   "city": "Piaseczno",
   "brands": [
-   "swatch"
+   "swatch",
+   "atlantic",
+   "vostok-europe"
   ]
  },
  {
@@ -304,7 +338,10 @@ window.SALONS = [
    "seiko",
    "rado",
    "frederique-constant",
-   "oris"
+   "oris",
+   "atlantic",
+   "epos",
+   "junghans"
   ]
  },
  {
@@ -317,7 +354,9 @@ window.SALONS = [
   "brands": [
    "seiko",
    "tissot",
-   "orient"
+   "orient",
+   "atlantic",
+   "vostok-europe"
   ]
  },
  {
@@ -329,7 +368,8 @@ window.SALONS = [
   "city": "Kraków",
   "brands": [
    "tissot",
-   "certina"
+   "certina",
+   "atlantic"
   ]
  },
  {
@@ -341,7 +381,10 @@ window.SALONS = [
   "city": "Kraków",
   "brands": [
    "seiko",
-   "orient"
+   "orient",
+   "atlantic",
+   "vostok-europe",
+   "herbelin"
   ]
  },
  {
@@ -353,7 +396,8 @@ window.SALONS = [
   "city": "Nowy Targ",
   "brands": [
    "orient",
-   "g-shock"
+   "g-shock",
+   "atlantic"
   ]
  },
  {
@@ -392,7 +436,19 @@ window.SALONS = [
   "brands": [
    "longines",
    "tissot",
-   "certina"
+   "certina",
+   "atlantic"
+  ]
+ },
+ {
+  "id": "kat-katowicka",
+  "name": "W.KRUK",
+  "place": "Galeria Katowicka",
+  "address": "ul. 3 Maja 30",
+  "postal": "40-225",
+  "city": "Katowice",
+  "brands": [
+   "herbelin"
   ]
  },
  {
@@ -403,7 +459,9 @@ window.SALONS = [
   "postal": "41-250",
   "city": "Czeladź",
   "brands": [
-   "orient"
+   "orient",
+   "vostok-europe",
+   "herbelin"
   ]
  },
  {
@@ -414,7 +472,11 @@ window.SALONS = [
   "postal": "42-200",
   "city": "Częstochowa",
   "brands": [
-   "swatch"
+   "swatch",
+   "vostok-europe",
+   "epos",
+   "junghans",
+   "herbelin"
   ]
  },
  {
@@ -466,7 +528,10 @@ window.SALONS = [
   "brands": [
    "rado",
    "certina",
-   "citizen"
+   "citizen",
+   "atlantic",
+   "aviator",
+   "epos"
   ]
  },
  {
@@ -490,7 +555,9 @@ window.SALONS = [
   "brands": [
    "longines",
    "rado",
-   "tissot"
+   "tissot",
+   "atlantic",
+   "herbelin"
   ]
  },
  {
@@ -503,7 +570,9 @@ window.SALONS = [
   "brands": [
    "tissot",
    "seiko",
-   "orient"
+   "orient",
+   "atlantic",
+   "vostok-europe"
   ]
  },
  {
@@ -515,7 +584,9 @@ window.SALONS = [
   "city": "Poznań",
   "brands": [
    "tissot",
-   "certina"
+   "certina",
+   "atlantic",
+   "herbelin"
   ]
  },
  {
@@ -543,7 +614,22 @@ window.SALONS = [
   "city": "Łódź",
   "brands": [
    "longines",
-   "tissot"
+   "tissot",
+   "epos",
+   "junghans"
+  ]
+ },
+ {
+  "id": "lod-port",
+  "name": "W.KRUK",
+  "place": "Port",
+  "address": "ul. Pabianicka 245",
+  "postal": "93-457",
+  "city": "Łódź",
+  "brands": [
+   "atlantic",
+   "vostok-europe",
+   "herbelin"
   ]
  },
  {
@@ -554,7 +640,8 @@ window.SALONS = [
   "postal": "98-300",
   "city": "Wieluń",
   "brands": [
-   "orient"
+   "orient",
+   "atlantic"
   ]
  },
  {
@@ -568,7 +655,8 @@ window.SALONS = [
    "iwc",
    "zenith",
    "omega",
-   "certina"
+   "certina",
+   "herbelin"
   ]
  },
  {
@@ -580,7 +668,8 @@ window.SALONS = [
   "city": "Wrocław",
   "brands": [
    "seiko",
-   "citizen"
+   "citizen",
+   "atlantic"
   ]
  },
  {
@@ -591,7 +680,10 @@ window.SALONS = [
   "postal": "54-204",
   "city": "Wrocław",
   "brands": [
-   "frederique-constant"
+   "frederique-constant",
+   "atlantic",
+   "epos",
+   "herbelin"
   ]
  },
  {
@@ -602,7 +694,9 @@ window.SALONS = [
   "postal": "55-040",
   "city": "Bielany Wrocławskie",
   "brands": [
-   "tissot"
+   "tissot",
+   "atlantic",
+   "vostok-europe"
   ]
  },
  {
@@ -628,7 +722,10 @@ window.SALONS = [
   "city": "Gdańsk",
   "brands": [
    "frederique-constant",
-   "g-shock"
+   "g-shock",
+   "epos",
+   "junghans",
+   "herbelin"
   ]
  },
  {
@@ -640,6 +737,29 @@ window.SALONS = [
   "city": "Gdańsk",
   "brands": [
    "swatch"
+  ]
+ },
+ {
+  "id": "gda-ch-matarnia",
+  "name": "W.KRUK",
+  "place": "CH Matarnia",
+  "address": "ul. Złota Karczma 26",
+  "postal": "80-298",
+  "city": "Gdańsk",
+  "brands": [
+   "atlantic",
+   "herbelin"
+  ]
+ },
+ {
+  "id": "gda-madison",
+  "name": "W.KRUK",
+  "place": "Galeria Madison",
+  "address": "ul. Rajska 10",
+  "postal": "80-850",
+  "city": "Gdańsk",
+  "brands": [
+   "herbelin"
   ]
  },
  {
@@ -657,6 +777,18 @@ window.SALONS = [
   ]
  },
  {
+  "id": "gdy-riviera-ii",
+  "name": "W.KRUK",
+  "place": "Riviera II",
+  "address": "ul. Kazimierza Górskiego 2",
+  "postal": "81-304",
+  "city": "Gdynia",
+  "brands": [
+   "aviator",
+   "epos"
+  ]
+ },
+ {
   "id": "rumia-port",
   "name": "W.KRUK",
   "place": "Port Rumia",
@@ -664,7 +796,9 @@ window.SALONS = [
   "postal": "84-230",
   "city": "Rumia",
   "brands": [
-   "swatch"
+   "swatch",
+   "vostok-europe",
+   "herbelin"
   ]
  },
  {
@@ -677,7 +811,10 @@ window.SALONS = [
   "brands": [
    "longines",
    "rado",
-   "frederique-constant"
+   "frederique-constant",
+   "atlantic",
+   "epos",
+   "herbelin"
   ]
  },
  {
@@ -691,7 +828,9 @@ window.SALONS = [
    "seiko",
    "certina",
    "orient",
-   "g-shock"
+   "g-shock",
+   "atlantic",
+   "herbelin"
   ]
  },
  {
@@ -704,7 +843,9 @@ window.SALONS = [
   "brands": [
    "frederique-constant",
    "certina",
-   "citizen"
+   "citizen",
+   "aviator",
+   "junghans"
   ]
  },
  {
@@ -727,7 +868,8 @@ window.SALONS = [
   "postal": "10-576",
   "city": "Olsztyn",
   "brands": [
-   "seiko"
+   "seiko",
+   "atlantic"
   ]
  },
  {
@@ -738,7 +880,10 @@ window.SALONS = [
   "postal": "10-088",
   "city": "Olsztyn",
   "brands": [
-   "orient"
+   "orient",
+   "atlantic",
+   "vostok-europe",
+   "herbelin"
   ]
  },
  {
@@ -750,7 +895,8 @@ window.SALONS = [
   "city": "Białystok",
   "brands": [
    "tissot",
-   "certina"
+   "certina",
+   "atlantic"
   ]
  },
  {
@@ -761,7 +907,8 @@ window.SALONS = [
   "postal": "07-410",
   "city": "Ostrołęka",
   "brands": [
-   "orient"
+   "orient",
+   "atlantic"
   ]
  },
  {
@@ -772,7 +919,8 @@ window.SALONS = [
   "postal": "20-020",
   "city": "Lublin",
   "brands": [
-   "certina"
+   "certina",
+   "atlantic"
   ]
  },
  {
@@ -783,7 +931,10 @@ window.SALONS = [
   "postal": "20-400",
   "city": "Lublin",
   "brands": [
-   "g-shock"
+   "g-shock",
+   "atlantic",
+   "vostok-europe",
+   "herbelin"
   ]
  },
  {
@@ -794,7 +945,8 @@ window.SALONS = [
   "postal": "46-020",
   "city": "Opole",
   "brands": [
-   "certina"
+   "certina",
+   "herbelin"
   ]
  },
  {
@@ -805,7 +957,9 @@ window.SALONS = [
   "postal": "45-054",
   "city": "Opole",
   "brands": [
-   "orient"
+   "orient",
+   "atlantic",
+   "vostok-europe"
   ]
  },
  {
@@ -817,7 +971,180 @@ window.SALONS = [
   "city": "Radom",
   "brands": [
    "certina",
-   "citizen"
+   "citizen",
+   "herbelin"
+  ]
+ },
+ {
+  "id": "elblag-ch-ogrody",
+  "name": "W.KRUK",
+  "place": "CH Ogrody",
+  "address": "ul. płk. Stanisława Dąbka 152",
+  "postal": "82-300",
+  "city": "Elbląg",
+  "brands": [
+   "atlantic"
+  ]
+ },
+ {
+  "id": "leszno-galeria",
+  "name": "W.KRUK",
+  "place": "Galeria Leszno",
+  "address": "al. Konstytucji 3 Maja 12",
+  "postal": "64-100",
+  "city": "Leszno",
+  "brands": [
+   "atlantic"
+  ]
+ },
+ {
+  "id": "starogard-gdanski-neptun",
+  "name": "W.KRUK",
+  "place": "Galeria Neptun",
+  "address": "ul. Pomorska 7",
+  "postal": "83-200",
+  "city": "Starogard Gdański",
+  "brands": [
+   "atlantic",
+   "vostok-europe"
+  ]
+ },
+ {
+  "id": "suwalki-plaza",
+  "name": "W.KRUK",
+  "place": "Suwałki Plaza",
+  "address": "ul. gen. Józefa Dwernickiego 15",
+  "postal": "16-400",
+  "city": "Suwałki",
+  "brands": [
+   "atlantic"
+  ]
+ },
+ {
+  "id": "szczytno-jurand",
+  "name": "W.KRUK",
+  "place": "Galeria Jurand",
+  "address": "ul. Odrodzenia 11",
+  "postal": "12-100",
+  "city": "Szczytno",
+  "brands": [
+   "atlantic"
+  ]
+ },
+ {
+  "id": "zielona-gora-focus-mall",
+  "name": "W.KRUK",
+  "place": "Focus Mall",
+  "address": "ul. Wrocławska 17",
+  "postal": "65-427",
+  "city": "Zielona Góra",
+  "brands": [
+   "atlantic",
+   "herbelin"
+  ]
+ },
+ {
+  "id": "lubin-cuprum-arena",
+  "name": "W.KRUK",
+  "place": "Cuprum Arena",
+  "address": "ul. W. Sikorskiego 20",
+  "postal": "59-300",
+  "city": "Lubin",
+  "brands": [
+   "vostok-europe",
+   "herbelin"
+  ]
+ },
+ {
+  "id": "glogow-glogovia",
+  "name": "W.KRUK",
+  "place": "Galeria Glogovia",
+  "address": "ul. Marszałka Józefa Piłsudskiego 19",
+  "postal": "67-210",
+  "city": "Głogów",
+  "brands": [
+   "vostok-europe",
+   "herbelin"
+  ]
+ },
+ {
+  "id": "torun-plaza",
+  "name": "W.KRUK",
+  "place": "Toruń Plaza",
+  "address": "ul. Broniewskiego 90",
+  "postal": "87-100",
+  "city": "Toruń",
+  "brands": [
+   "vostok-europe"
+  ]
+ },
+ {
+  "id": "torun-copernicus",
+  "name": "W.KRUK",
+  "place": "Copernicus",
+  "address": "ul. Żółkiewskiego 15",
+  "postal": "87-100",
+  "city": "Toruń",
+  "brands": [
+   "vostok-europe",
+   "junghans",
+   "herbelin"
+  ]
+ },
+ {
+  "id": "bydgoszcz-focus-park",
+  "name": "W.KRUK",
+  "place": "Focus Park",
+  "address": "ul. Jagiellońska 39-47",
+  "postal": "85-097",
+  "city": "Bydgoszcz",
+  "brands": [
+   "aviator",
+   "herbelin"
+  ]
+ },
+ {
+  "id": "grudziadz-alfa-centrum",
+  "name": "W.KRUK",
+  "place": "Alfa Centrum",
+  "address": "ul. Chełmińska 4",
+  "postal": "86-302",
+  "city": "Grudziądz",
+  "brands": [
+   "herbelin"
+  ]
+ },
+ {
+  "id": "inowroclaw-solna",
+  "name": "W.KRUK",
+  "place": "Galeria Solna",
+  "address": "ul. Wojska Polskiego 16",
+  "postal": "88-100",
+  "city": "Inowrocław",
+  "brands": [
+   "herbelin"
+  ]
+ },
+ {
+  "id": "legnica-piastow",
+  "name": "W.KRUK",
+  "place": "Galeria Piastów",
+  "address": "ul. NMP 9",
+  "postal": "59-220",
+  "city": "Legnica",
+  "brands": [
+   "herbelin"
+  ]
+ },
+ {
+  "id": "zory-wislanka",
+  "name": "W.KRUK",
+  "place": "Galeria Wiślanka",
+  "address": "ul. Katowicka 10",
+  "postal": "44-240",
+  "city": "Żory",
+  "brands": [
+   "herbelin"
   ]
  }
 ];
