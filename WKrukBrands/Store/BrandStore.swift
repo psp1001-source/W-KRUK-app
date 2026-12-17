@@ -51,6 +51,8 @@ enum BrandSort: String, CaseIterable, Identifiable {
 final class BrandStore {
     private(set) var brands: [Brand] = []
     private(set) var salons: [Salon] = []
+    /// Models on wkruk.pl by brand id (models.json).
+    private(set) var models: [String: [ProductModel]] = [:]
     var query = ""
     var filter: BrandFilter = .all
     var sort: BrandSort = .alphabetical
@@ -69,6 +71,11 @@ final class BrandStore {
            let data = try? Data(contentsOf: url),
            let decoded = try? JSONDecoder().decode([Salon].self, from: data) {
             salons = decoded
+        }
+        if let url = bundle.url(forResource: "models", withExtension: "json"),
+           let data = try? Data(contentsOf: url),
+           let decoded = try? JSONDecoder().decode([String: [ProductModel]].self, from: data) {
+            models = decoded
         }
     }
 

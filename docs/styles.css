@@ -668,3 +668,36 @@ body.has-install .app { padding-bottom: calc(var(--sab) + 120px); }
 .monogram-sm.accent span { font-size: 14px; }
 .p-note { margin: 22px 0 0; font-size: 12px; line-height: 1.5; color: var(--faint); }
 .p-note a { color: var(--accent-dark); }
+
+/* ---------- Models (links to wkruk.pl product pages) ---------- */
+.models-hint { margin: -4px 0 12px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.models-search {
+  display: flex; align-items: center; gap: 8px;
+  height: 42px; padding: 0 14px; margin-bottom: 10px; border-radius: 999px;
+  background: var(--field); color: var(--faint);
+}
+.models-search[hidden] { display: none; }
+.models-search svg { flex: none; font-size: 16px; }
+.models-search input {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+  font: inherit; font-size: 16px; color: var(--text);
+}
+.models-search input::placeholder { color: var(--faint); }
+.models { display: flex; flex-direction: column; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px var(--line), var(--shadow-card); overflow: hidden; }
+.model {
+  display: flex; align-items: center; gap: 10px;
+  min-height: 50px; padding: 10px 14px;
+  text-decoration: none; color: var(--text);
+}
+.model + .model { box-shadow: inset 0 1px 0 var(--line); }
+.model:active { background: var(--blush); }
+.model-name { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em; line-height: 1.3; }
+.model-price { flex: none; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.model-go { flex: none; display: inline-flex; color: var(--accent); font-size: 15px; }
+.models-none { margin: 0; padding: 14px; font-size: 14px; color: var(--muted); }
+.models-more {
+  display: block; width: 100%; height: 44px; margin-top: 10px; border-radius: 999px;
+  background: #fff; color: var(--accent-dark); font-size: 14px; font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(212, 93, 135, 0.4);
+}
+.models-more[hidden] { display: none; }

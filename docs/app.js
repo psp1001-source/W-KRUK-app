@@ -497,6 +497,7 @@
     $('#d-cat-ic').innerHTML = `<use href="#i-${CATEGORIES[b.categories[0]].icon}"/>`;
     $('#d-desc').textContent = b.description;
     renderSalons(b);
+    renderModels(b);
     $('#d-shop').href = shopURL(b);
     syncSheetFav();
   }
@@ -555,6 +556,66 @@
       </div>`).join('') + `
       <p class="salon-note">Dostępność modeli może się różnić — przed wizytą warto zadzwonić do salonu.</p>`;
   }
+
+  // ---------- Models on wkruk.pl ----------
+  // Loaded on first use (models.js is large): links to each model's page on wkruk.pl,
+  // where W.KRUK's own "Sprawdź dostępność w salonie" button shows salon stock.
+  const MODELS_PAGE = 20;
+  let modelsLoad = null;
+  const loadModels = () => modelsLoad || (modelsLoad = new Promise((resolve, reject) => {
+    if (window.MODELS) return resolve(window.MODELS);
+    const sc = document.createElement('script');
+    sc.src = 'models.js';
+    sc.onload = () => resolve(window.MODELS || {});
+    sc.onerror = () => { modelsLoad = null; reject(new Error('models.js')); };
+    document.head.appendChild(sc);
+  }));
+  const priceFmt = new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 2 });
+  const models = { brand: null, list: [], shown: MODELS_PAGE };
+  const modelsSec = $('#d-models-sec');
+  const modelsQ = $('#d-models-q');
+  const modelsMore = $('#d-models-more');
+
+  function renderModels(b) {
+    models.brand = b;
+    models.list = [];
+    models.shown = MODELS_PAGE;
+    modelsQ.value = '';
+    modelsSec.hidden = true;
+    $('#d-models').innerHTML = '';
+    loadModels().then((all) => {
+      if (models.brand !== b) return;
+      const entry = all[b.id];
+      if (!entry || !entry.m.length) return;
+      models.list = entry.m.map(([name, path, price]) => ({
+        name, price, url: 'https://wkruk.pl/' + entry.p + path, _n: norm(name),
+      }));
+      modelsSec.hidden = false;
+      modelsQ.closest('.models-search').hidden = models.list.length <= 8;
+      drawModels();
+    }).catch(() => {});
+  }
+
+  function drawModels() {
+    const q = norm(modelsQ.value);
+    const words = q.split(/\s+/).filter(Boolean);
+    const hits = words.length ? models.list.filter(m => words.every(w => m._n.includes(w))) : models.list;
+    $('#d-models-count').textContent = String(hits.length);
+    const show = hits.slice(0, models.shown);
+    $('#d-models').innerHTML = show.length ? show.map(m => `
+      <a class="model" href="${esc(m.url)}" target="_blank" rel="noopener" aria-label="${esc(`${models.brand.name} ${m.name}${m.price ? `, ${priceFmt.format(m.price)} zł` : ''} — sprawdź dostępność na wkruk.pl`)}">
+        <span class="model-name">${esc(m.name)}</span>
+        ${m.price ? `<span class="model-price">${priceFmt.format(m.price)}&nbsp;zł</span>` : ''}
+        <span class="model-go">${icon('arrow')}</span>
+      </a>`).join('') : `<p class="models-none">Brak modeli pasujących do „${esc(modelsQ.value.trim())}”.</p>`;
+    const rest = hits.length - show.length;
+    modelsMore.hidden = rest <= 0;
+    if (rest > 0) modelsMore.textContent = `Pokaż więcej (${rest})`;
+  }
+
+  modelsQ.addEventListener('input', () => { models.shown = MODELS_PAGE; drawModels(); });
+  modelsQ.addEventListener('keydown', (e) => { if (e.key === 'Enter') modelsQ.blur(); });
+  modelsMore.addEventListener('click', () => { models.shown += 40; drawModels(); });
 
   // Salon or city sheet: which brands are available there.
   const sheetPlace = $('#sheet-place');

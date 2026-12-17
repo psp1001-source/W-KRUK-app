@@ -16,6 +16,11 @@ struct BrandDetailView: View {
                 section(title: "Dostępność w salonach") {
                     salonList
                 }
+                if let models = store.models[brand.id], !models.isEmpty {
+                    section(title: "Sprawdź model · \(models.count)") {
+                        ModelsSection(brand: brand, models: models)
+                    }
+                }
                 section(title: "O marce") {
                     Text(brand.description)
                         .font(.system(size: 16))
