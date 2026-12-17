@@ -8,6 +8,7 @@ struct ModelsSection: View {
     @Environment(\.openURL) private var openURL
     @State private var query = ""
     @State private var shown = 20
+    @State private var isOpen = false
 
     private var hits: [ProductModel] {
         let words = query.split(separator: " ").map(String.init)
@@ -16,31 +17,81 @@ struct ModelsSection: View {
     }
 
     var body: some View {
+        VStack(spacing: 0) {
+            Button {
+                withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { isOpen.toggle() }
+            } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: brand.categories.contains(.watches) ? "watch.analog" : "sparkles")
+                        .font(.system(size: 17))
+                        .foregroundStyle(Theme.accent)
+                        .frame(width: 38, height: 38)
+                        .background(Circle().fill(Theme.blush))
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text("Modele na wkruk.pl")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(Theme.text)
+                        Text(isOpen ? "Ukryj listę" : "\(models.count) \(polishPlural(models.count, "model", "modele", "modeli")) · rozwiń, aby wyszukać")
+                            .font(.system(size: 13))
+                            .foregroundStyle(Theme.muted)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(Theme.accent)
+                        .rotationEffect(.degrees(isOpen ? 90 : 0))
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 12)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityValue(isOpen ? "rozwinięta" : "zwinięta")
+            .accessibilityHint("Lista modeli marki z wyszukiwarką")
+
+            if isOpen {
+                Divider()
+                expanded
+                    .padding(12)
+                    .transition(.opacity)
+            }
+        }
+        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Theme.base))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Theme.text.opacity(0.07)))
+        .shadow(color: Theme.cardShadow, radius: 12, y: 6)
+        .onChange(of: brand.id) { isOpen = false; query = ""; shown = 20 }
+    }
+
+    @ViewBuilder
+    private var expanded: some View {
         let hits = self.hits
         VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass").foregroundStyle(Theme.muted)
+                TextField("Szukaj modelu", text: $query)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .submitLabel(.search)
+                if !query.isEmpty {
+                    Button { query = "" } label: {
+                        Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.muted)
+                    }
+                    .accessibilityLabel("Wyczyść")
+                }
+            }
+            .font(.system(size: 16))
+            .padding(.horizontal, 14)
+            .frame(height: 42)
+            .background(Capsule().fill(Theme.surfaceHigh))
+            .onChange(of: query) { shown = 20 }
             Text("Wybierz model — otworzy się jego strona na wkruk.pl, gdzie przycisk „Sprawdź dostępność w salonie” pokaże, w których salonach jest.")
                 .font(.system(size: 13))
                 .foregroundStyle(Theme.muted)
                 .fixedSize(horizontal: false, vertical: true)
-            if models.count > 8 {
-                HStack(spacing: 8) {
-                    Image(systemName: "magnifyingglass").foregroundStyle(Theme.muted)
-                    TextField("Szukaj modelu", text: $query)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                        .submitLabel(.search)
-                    if !query.isEmpty {
-                        Button { query = "" } label: {
-                            Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.muted)
-                        }
-                        .accessibilityLabel("Wyczyść")
-                    }
-                }
-                .font(.system(size: 16))
-                .padding(.horizontal, 14)
-                .frame(height: 42)
-                .background(Capsule().fill(Theme.surfaceHigh))
-                .onChange(of: query) { shown = 20 }
+            if !query.trimmingCharacters(in: .whitespaces).isEmpty {
+                Text("Znaleziono: \(hits.count) z \(models.count).")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Theme.accentDark)
             }
             if hits.isEmpty {
                 Text("Brak modeli pasujących do „\(query.trimmingCharacters(in: .whitespaces))”.")
@@ -48,7 +99,7 @@ struct ModelsSection: View {
                     .foregroundStyle(Theme.muted)
                     .padding(.vertical, 6)
             } else {
-                VStack(spacing: 0) {
+                LazyVStack(spacing: 0) {
                     ForEach(Array(hits.prefix(shown).enumerated()), id: \.element.id) { index, model in
                         if index > 0 { Divider().padding(.leading, 14) }
                         row(model)
@@ -56,7 +107,6 @@ struct ModelsSection: View {
                 }
                 .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.base))
                 .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Theme.text.opacity(0.07)))
-                .shadow(color: Theme.cardShadow, radius: 12, y: 6)
             }
             if hits.count > shown {
                 Button { shown += 40 } label: {

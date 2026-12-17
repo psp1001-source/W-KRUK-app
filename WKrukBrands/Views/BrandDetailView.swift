@@ -17,7 +17,7 @@ struct BrandDetailView: View {
                     salonList
                 }
                 if let models = store.models[brand.id], !models.isEmpty {
-                    section(title: "Sprawdź model · \(models.count)") {
+                    section(title: "Sprawdź model") {
                         ModelsSection(brand: brand, models: models)
                     }
                 }

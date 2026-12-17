@@ -136,11 +136,20 @@
         <div class="salons" id="d-salons"></div>
       </div>
       <div class="section" id="d-models-sec" hidden>
-        <h3 class="section-title"><span>Sprawdź model</span><span class="section-count" id="d-models-count"></span></h3>
-        <p class="models-hint">Wybierz model — otworzy się jego strona na wkruk.pl, gdzie przycisk „Sprawdź dostępność w&nbsp;salonie” pokaże, w&nbsp;których salonach jest.</p>
-        <label class="models-search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="d-models-q" type="search" placeholder="Szukaj modelu" autocomplete="off" enterkeyhint="search" aria-label="Szukaj modelu"></label>
-        <div class="models" id="d-models"></div>
-        <button class="models-more" id="d-models-more" type="button" hidden></button>
+        <h3 class="section-title"><span>Sprawdź model</span></h3>
+        <div class="models-box" id="d-models-box">
+          <button class="models-toggle" id="d-models-toggle" type="button" aria-expanded="false" aria-controls="d-models-body">
+            <span class="models-toggle-ic"><svg aria-hidden="true" id="d-models-ic"><use href="#i-watch"/></svg></span>
+            <span class="models-toggle-text"><b id="d-models-title">Modele na wkruk.pl</b><span id="d-models-sub"></span></span>
+            <span class="models-chevron"><svg aria-hidden="true"><use href="#i-chevron"/></svg></span>
+          </button>
+          <div class="models-body" id="d-models-body" hidden>
+            <label class="models-search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="d-models-q" type="search" placeholder="Szukaj modelu" autocomplete="off" enterkeyhint="search" aria-label="Szukaj modelu"></label>
+            <p class="models-hint">Wybierz model — otworzy się jego strona na wkruk.pl, gdzie przycisk „Sprawdź dostępność w&nbsp;salonie” pokaże, w&nbsp;których salonach jest. <span id="d-models-count"></span></p>
+            <div class="models" id="d-models"></div>
+            <button class="models-more" id="d-models-more" type="button" hidden></button>
+          </div>
+        </div>
       </div>
       <div class="section">
         <h3 class="section-title"><span>O marce</span></h3>

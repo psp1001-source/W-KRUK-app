@@ -571,10 +571,25 @@
     document.head.appendChild(sc);
   }));
   const priceFmt = new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 2 });
-  const models = { brand: null, list: [], shown: MODELS_PAGE };
+  const models = { brand: null, list: [], shown: MODELS_PAGE, open: false };
   const modelsSec = $('#d-models-sec');
   const modelsQ = $('#d-models-q');
   const modelsMore = $('#d-models-more');
+  const modelsToggle = $('#d-models-toggle');
+  const modelsBody = $('#d-models-body');
+
+  function setModelsOpen(open) {
+    models.open = open;
+    modelsBody.hidden = !open;
+    modelsToggle.setAttribute('aria-expanded', String(open));
+    $('#d-models-box').classList.toggle('open', open);
+    const n = models.list.length;
+    $('#d-models-sub').textContent = open
+      ? 'Ukryj listę'
+      : `${n} ${plural(n, 'model', 'modele', 'modeli')} · rozwiń, aby wyszukać`;
+    if (open) drawModels();
+    else { $('#d-models').innerHTML = ''; modelsMore.hidden = true; }
+  }
 
   function renderModels(b) {
     models.brand = b;
@@ -582,7 +597,7 @@
     models.shown = MODELS_PAGE;
     modelsQ.value = '';
     modelsSec.hidden = true;
-    $('#d-models').innerHTML = '';
+    setModelsOpen(false);
     loadModels().then((all) => {
       if (models.brand !== b) return;
       const entry = all[b.id];
@@ -590,9 +605,9 @@
       models.list = entry.m.map(([name, path, price]) => ({
         name, price, url: 'https://wkruk.pl/' + entry.p + path, _n: norm(name),
       }));
+      $('#d-models-ic').innerHTML = `<use href="#i-${b.categories.includes('watches') ? 'watch' : 'gem'}"/>`;
+      setModelsOpen(false);
       modelsSec.hidden = false;
-      modelsQ.closest('.models-search').hidden = models.list.length <= 8;
-      drawModels();
     }).catch(() => {});
   }
 
@@ -600,7 +615,9 @@
     const q = norm(modelsQ.value);
     const words = q.split(/\s+/).filter(Boolean);
     const hits = words.length ? models.list.filter(m => words.every(w => m._n.includes(w))) : models.list;
-    $('#d-models-count').textContent = String(hits.length);
+    $('#d-models-count').textContent = words.length
+      ? `Znaleziono: ${hits.length} z ${models.list.length}.`
+      : '';
     const show = hits.slice(0, models.shown);
     $('#d-models').innerHTML = show.length ? show.map(m => `
       <a class="model" href="${esc(m.url)}" target="_blank" rel="noopener" aria-label="${esc(`${models.brand.name} ${m.name}${m.price ? `, ${priceFmt.format(m.price)} zł` : ''} — sprawdź dostępność na wkruk.pl`)}">
@@ -613,6 +630,11 @@
     if (rest > 0) modelsMore.textContent = `Pokaż więcej (${rest})`;
   }
 
+  modelsToggle.addEventListener('click', () => {
+    haptic();
+    setModelsOpen(!models.open);
+    if (models.open && !isIOS) modelsQ.focus({ preventScroll: true });
+  });
   modelsQ.addEventListener('input', () => { models.shown = MODELS_PAGE; drawModels(); });
   modelsQ.addEventListener('keydown', (e) => { if (e.key === 'Enter') modelsQ.blur(); });
   modelsMore.addEventListener('click', () => { models.shown += 40; drawModels(); });
