@@ -81,7 +81,13 @@ Section "Install"
   WriteRegDWORD HKCU "${UNINST_KEY}" "EstimatedSize" "$0"
 SectionEnd
 
+; The app's self-update runs this installer with /S /NORUN when the app closes:
+; install silently and do not start the app again.
 Function .onInstSuccess
+  ${GetParameters} $R0
+  ClearErrors
+  ${GetOptions} $R0 "/NORUN" $R1
+  IfErrors 0 +2
   Exec '"$INSTDIR\${APP_EXE}"'
 FunctionEnd
 

@@ -21,6 +21,7 @@
     },
     "files": [
       "main.js",
+      "updater.js",
       "package.json"
     ],
     "extraResources": [

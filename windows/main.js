@@ -1,6 +1,7 @@
 // W.KRUK Marki — Windows desktop app.
 // Wraps the same web app as the iPhone version (../docs) in a native window.
-const { app, BrowserWindow, Menu, shell } = require('electron');
+const { app, BrowserWindow, Menu, shell, net } = require('electron');
+const { Updater } = require('./updater');
 const path = require('path');
 
 const WEB_ROOT = app.isPackaged
@@ -29,6 +30,7 @@ function createWindow() {
 
   mainWindow.loadFile(path.join(WEB_ROOT, 'index.html'));
   mainWindow.once('ready-to-show', () => mainWindow.show());
+  mainWindow.webContents.once('did-finish-load', startUpdateCheck);
 
   // Model links (marked by the web app) open in the in-app availability window;
   // other links to wkruk.pl etc. open in the user's default browser.
@@ -146,6 +148,36 @@ function openAvailability(markedUrl) {
   win.focus();
 }
 
+// ---------- Self-update ----------
+// Every launch checks GitHub for a newer installer and downloads it in the background;
+// it installs silently when the app is closed (see updater.js).
+let updater = null;
+
+function showNote(message) {
+  if (!mainWindow || mainWindow.isDestroyed()) return;
+  const js = `(() => {
+    const t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = ${JSON.stringify(message)};
+    t.classList.add('show');
+    clearTimeout(window.__wkmToast);
+    window.__wkmToast = setTimeout(() => t.classList.remove('show'), 7000);
+  })()`;
+  mainWindow.webContents.executeJavaScript(js, true).catch(() => {});
+}
+
+function startUpdateCheck() {
+  if (updater || !app.isPackaged || process.platform !== 'win32') return;
+  updater = new Updater({
+    currentVersion: app.getVersion(),
+    downloadDir: path.join(app.getPath('userData'), 'updates'),
+    fetch: (url, init) => net.fetch(url, init),
+    notify: showNote,
+  });
+  // Give the app a moment to settle before using the network.
+  setTimeout(() => updater.check(), 3000);
+}
+
 // Only one window: launching the shortcut again focuses the running app.
 if (!app.requestSingleInstanceLock()) {
   app.quit();
@@ -159,4 +191,5 @@ if (!app.requestSingleInstanceLock()) {
   Menu.setApplicationMenu(null);
   app.whenReady().then(createWindow);
   app.on('window-all-closed', () => app.quit());
+  app.on('will-quit', () => { if (updater) updater.installOnQuit(); });
 }
