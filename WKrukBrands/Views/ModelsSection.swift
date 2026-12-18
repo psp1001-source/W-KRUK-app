@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// "Sprawdź model": links to each model's page on wkruk.pl, where W.KRUK's
-/// "Sprawdź dostępność w salonie" button shows which salons have it.
+/// "Sprawdź model": each model opens its wkruk.pl page in AvailabilitySheet,
+/// which presses W.KRUK's "Sprawdź dostępność w salonie" button.
 struct ModelsSection: View {
     let brand: Brand
     let models: [ProductModel]
@@ -9,6 +9,8 @@ struct ModelsSection: View {
     @State private var query = ""
     @State private var shown = 20
     @State private var isOpen = false
+    /// Model whose salon availability is shown in the in-app sheet.
+    @State private var checking: ProductModel?
 
     private var hits: [ProductModel] {
         let words = query.split(separator: " ").map(String.init)
@@ -60,6 +62,9 @@ struct ModelsSection: View {
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Theme.text.opacity(0.07)))
         .shadow(color: Theme.cardShadow, radius: 12, y: 6)
         .onChange(of: brand.id) { isOpen = false; query = ""; shown = 20 }
+        .sheet(item: $checking) { model in
+            AvailabilitySheet(model: model, brandName: brand.name)
+        }
     }
 
     @ViewBuilder
@@ -84,7 +89,7 @@ struct ModelsSection: View {
             .frame(height: 42)
             .background(Capsule().fill(Theme.surfaceHigh))
             .onChange(of: query) { shown = 20 }
-            Text("Wybierz model — otworzy się jego strona na wkruk.pl, gdzie przycisk „Sprawdź dostępność w salonie” pokaże, w których salonach jest.")
+            Text("Stuknij model — aplikacja otworzy jego stronę W.KRUK i od razu naciśnie „Sprawdź dostępność w salonie”.")
                 .font(.system(size: 13))
                 .foregroundStyle(Theme.muted)
                 .fixedSize(horizontal: false, vertical: true)
@@ -125,7 +130,7 @@ struct ModelsSection: View {
 
     private func row(_ model: ProductModel) -> some View {
         Button {
-            if let url = model.url { openURL(url) }
+            checking = model
         } label: {
             HStack(spacing: 10) {
                 Text(model.name)
@@ -148,6 +153,6 @@ struct ModelsSection: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("\(brand.name) \(model.name)\(model.formattedPrice.map { ", \($0)" } ?? "")")
-        .accessibilityHint("Otwiera stronę modelu na wkruk.pl, gdzie można sprawdzić dostępność w salonie")
+        .accessibilityHint("Otwiera stronę modelu W.KRUK i pokazuje dostępność w salonach")
     }
 }
