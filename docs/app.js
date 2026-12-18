@@ -570,6 +570,14 @@
     sc.onerror = () => { modelsLoad = null; reject(new Error('models.js')); };
     document.head.appendChild(sc);
   }));
+  // Windows app (Electron): model links carry a mark, so the app opens the page in its own
+  // window and presses W.KRUK's "Sprawdź dostępność w salonie" button (see windows/main.js).
+  const IN_DESKTOP_APP = /\bElectron\//.test(navigator.userAgent);
+  const MODEL_MARK = IN_DESKTOP_APP ? '#wkm-dostepnosc' : '';
+  if (IN_DESKTOP_APP) {
+    const hint = document.querySelector('.models-hint');
+    if (hint) hint.firstChild.textContent = 'Kliknij model — aplikacja otworzy jego stronę W.KRUK i od razu naciśnie „Sprawdź dostępność w salonie”. ';
+  }
   const priceFmt = new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 2 });
   const models = { brand: null, list: [], shown: MODELS_PAGE, open: false };
   const modelsSec = $('#d-models-sec');
@@ -620,7 +628,7 @@
       : '';
     const show = hits.slice(0, models.shown);
     $('#d-models').innerHTML = show.length ? show.map(m => `
-      <a class="model" href="${esc(m.url)}" target="_blank" rel="noopener" aria-label="${esc(`${models.brand.name} ${m.name}${m.price ? `, ${priceFmt.format(m.price)} zł` : ''} — sprawdź dostępność na wkruk.pl`)}">
+      <a class="model" href="${esc(m.url + MODEL_MARK)}" target="_blank" rel="noopener" aria-label="${esc(`${models.brand.name} ${m.name}${m.price ? `, ${priceFmt.format(m.price)} zł` : ''} — sprawdź dostępność na wkruk.pl`)}">
         <span class="model-name">${esc(m.name)}</span>
         ${m.price ? `<span class="model-price">${priceFmt.format(m.price)}&nbsp;zł</span>` : ''}
         <span class="model-go">${icon('arrow')}</span>
